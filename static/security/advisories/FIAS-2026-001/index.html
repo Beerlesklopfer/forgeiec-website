@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>FIAS-2026-001: Zugangsdaten pro Gerät (anvild, hearth-server) — ForgeIEC Security Advisory</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:880px;margin:2rem auto;padding:0 1.2rem;color:#222;line-height:1.6}
+h1,h2,h3{color:#0aadff}
+table{border-collapse:collapse;margin:1em 0;width:100%}
+td,th{border:1px solid #ddd;padding:0.5em 0.8em;text-align:left;vertical-align:top}
+th{background:#f4f8fb}
+code,pre{background:#f4f4f4;border-radius:3px}
+code{padding:0.1em 0.4em}
+pre{padding:0.8em 1em;overflow-x:auto}
+.note{background:#f4f8fb;border-left:4px solid #0aadff;padding:0.8rem 1rem;margin:1.5rem 0;border-radius:3px}
+</style>
+</head>
+<body>
+<p><a href="/security/advisories/">← Security Advisories</a></p>
+<h1>FIAS-2026-001: Zugangsdaten pro Gerät</h1>
+
+<table>
+<tr><th>Advisory</th><td>FIAS-2026-001</td></tr>
+<tr><th>CVE</th><td>beantragt</td></tr>
+<tr><th>Veröffentlicht</th><td>2026-12-11 (Fix ausgeliefert am 2026-11-12)</td></tr>
+<tr><th>Schweregrad</th><td>kritisch (CVSS 3.1 bis 9.8)</td></tr>
+<tr><th>Betroffen</th><td><code>forgeiec-anvil-server</code> (anvild) bis einschließlich 0.2.1, auch alle 0.2.1~ci-Stände<br>
+<code>forgeiec-hearth-server</code> bis einschließlich 0.2.1</td></tr>
+<tr><th>Behoben in</th><td>0.2.3 — forgeiec-anvil-server, forgeiec-hearth-server, ForgeIEC Studio, Hearth Studio</td></tr>
+<tr><th>Gemeldet</th><td>extern, über die <a href="/security/disclosure-policy">Disclosure Policy</a></td></tr>
+</table>
+
+<div class="note"><strong>Bitte auf 0.2.3 aktualisieren.</strong> Bis dahin die Ports 50051 (anvild)
+und 50053 (hearth-server) per Firewall auf vertrauenswürdige Rechner beschränken.</div>
+
+<h2>Übersicht</h2>
+<p>Eine frisch installierte oder zurückgesetzte Laufzeit ließ sich über das Netz übernehmen,
+und der Verwaltungskanal von Hearth stand ohne Anmeldung offen. Wer den gRPC-Port erreichte,
+konnte Projekte laden, die Steuerung starten und stoppen, Werte schreiben und Benutzer verwalten.</p>
+
+<h2>Die Lücken</h2>
+<table>
+<thead><tr><th>#</th><th>Dienst</th><th>Lücke</th><th>CVSS 3.1</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>anvild</td><td>Fehlte die Umgebungsvariable <code>JWT_SECRET</code>, signierte anvild Tokens mit einem
+im Quelltext festen Schlüssel; die ausgelieferte Unit setzte sie nicht. Jeder konnte sich ein gültiges
+Admin-Token ausstellen, auch bei gesetztem Passwort.</td><td>9.8<br><small>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</small></td></tr>
+<tr><td>2</td><td>anvild</td><td><code>SetupPassword</code> nahm Anfragen aus dem Netz an, solange kein Passwort gesetzt war;
+der Dienst lauschte auf <code>0.0.0.0:50051</code>. Wer zwischen Installation (oder Zurücksetzen) und
+Ersteinrichtung den Port erreichte, wurde Admin.</td><td>8.1<br><small>AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</small></td></tr>
+<tr><td>3</td><td>hearth-server</td><td>Ohne <code>[grpc] admin_user</code>/<code>admin_pw_hash</code> lief der Verwaltungskanal
+dauerhaft ohne Anmeldung auf <code>0.0.0.0:50053</code> („Bootstrap-Modus“) — der Zustand nach jeder
+Installation ohne Rückfrage.</td><td>9.8<br><small>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</small></td></tr>
+<tr><td>4</td><td>hearth-server</td><td><code>grpc.allow-anonymous</code> ließ sich aus einem ausgelieferten Projekt und per
+<code>SetSettings</code> setzen. Wer ein Projekt ausliefern durfte, konnte die Admin-Anmeldung dauerhaft abschalten.</td><td>7.2<br><small>AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H</small></td></tr>
+<tr><td>5</td><td>hearth-server</td><td>Der Web-<code>secret_key</code> (Sitzungs-Cookies) entstand im postinst. Geräte aus
+demselben Image teilten den Schlüssel.</td><td>7.4<br><small>AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</small></td></tr>
+</tbody>
+</table>
+
+<h2>Was 0.2.3 ändert</h2>
+<ul>
+<li><strong>Schlüssel und Erstpasswort pro Gerät:</strong> Neue Provision-Units
+(<code>forgeiec-anvil-provision.service</code>, <code>forgeiec-hearth-provision.service</code>) erzeugen
+beim ersten Start Token-Schlüssel, Sitzungsschlüssel und ein Erstpasswort bzw. übernehmen einen
+Werks-Hash. Einen eingebauten Ersatzschlüssel gibt es nicht mehr.</li>
+<li><strong>Zwangswechsel:</strong> Mit dem Erstpasswort ist nur der Passwortwechsel möglich.</li>
+<li><strong>Ohne Zugangsdaten nur Loopback:</strong> anvild und der Verwaltungskanal von hearth-server
+binden ohne geprüfte Zugangsdaten nur auf <code>127.0.0.1</code>.</li>
+<li><strong><code>grpc.allow-anonymous</code></strong> wird nicht mehr aus Projekten übernommen und ist
+über <code>SetSettings</code> nicht setzbar.</li>
+<li>ForgeIEC Studio und Hearth Studio 0.2.3 bieten den verlangten Passwortwechsel im Verbindungsdialog an.</li>
+</ul>
+
+<h2>Nach dem Update</h2>
+<ul>
+<li>Geräte ohne Passwort bekommen ein Erstpasswort in
+<code>/etc/forgeiec/anvil/initial-password</code> bzw. <code>/etc/forgeiec/hearth-credentials/initial-password</code>
+(nur root), das beim ersten Login geändert werden muss.</li>
+<li>Bestehende anvild-Tokens werden ungültig; Studio meldet sich mit dem gespeicherten Passwort neu an.</li>
+<li>Images: Zugangsdaten und Schlüssel entstehen beim ersten Start. Ein Image darf nach dem Start nicht
+erneut gezogen werden.</li>
+</ul>
+
+<h2>Workaround ohne Update (anvild)</h2>
+<pre># /etc/systemd/system/forgeiec-anvil-server.service.d/secret.conf
+[Service]
+Environment=JWT_SECRET=&lt;Ausgabe von: openssl rand -hex 32&gt;</pre>
+<p>Danach <code>systemctl daemon-reload &amp;&amp; systemctl restart forgeiec-anvil-server</code> und Port 50051
+auf vertrauenswürdige Rechner beschränken, bis ein Passwort gesetzt ist.</p>
+
+<hr>
+<h2 lang="en">Summary (English)</h2>
+<div lang="en">
+<p>ForgeIEC Anvil Server (anvild) and ForgeIEC Hearth Server through 0.2.1 could be taken over over the network.
+Fixed in 0.2.3; please update. Until then, restrict ports 50051 and 50053 to trusted hosts.</p>
+<ol>
+<li><strong>anvild — hard-coded JWT signing key</strong> (CWE-798/CWE-321): without <code>JWT_SECRET</code>, which the
+shipped unit did not set, tokens were signed with a key embedded in the source. Anyone could forge administrator
+tokens and upload and start PLC programs, stop the runtime, write values and manage users. CVSS 9.8.</li>
+<li><strong>anvild — unauthenticated initial password setup</strong> (CWE-306): <code>SetupPassword</code> was accepted
+from any network peer while no password was set, listening on 0.0.0.0:50051. CVSS 8.1.</li>
+<li><strong>hearth-server — management channel without authentication</strong> (CWE-306): without configured
+administrator credentials, the result of any non-interactive installation, the gRPC management interface ran
+without authentication on 0.0.0.0:50053. CVSS 9.8.</li>
+<li><strong>hearth-server — authentication can be disabled</strong> (CWE-284): <code>grpc.allow-anonymous</code> was
+accepted from deployed projects and <code>SetSettings</code>; a user with deploy permission could permanently disable
+authentication. CVSS 7.2.</li>
+<li><strong>hearth-server — shared session key</strong> (CWE-1188): the web session key was created in the package
+postinst, so devices from one image shared it. CVSS 7.4.</li>
+</ol>
+<p>Version 0.2.3 creates per-device keys and initial passwords at first boot, forces a password change on first login,
+binds unauthenticated management channels to loopback only, and no longer accepts <code>grpc.allow-anonymous</code>
+from projects or <code>SetSettings</code>.</p>
+</div>
+
+<hr>
+<p><small>Kontakt: <a href="mailto:security@forgeiec.io">security@forgeiec.io</a> ·
+<a href="/security/disclosure-policy">CVD-Policy</a> · <a href="/.well-known/security.txt">security.txt</a></small></p>
+</body>
+</html>
