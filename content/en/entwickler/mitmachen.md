@@ -133,7 +133,6 @@ The CLA is a draft. **Until it is in force, no third-party contributions are acc
 <li><strong>OpenPLC v3 — Thiago Alves and contributors</strong><span>origin: ForgeIEC started as a fork of OpenPLC (GPL-3.0); its history is kept in the repository</span></li>
 <li><strong>matiec — Edouard Tisserant, Mario de Sousa, Laurent Bessard</strong><span>the original IEC compiler, since replaced by an own core (LGPL)</span></li>
 <li><strong>Qt 6 — The Qt Company and contributors</strong><span>the Studio's user interface (LGPL-3.0; Qt Charts GPL-3.0)</span></li>
-<li><strong>iceoryx2 — Contributors to the Eclipse Foundation</strong><span>inter-process communication over shared memory (Apache-2.0 or MIT)</span></li>
 <li><strong>gRPC — The gRPC Authors; Protocol Buffers — Google LLC</strong><span>connection Studio ⇄ runtime (Apache-2.0; BSD-3-Clause)</span></li>
 </ul>
 <ul class="ack-list">
