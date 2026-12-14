@@ -8,6 +8,7 @@ lead: "Security advisories for ForgeIEC products. Fixed versions are available f
 
 | Advisory | Published | Title | Severity | Fixed in |
 |---|---|---|---|---|
+| [FIAS-2026-002](/en/security/advisories/fias-2026-002/) | 2026-12-13 | Browser requests to the MCP server (ForgeIEC Studio, Hearth Studio) | high | 0.2.4 |
 | [FIAS-2026-001](/en/security/advisories/fias-2026-001/) | 2026-12-11 | Per-device credentials (anvild, hearth-server) | critical | 0.2.3 |
 
 Please report vulnerabilities to [security@forgeiec.io](mailto:security@forgeiec.io)
