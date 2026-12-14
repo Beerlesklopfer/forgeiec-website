@@ -2,7 +2,7 @@
 title: "Architektur"
 eyebrow: "Für technische Leitung"
 lead: "Wie ForgeIEC aufgebaut ist: welche Prozesse auf der Steuerung laufen, wie sie Daten austauschen, wie Fehler gemeldet werden — und warum es so gebaut ist."
-description: "Architektur von ForgeIEC: Studio, Anvil-Server (anvild), SPS-Zyklus forgeiec_plc, Anvil-Bus auf iceoryx2, Tongs-Bridges je Bussegment, Tongs-Bus als Steuerebene, Fehler- und Parametermodell, Entscheidungen mit Gründen."
+description: "Architektur von ForgeIEC: Studio, Anvil-Server (anvild), SPS-Zyklus forgeiec_plc, Anvil-Bus, Tongs-Bridges je Bussegment, Tongs-Bus als Steuerebene, Fehler- und Parametermodell, Entscheidungen mit Gründen."
 full: true
 ---
 
@@ -36,10 +36,10 @@ ForgeIEC trennt drei Aufgaben sauber voneinander: **Programmieren** am Arbeitspl
 
 ## Das System auf einen Blick
 
-Das Studio auf dem Arbeitsplatz spricht über **gRPC** mit dem **Anvil-Server (anvild)** auf der Steuerung. Dort laufen das SPS-Programm, die Busanbindungen und die Bedienoberfläche als getrennte Prozesse; sie tauschen ihre Daten über den **Anvil-Bus**, einen Publish/Subscribe-Bus auf gemeinsamem Speicher (iceoryx2).
+Das Studio auf dem Arbeitsplatz spricht über **gRPC** mit dem **Anvil-Server (anvild)** auf der Steuerung. Dort laufen das SPS-Programm, die Busanbindungen und die Bedienoberfläche als getrennte Prozesse; sie tauschen ihre Daten über den **Anvil-Bus**, einen Publish/Subscribe-Bus auf gemeinsamem Speicher.
 
 {{< figure-svg name="system-overview" caption="Prozesse und Verbindungen. Durchgezogene Pfeile: Daten; farbig: die Steuerebene (Tongs-Bus), auf der nur anvild in eine Tongs schreibt." >}}
-Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Steuerung verbunden. anvild startet den SPS-Zyklus forgeiec_plc als eigenen Prozess. Beide hängen am Anvil-Bus (iceoryx2, gemeinsamer Speicher), auf dem Prozessdaten, Status und Diagnose laufen. Auf demselben Bus liegt der Tongs-Bus als Steuerebene, deren einziger Master anvild ist. Darunter je Bussegment ein Tongs-Prozess (Modbus TCP/RTU, LoRaWAN in Arbeit, weitere) sowie Hearth, die Bedienoberfläche als Vorschau. Die Tongs sprechen mit den Feldgeräten, Hearth liefert Bildschirme an Browser auf Panel oder Tablet. Rechts der Fernzugriff Rivet (in Entwicklung): Ein Gateway im LAN der Steuerung baut nur ausgehende Verbindungen zu einem zentralen Server auf, über den ein Handy mit WireGuard-App die freigegebene Steuerung erreicht.
+Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Steuerung verbunden. anvild startet den SPS-Zyklus forgeiec_plc als eigenen Prozess. Beide hängen am Anvil-Bus (Shared Memory, gemeinsamer Speicher), auf dem Prozessdaten, Status und Diagnose laufen. Auf demselben Bus liegt der Tongs-Bus als Steuerebene, deren einziger Master anvild ist. Darunter je Bussegment ein Tongs-Prozess (Modbus TCP/RTU, LoRaWAN in Arbeit, weitere) sowie Hearth, die Bedienoberfläche als Vorschau. Die Tongs sprechen mit den Feldgeräten, Hearth liefert Bildschirme an Browser auf Panel oder Tablet. Rechts der Fernzugriff Rivet (in Entwicklung): Ein Gateway im LAN der Steuerung baut nur ausgehende Verbindungen zu einem zentralen Server auf, über den ein Handy mit WireGuard-App die freigegebene Steuerung erreicht.
 {{< /figure-svg >}}
 
 - **ForgeIEC Studio** übersetzt das IEC-Programm (Strukturierter Text) in C++-Quelltext und überträgt ihn an die Steuerung.
@@ -59,7 +59,7 @@ Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem A
 
 ## Bausteine und Repositories
 
-Jede Schicht hat ihr eigenes Repository. Die Tongs und tongs-core sind Untermodule des Repositorys `anvil` und bauen nur in diesem Baum; alle Teilnehmer am Bus bauen gegen dieselbe iceoryx2-Version wie anvild.
+Jede Schicht hat ihr eigenes Repository. Die Tongs und tongs-core sind Untermodule des Repositorys `anvil` und bauen nur in diesem Baum; alle Teilnehmer am Bus bauen gegen dieselbe Version der Shared-Memory-Schicht wie anvild.
 
 <div class="grid grid-3">
 <div class="card">
@@ -70,7 +70,7 @@ Jede Schicht hat ihr eigenes Repository. Die Tongs und tongs-core sind Untermodu
 <div class="card">
 <p class="card-kicker">Steuerung</p>
 <h3>anvil</h3>
-<p>Der Anvil-Server <code>anvild</code>, der Transport <code>shared/anvil</code> (iceoryx2 mit stabiler C-Schnittstelle für die SPS-Laufzeit) und die Vertrags-Crates. Hält alle Tongs als Untermodule.</p>
+<p>Der Anvil-Server <code>anvild</code>, der Transport <code>shared/anvil</code> (Shared Memory mit stabiler C-Schnittstelle für die SPS-Laufzeit) und die Vertrags-Crates. Hält alle Tongs als Untermodule.</p>
 </div>
 <div class="card">
 <p class="card-kicker">Gemeinsame Basis</p>
@@ -107,7 +107,7 @@ Jede Schicht hat ihr eigenes Repository. Die Tongs und tongs-core sind Untermodu
 Drei der fünf Crates haben **keinen Zugriff auf Prozesse, Speicher oder Netz**. Sie laufen in Unit-Tests ohne gemeinsamen Speicher — so bleibt das Herz jeder Busanbindung schnell und vollständig testbar.
 
 {{< figure-svg name="crate-tree" caption="Pfeile zeigen von einem Crate zu dem, was es benutzt. Eine Tongs hängt nur an tongs-core und tongs-runtime; tongs-core reicht die Typen der Modell-Crates weiter." >}}
-Oben stehen die Tongs-Programme (eigene Repositories) und anvild. Eine Tongs benutzt tongs-runtime und tongs-core. tongs-runtime benutzt tongs-core und anvil, den Transport mit C-Schnittstelle, der wiederum iceoryx2 in Version 0.9.2 benutzt. tongs-core benutzt das Diagnosemodell forge-device-diag und das Parametermodell forge-tongs-params; forge-device-diag benutzt ebenfalls forge-tongs-params. Nur mit dem Cargo-Feature „bus“ benutzt tongs-core zusätzlich das Busprotokoll forgeiec-tongs-bus und anvil. anvild benutzt forgeiec-tongs-bus, anvil und tongs-core. Ohne Ein- und Ausgabe sind forge-device-diag, forge-tongs-params und forgeiec-tongs-bus.
+Oben stehen die Tongs-Programme (eigene Repositories) und anvild. Eine Tongs benutzt tongs-runtime und tongs-core. tongs-runtime benutzt tongs-core und anvil, den Transport mit C-Schnittstelle über gemeinsamen Speicher. tongs-core benutzt das Diagnosemodell forge-device-diag und das Parametermodell forge-tongs-params; forge-device-diag benutzt ebenfalls forge-tongs-params. Nur mit dem Cargo-Feature „bus“ benutzt tongs-core zusätzlich das Busprotokoll forgeiec-tongs-bus und anvil. anvild benutzt forgeiec-tongs-bus, anvil und tongs-core. Ohne Ein- und Ausgabe sind forge-device-diag, forge-tongs-params und forgeiec-tongs-bus.
 {{< /figure-svg >}}
 
 - **tongs-core**: Zustandsmaschine des Fehlermodells, Statusformat, Wartezeiten, Uhren; mit Feature `bus` die Tongs als Teilnehmer am Tongs-Bus.

@@ -4,7 +4,7 @@ summary: "Alle ForgeIEC-Komponenten — APT-Repository, Direkt-Downloads, Quellc
 ---
 
 {{< callout type="note" title="Stand: Vorabversion 0.2" >}}
-Alle Pakete sind Vorabversionen der Reihe 0.2 (aktuell 0.2.2). Im
+Alle Pakete sind Vorabversionen der Reihe 0.2 (aktuell 0.2.4). Im
 produktiven Einsatz (Pilotbetrieb) ist der ST-Editor. Je Release
 kommt eine IEC-Sprache hinzu: 0.3 LD, 0.4 FBD, 0.5 SFC; IL ist
 abgekündigt. Siehe [Roadmap](/de/roadmap/).

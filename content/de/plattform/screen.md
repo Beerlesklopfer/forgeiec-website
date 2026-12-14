@@ -45,7 +45,7 @@ flowchart LR
     Panel["Bedienpanel<br/>(Touch-PC am Schaltschrank)"]
     Screen["Screen<br/>(CEF-Kiosk)"]
     Hearth["Hearth<br/>(HMI-Renderer)"]
-    Anvil["Anvil-Bus<br/>(iceoryx2)"]
+    Anvil["Anvil-Bus<br/>(Shared Memory)"]
     Plc["forgeiec_plc<br/>(SPS-Zyklus)"]
 
     Panel ---|"läuft auf"| Screen

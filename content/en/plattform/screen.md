@@ -44,7 +44,7 @@ flowchart LR
     Panel["HMI panel<br/>(Touch-PC at the cabinet)"]
     Screen["Screen<br/>(CEF kiosk)"]
     Hearth["Hearth<br/>(HMI renderer)"]
-    Anvil["Anvil bus<br/>(iceoryx2)"]
+    Anvil["Anvil bus<br/>(shared memory)"]
     Plc["forgeiec_plc<br/>(PLC cycle)"]
 
     Panel ---|"runs on"| Screen

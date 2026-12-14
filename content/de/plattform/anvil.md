@@ -27,7 +27,7 @@ September 2026 `anvil-server`, der Dienst `forgeiec-anvil-server.service`.)
 +-----------+        |  (anvild)           |-----------------------+
                      +---------------------+                       |
                                                                    v
-   +------------------+   Anvil-Bus (iceoryx2,   +------------------+
+   +------------------+   Anvil-Bus (Shared Memory,   +------------------+
    | forgeiec_plc     |<------------------------>| tongs-* Bridges  |--> Feldgeräte
    | (SPS-Zyklus)     |   Zero-Copy Shared Mem.) | (je Segment ein  |
    +------------------+            ^             |  Prozess)        |
@@ -134,7 +134,7 @@ Ziel-SPS installiert.
 |-------------|------|
 | **Sprache** | Rust |
 | **Kommunikation** | gRPC (tonic/prost) |
-| **IPC** | Anvil-Bus (iceoryx2, Zero-Copy Shared Memory) |
+| **IPC** | Anvil-Bus (Zero-Copy Shared Memory) |
 | **Konfiguration** | TOML |
 | **Plattformen** | x86_64, ARM64, ARMv7 (Linux) |
 | **Prozessmodell** | systemd-Daemon + Subprozesse |

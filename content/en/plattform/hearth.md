@@ -53,14 +53,14 @@ below describes the intended scope — not all of it is implemented.
 
 ## Platform Integration
 
-Hearth reads the process data directly from the Anvil bus (iceoryx2,
+Hearth reads the process data directly from the Anvil bus (shared memory,
 without copying) — the same path the runtime uses internally.
 Instructions to the plant go to the Anvil server (anvild). Access is
 through the web browser — no installation required on the operator
 device.
 
 ```
-Browser  --->  Hearth (web server)  <---  Anvil bus (iceoryx2)  <---  forgeiec_plc (PLC cycle)
+Browser  --->  Hearth (web server)  <---  Anvil bus  <---  forgeiec_plc (PLC cycle)
                        |
                        +--- instructions --->  Anvil server (anvild)
 ```

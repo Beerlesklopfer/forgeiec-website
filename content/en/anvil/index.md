@@ -10,7 +10,7 @@ hardened and refined. **Anvil** is the intermediate layer between the
 PLC runtime and the fieldbus bridges. This is where your process data
 is forged: received, transformed and distributed to the right recipients.
 
-Anvil uses a zero-copy shared memory transport based on iceoryx2
+Anvil uses a zero-copy shared memory transport
 for communication between the processes. No serialization, no copies, no compromises.
 
 ---
@@ -24,7 +24,7 @@ for communication between the processes. No serialization, no copies, no comprom
 +-----------+        |  (anvild)           |-----------------------+
                      +---------------------+                       |
                                                                    v
-   +------------------+   Anvil bus (iceoryx2,   +------------------+
+   +------------------+   Anvil bus (shared memory,   +------------------+
    | forgeiec_plc     |<------------------------>| tongs-* bridges  |--> field devices
    | (PLC cycle)      |   zero-copy shared mem.) | (one process     |
    +------------------+                          |  per segment)    |
@@ -100,7 +100,7 @@ nor other bridges.
 
 ## Technical Details
 
-- **IPC Framework**: Anvil bus (iceoryx2, zero-copy shared memory)
+- **IPC Framework**: Anvil bus (zero-copy shared memory)
 - **Architecture**: One publisher/subscriber channel per bus segment
 - **Data Format**: Raw IEC variables — no serialization, no overhead
 - **Platforms**: x86_64, ARM64, ARMv7 (Linux)

@@ -53,14 +53,14 @@ beschreibt den angestrebten Umfang — nicht alles davon ist umgesetzt.
 
 ## Integration in die Plattform
 
-Hearth liest die Prozessdaten direkt vom Anvil-Bus (iceoryx2, ohne
+Hearth liest die Prozessdaten direkt vom Anvil-Bus (Shared Memory, ohne
 Kopie) — denselben Weg, den die Runtime intern nutzt. Anweisungen an
 die Anlage gibt Hearth an den Anvil-Server (anvild). Der Zugriff
 erfolgt über den Webbrowser — keine Installation auf dem Bediengerät
 erforderlich.
 
 ```
-Browser  --->  Hearth (Web-Server)  <---  Anvil-Bus (iceoryx2)  <---  forgeiec_plc (SPS-Zyklus)
+Browser  --->  Hearth (Web-Server)  <---  Anvil-Bus  <---  forgeiec_plc (SPS-Zyklus)
                        |
                        +--- Anweisungen --->  Anvil-Server (anvild)
 ```

@@ -10,8 +10,7 @@ gehärtet und veredelt. **Anvil** ist die Zwischenschicht zwischen dem
 SPS-Laufzeitsystem und den Feldbus-Bridges. Hier werden Ihre Prozessdaten
 geschmiedet: empfangen, transformiert und an die richtigen Empfänger verteilt.
 
-Anvil nutzt intern eine Zero-Copy-Shared-Memory-Transportschicht auf Basis
-von iceoryx2 für die Kommunikation zwischen den Prozessen. Keine Serialisierung, keine Kopien,
+Anvil nutzt intern eine Zero-Copy-Shared-Memory-Transportschicht für die Kommunikation zwischen den Prozessen. Keine Serialisierung, keine Kopien,
 keine Kompromisse.
 
 ---
@@ -25,7 +24,7 @@ keine Kompromisse.
 +-----------+        |  (anvild)           |-----------------------+
                      +---------------------+                       |
                                                                    v
-   +------------------+   Anvil-Bus (iceoryx2,   +------------------+
+   +------------------+   Anvil-Bus (Shared Memory,   +------------------+
    | forgeiec_plc     |<------------------------>| tongs-* Bridges  |--> Feldgeräte
    | (SPS-Zyklus)     |   Zero-Copy Shared Mem.) | (je Segment ein  |
    +------------------+                          |  Prozess)        |
@@ -101,7 +100,7 @@ weder die SPS noch andere Bridges.
 
 ## Technische Details
 
-- **IPC-Framework**: Anvil-Bus (iceoryx2, Zero-Copy Shared Memory)
+- **IPC-Framework**: Anvil-Bus (Zero-Copy Shared Memory)
 - **Architektur**: Ein Publisher/Subscriber-Kanal pro Bus-Segment
 - **Datenformat**: Rohe IEC-Variablen — keine Serialisierung, kein Overhead
 - **Plattformen**: x86_64, ARM64, ARMv7 (Linux)

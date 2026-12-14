@@ -39,7 +39,7 @@ full: true
 <tr><td>deploy</td><td><code>deploy.sh</code> und <code>deploy.fish</code> gleichen den Vorlagen</td></tr>
 <tr><td>machete</td><td>keine ungenutzte Abhängigkeit</td></tr>
 <tr><td>unsafe</td><td>jede Crate verbietet <code>unsafe</code>; nur das Anvil-Modul von <code>tongs-runtime</code> darf es; dazu ein <code>cargo geiger</code>-Bericht</td></tr>
-<tr><td>lock</td><td>alle <code>iceoryx2</code>-Pakete in <code>Cargo.lock</code> tragen dieselbe Version</td></tr>
+<tr><td>lock</td><td>alle Pakete der Shared-Memory-Schicht in <code>Cargo.lock</code> tragen dieselbe Version</td></tr>
 <tr><td>audit</td><td>bekannte Sicherheitslücken (RustSec); Lücken sind Fehler</td></tr>
 <tr><td>deny</td><td>Lizenzen, doppelte Versionen und Quellen der Abhängigkeiten (<code>deny.toml</code>)</td></tr>
 <tr><td>msrv</td><td>der Code baut mit der zugesagten Mindestversion von Rust (1.88)</td></tr>

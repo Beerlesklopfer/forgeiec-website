@@ -51,7 +51,7 @@ Was diese Seite zeigt, ist am Projekt belegt. Wie ich dabei vorgehe, steht auf d
 <article class="card">
 <p class="card-kicker">Systemarchitektur</p>
 <h3>Prozesse, Shared Memory, gRPC</h3>
-<p>Kommunikation zwischen Prozessen über Shared Memory (iceoryx2), zwischen Werkzeug und Steuerung über gRPC und Protobuf.</p>
+<p>Kommunikation zwischen Prozessen über Shared Memory, zwischen Werkzeug und Steuerung über gRPC und Protobuf.</p>
 </article>
 <article class="card">
 <p class="card-kicker">Qualität</p>
