@@ -16,7 +16,7 @@ zero-copy IPC and gRPC.
 | | Component | Remit | Status |
 |:---:|---|---|---|
 | {{< comp-icon "studio" >}}   | **ForgeIEC Studio** | IEC 61131-3 IDE + bus config + AI assistant | ST editor {{< status "use" >}}, LD/FBD/SFC {{< status "plan" "planned: 0.3/0.4/0.5" >}} |
-| {{< comp-icon "anvild" >}}   | **Anvil server (anvild)** | PLC runtime + Anvil bus (iceoryx2) between the processes | {{< status "use" >}} |
+| {{< comp-icon "anvild" >}}   | **Anvil server (anvild)** | PLC runtime + Anvil bus between the processes | {{< status "use" >}} |
 | {{< comp-icon "tongs" >}}    | **tongs-***         | Fieldbus bridges: Modbus TCP/RTU available, LoRaWAN in progress (focus), EtherCAT / PROFIBUS / EtherNet/IP as skeleton | {{< status "wip" "mixed" >}} |
 | {{< comp-icon "hearth" >}}   | **Hearth**          | Operator interface (HMI), reads process data directly from the Anvil bus | {{< status "wip" "preview" >}} |
 | {{< comp-icon "screen" >}}   | **Screen**          | Industrial kiosk browser (HMI panel) | {{< status "use" "available as package" >}} |
@@ -50,7 +50,7 @@ Rust/Tokio daemon on the target PLC. Multi-task scheduler with
 pthread parallelism, deterministic scan cycles, gRPC listener for
 Studio, subprocess manager for the bus bridges.
 
-Built in is **Anvil** — the Anvil bus, a zero-copy shared-memory layer based on iceoryx2, between
+Built in is **Anvil** — the Anvil bus, a zero-copy shared-memory layer, between
 runtime, bridges and external subscribers. ABI probe against
 type-hash drift; segments of crashed peers are reaped automatically,
 without touching live peers. Wire protocol for status, I/O,
@@ -104,7 +104,7 @@ backend for NetworkManager / timedated / localed.
 {{< components "hearth" >}}
 
 Operator interface (HMI), as a preview. Hearth reads the process
-data directly from the Anvil bus (iceoryx2, without copying) — the
+data directly from the Anvil bus (shared memory, without copying) — the
 same path the runtime uses internally; anvild writes the matching
 descriptor to `/etc/forgeiec/hearth/descriptor.toml`. Available as
 the `forgeiec-hearth-server` package in the APT and RPM repositories.

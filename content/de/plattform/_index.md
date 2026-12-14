@@ -22,7 +22,7 @@ gRPC.
 | | Komponente | Auftrag | Stand |
 |:---:|---|---|---|
 | {{< comp-icon "studio" >}}   | **ForgeIEC Studio** | IEC-61131-3-IDE + Bus-Konfig + KI-Helfer | ST-Editor {{< status "use" >}}, LD/FBD/SFC {{< status "plan" "geplant: 0.3/0.4/0.5" >}} |
-| {{< comp-icon "anvild" >}}   | **Anvil-Server (anvild)** | SPS-Runtime + Anvil-Bus (iceoryx2) zwischen den Prozessen | {{< status "use" >}} |
+| {{< comp-icon "anvild" >}}   | **Anvil-Server (anvild)** | SPS-Runtime + Anvil-Bus zwischen den Prozessen | {{< status "use" >}} |
 | {{< comp-icon "tongs" >}}    | **tongs-***         | Feldbus-Bridges: Modbus TCP/RTU verfügbar, LoRaWAN in Arbeit (Schwerpunkt), EtherCAT / PROFIBUS / EtherNet/IP als Gerüst | {{< status "wip" "gemischt" >}} |
 | {{< comp-icon "hearth" >}}   | **Hearth**          | Bedienoberfläche (HMI), liest die Prozessdaten direkt vom Anvil-Bus | {{< status "wip" "Vorschau" >}} |
 | {{< comp-icon "screen" >}}   | **Screen**          | Industrieller Kiosk-Browser (Bedienpanel) | {{< status "use" "als Paket verfügbar" >}} |
@@ -56,7 +56,7 @@ Rust/Tokio-Daemon auf der Ziel-SPS. Multi-Task-Scheduler mit
 pthread-Parallelität, deterministische Scan-Cycles, gRPC-Listener
 für das Studio, Subprozess-Manager für die Bus-Bridges.
 
-Eingebaut ist **Anvil** — der Anvil-Bus, eine Zero-Copy-Shared-Memory-Schicht auf Basis von iceoryx2,
+Eingebaut ist **Anvil** — der Anvil-Bus, eine Zero-Copy-Shared-Memory-Schicht,
 zwischen Runtime, Bridges und externen Subscribern. ABI-Probe gegen
 Type-Hash-Drift; Segmente abgestürzter Peers werden automatisch
 zurückgeholt, ohne lebende Peers anzutasten. Wire-Protokoll für
@@ -111,7 +111,7 @@ localed.
 {{< components "hearth" >}}
 
 Bedienoberfläche (HMI), als Vorschau. Hearth liest die Prozessdaten
-direkt vom Anvil-Bus (iceoryx2, ohne Kopie) — denselben Weg, den die
+direkt vom Anvil-Bus (Shared Memory, ohne Kopie) — denselben Weg, den die
 Runtime intern nutzt; anvild legt den passenden Descriptor unter
 `/etc/forgeiec/hearth/descriptor.toml` ab. Als Paket
 `forgeiec-hearth-server` im APT- und RPM-Repository verfügbar.

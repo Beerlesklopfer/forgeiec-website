@@ -40,7 +40,7 @@ full: true
 <tr><td>deploy</td><td><code>deploy.sh</code> and <code>deploy.fish</code> equal their templates</td></tr>
 <tr><td>machete</td><td>no unused dependency</td></tr>
 <tr><td>unsafe</td><td>every crate forbids <code>unsafe</code>; only the Anvil module of <code>tongs-runtime</code> may use it; plus a <code>cargo geiger</code> report</td></tr>
-<tr><td>lock</td><td>all <code>iceoryx2</code> packages in <code>Cargo.lock</code> have one version</td></tr>
+<tr><td>lock</td><td>all packages of the shared-memory layer in <code>Cargo.lock</code> have one version</td></tr>
 <tr><td>audit</td><td>known vulnerabilities (RustSec); vulnerabilities fail</td></tr>
 <tr><td>deny</td><td>licences, duplicate versions and sources of the dependencies (<code>deny.toml</code>)</td></tr>
 <tr><td>msrv</td><td>the code builds with the promised minimum Rust version (1.88)</td></tr>

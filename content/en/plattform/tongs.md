@@ -129,7 +129,7 @@ slave_id = 1
 |----------|-------|
 | **Language** | Rust |
 | **Modbus Crate** | tokio-modbus 0.17 |
-| **IPC** | Anvil bus (iceoryx2, zero-copy shared memory) |
+| **IPC** | Anvil bus (zero-copy shared memory) |
 | **Process Model** | One daemon per active segment |
 | **Platforms** | x86_64, ARM64, ARMv7 (Linux) |
 | **Licence** | AGPL-3.0-or-later |

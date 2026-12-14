@@ -27,7 +27,7 @@ between the PLC program and the fieldbus bridges. The runtime daemon, the
 +-----------+        |  (anvild)           |-----------------------+
                      +---------------------+                       |
                                                                    v
-   +------------------+   Anvil bus (iceoryx2,   +------------------+
+   +------------------+   Anvil bus (shared memory,   +------------------+
    | forgeiec_plc     |<------------------------>| tongs-* bridges  |--> field devices
    | (PLC cycle)      |   zero-copy shared mem.) | (one process     |
    +------------------+            ^             |  per segment)    |
@@ -131,7 +131,7 @@ generated C++ code at deployment time.
 |----------|-------|
 | **Language** | Rust |
 | **Communication** | gRPC (tonic/prost) |
-| **IPC** | Anvil bus (iceoryx2, zero-copy shared memory) |
+| **IPC** | Anvil bus (zero-copy shared memory) |
 | **Configuration** | TOML |
 | **Platforms** | x86_64, ARM64, ARMv7 (Linux) |
 | **Process Model** | systemd daemon + subprocesses |

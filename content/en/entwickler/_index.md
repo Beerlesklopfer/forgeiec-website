@@ -52,7 +52,7 @@ Everything on this page is backed by the project. How I go about it is described
 <article class="card">
 <p class="card-kicker">System architecture</p>
 <h3>Processes, shared memory, gRPC</h3>
-<p>Inter-process communication over shared memory (iceoryx2); between tool and controller over gRPC and protobuf.</p>
+<p>Inter-process communication over shared memory; between tool and controller over gRPC and protobuf.</p>
 </article>
 <article class="card">
 <p class="card-kicker">Quality</p>
