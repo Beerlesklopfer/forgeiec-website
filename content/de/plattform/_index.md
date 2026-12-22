@@ -172,8 +172,8 @@ CI: ein signiertes APT-Repository für Debian/Ubuntu und ein
 signiertes RPM-Repository für AlmaLinux 9 und Fedora 44.
 
 **Herkunft.** ForgeIEC entstand aus **OpenPLC v3** (Thiago Alves und
-Mitwirkende) und ist inzwischen vollständig neu geschrieben; es enthält
-keinen OpenPLC-Code mehr. Danke an OpenPLC für den Anfang.
+Mitwirkende) und wurde seitdem weitgehend neu geschrieben. Danke an
+OpenPLC für den Anfang.
 IEC-61131-3-Code übersetzt ein eigener Compiler-Kern nach C++;
 die objektorientierten Erweiterungen der Norm sind in Arbeit.
 Die [Gründungsgeschichte](/de/news/die-forgeiec-geschichte/) erzählt den Weg.

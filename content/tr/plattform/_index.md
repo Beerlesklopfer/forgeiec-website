@@ -82,7 +82,7 @@ entegrasyonu. Otomasyon ile uretim planlamasi arasindaki kopru.
 
 <div style="text-align:center; padding: 2rem;">
 
-**Koken** -- ForgeIEC, [OpenPLC v3](https://autonomylogic.com/) (Thiago Alves ve katkida bulunanlar) temelinden dogdu ve o zamandan beri tamamen yeniden yazildi; artik OpenPLC kodu icermiyor. Baslangic icin OpenPLC'ye tesekkur ederiz.
+**Koken** -- ForgeIEC, [OpenPLC v3](https://autonomylogic.com/) (Thiago Alves ve katkida bulunanlar) temelinden dogdu ve o zamandan beri buyuk olcude yeniden yazildi. Baslangic icin OpenPLC'ye tesekkur ederiz.
 
 **Araclar AGPL-3.0-or-later lisansli. Kontrolcu basina lisans ucreti yok. Satici bagimliligi yok.**
 

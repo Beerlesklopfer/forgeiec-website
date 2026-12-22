@@ -87,8 +87,8 @@ de la produccion.
 <div style="text-align:center; padding: 2rem;">
 
 **Origen** — ForgeIEC surgio de [OpenPLC v3](https://autonomylogic.com/)
-(Thiago Alves y colaboradores) y desde entonces ha sido reescrito por
-completo; ya no contiene codigo de OpenPLC. Gracias a OpenPLC por el comienzo.
+(Thiago Alves y colaboradores) y desde entonces ha sido reescrito en
+gran parte. Gracias a OpenPLC por el comienzo.
 
 **Herramientas bajo AGPL-3.0-or-later. Sin tarifa de licencia por controlador. Sin dependencia de proveedor.**
 

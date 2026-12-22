@@ -29,4 +29,4 @@ Diagram, and Sequential Function Chart. Each construct is documented
 with the IEC standard's definition first, then ForgeIEC-specific
 notes underneath, then the LLM auto-fix block. Many pages also keep
 historical notes on the matiec compiler, which early ForgeIEC
-versions used; ForgeIEC no longer uses matiec.
+versions used; ForgeIEC no longer uses matiec for compiling.

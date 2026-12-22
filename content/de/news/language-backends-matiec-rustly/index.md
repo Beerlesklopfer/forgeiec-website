@@ -1,14 +1,14 @@
 ---
 title: "Rückblick Mai 2026: matiec → matiec++ → rustly als geplanter Evolutionspfad"
 date: 2026-05-14
-summary: "Der Plan vom Mai 2026, inzwischen überholt: matiec, matiec++ und rustly als Reihenfolge. Heute übersetzt ein eigener Compiler-Kern nach C++; matiec wird nicht mehr verwendet."
+summary: "Der Plan vom Mai 2026, inzwischen überholt: matiec, matiec++ und rustly als Reihenfolge. Heute erzeugt ein eigener Compiler-Kern C++; matiec wird zum Übersetzen nicht mehr verwendet."
 components: [studio]
 ---
 
 {{< components "studio" >}}
 
 {{< callout type="note" title="Nachtrag Oktober 2026, ergänzt Dezember 2026" >}}
-matiec ist abgelöst und wird in ForgeIEC nicht mehr verwendet. ForgeIEC
+matiec ist abgelöst und wird in ForgeIEC zum Übersetzen nicht mehr verwendet. ForgeIEC
 übersetzt ST mit einem eigenen Kern nach C++; die objektorientierten
 Erweiterungen (METHOD, INTERFACE, EXTENDS) sind dort in Arbeit. Der folgende Beitrag gibt den Plan vom Mai 2026 wieder;
 die beschriebene Reihenfolge matiec → matiec++ → rustly ist so nicht

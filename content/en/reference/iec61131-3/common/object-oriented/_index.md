@@ -19,7 +19,7 @@ reference types.
 ForgeIEC's parser (tree-sitter-st) is being extended to cover
 the OOP layer ahead of the codegen pipeline that emits it.
 **matiec does not implement any of these constructs**; ForgeIEC
-no longer uses matiec. ForgeIEC's own compiler core translates
+no longer uses matiec for compiling. ForgeIEC's own compiler core translates
 IEC 61131-3 into C++; OOP support in that pipeline is **on the
 roadmap**.
 

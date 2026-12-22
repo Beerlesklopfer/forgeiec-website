@@ -164,8 +164,8 @@ Debian/Ubuntu and a signed RPM repository for AlmaLinux 9 and
 Fedora 44.
 
 **Origin.** ForgeIEC grew out of **OpenPLC v3** (Thiago Alves and
-contributors) and has since been completely rewritten; it no longer
-contains any OpenPLC code. Thanks to OpenPLC for the start. IEC
+contributors) and has since been largely rewritten. Thanks to OpenPLC
+for the start. IEC
 61131-3 code is translated to C++ by ForgeIEC's own compiler core;
 the object-oriented extensions of the standard are in progress. The [founding story](/en/news/die-forgeiec-geschichte/)
 tells the path.

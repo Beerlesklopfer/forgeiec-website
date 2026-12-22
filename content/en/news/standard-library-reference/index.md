@@ -8,7 +8,7 @@ components: [studio]
 {{< components "studio" >}}
 
 {{< callout type="note" title="Addendum December 2026" >}}
-ForgeIEC no longer uses matiec: IEC 61131-3 code is translated to
+ForgeIEC no longer uses matiec for compiling: IEC 61131-3 code is translated to
 C++ by an own compiler core, and the runtime on the PLC builds it
 with g++. The matiec quirks below describe the state of May 2026.
 {{< /callout >}}

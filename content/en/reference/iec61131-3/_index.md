@@ -11,7 +11,7 @@ the international standard for PLC programming languages.
 ForgeIEC translates IEC 61131-3 code into C++ with its **own
 compiler core**; the runtime on the PLC builds that C++ with g++.
 Early ForgeIEC versions used the matiec compiler (`iec2c`); ForgeIEC
-no longer uses it. The **matiec conformance** sections that remain
+no longer uses it for compiling. The **matiec conformance** sections that remain
 on many pages describe how matiec handles a construct — useful
 background when you maintain code that must also build with
 matiec, but not a description of ForgeIEC's current compiler. This

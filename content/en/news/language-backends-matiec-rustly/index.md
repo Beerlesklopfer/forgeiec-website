@@ -1,14 +1,14 @@
 ---
 title: "Looking back to May 2026: matiec → matiec++ → rustly as the planned evolution path"
 date: 2026-05-14
-summary: "The plan of May 2026, since superseded: matiec, matiec++ and rustly in that order. Today an own compiler core translates to C++; matiec is no longer used."
+summary: "The plan of May 2026, since superseded: matiec, matiec++ and rustly in that order. Today an own compiler core generates C++; matiec is no longer used for compiling."
 components: [studio]
 ---
 
 {{< components "studio" >}}
 
 {{< callout type="note" title="Addendum October 2026, extended December 2026" >}}
-matiec has been replaced and is no longer used in ForgeIEC. ForgeIEC
+matiec has been replaced and is no longer used for compiling in ForgeIEC. ForgeIEC
 translates ST into C++ with an own core; the object-oriented
 extensions (METHOD, INTERFACE, EXTENDS) are in progress there. The post
 below reflects the plan of May 2026; the order matiec → matiec++ →

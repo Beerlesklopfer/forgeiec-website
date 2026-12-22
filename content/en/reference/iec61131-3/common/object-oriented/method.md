@@ -164,7 +164,7 @@ iec_bison.yy`) does not include any METHOD production. Source
 files that contain `METHOD … END_METHOD` blocks fail at
 parse-time with an "unexpected token" error.
 
-ForgeIEC no longer uses matiec; this note matters only for code
+ForgeIEC no longer uses matiec for compiling; this note matters only for code
 that must also build with matiec.
 
 ## ForgeIEC notes

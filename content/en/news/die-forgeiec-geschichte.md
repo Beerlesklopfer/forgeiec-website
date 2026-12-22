@@ -2,7 +2,7 @@
 title: "From the first byte: the ForgeIEC story"
 date: 2026-05-13
 weight: 1
-summary: "How a fork of OpenPLC v3 became an independent, completely rewritten IEC 61131-3 platform"
+summary: "How a fork of OpenPLC v3 became an independent, largely rewritten IEC 61131-3 platform"
 components: [studio, anvild, tongs]
 ---
 
@@ -13,7 +13,7 @@ This post describes the state of May 2026. In October 2026 it was
 brought up to date: matiec has been replaced, the security figures
 are unified, and the origin is described without a year. In December
 2026 the origin was clarified: ForgeIEC grew out of OpenPLC v3 and has
-since been completely rewritten; it no longer contains any OpenPLC code.
+since been largely rewritten.
 {{< /callout >}}
 
 ## The beginning — a fork of OpenPLC v3
@@ -24,12 +24,11 @@ that IEC 61131-3 code can run on regular Linux hardware, without
 a commercial editor licence, without vendor lock-in. Thanks go to
 OpenPLC and its community for that.
 
-From that starting point ForgeIEC was **completely rewritten**,
+From that starting point ForgeIEC was **largely rewritten**,
 step by step: a native desktop editor, its own runtime, its own
-fieldbus services and its own compiler core that translates IEC
-61131-3 code to C++. Today ForgeIEC **no longer contains any
-OpenPLC code**, and the former IEC compiler matiec is no longer
-used either. The object-oriented extensions of the standard
+fieldbus services and its own compiler core that generates C++
+from IEC 61131-3 code. The former IEC compiler matiec is no longer
+used for compiling. The object-oriented extensions of the standard
 (METHOD, INTERFACE, EXTENDS) are in progress in the compiler core.
 
 ---
