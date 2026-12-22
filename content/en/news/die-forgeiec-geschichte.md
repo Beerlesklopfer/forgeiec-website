@@ -8,7 +8,7 @@ components: [studio, anvild, tongs]
 
 {{< components "studio,anvild,tongs" >}}
 
-{{< callout type="note" title="Revised in October 2026" >}}
+{{< callout type="note" title="Revised in October 2026, amended in December 2026" >}}
 This post describes the state of May 2026. In October 2026 it was
 brought up to date: matiec has been replaced, the security figures
 are unified, and the origin is described without a year. In December
@@ -25,7 +25,7 @@ a commercial editor licence, without vendor lock-in. Thanks go to
 OpenPLC and its community for that.
 
 From that starting point ForgeIEC was **largely rewritten**,
-step by step: a native desktop editor, its own runtime, its own
+step by step: a native desktop editor, a largely new runtime, its own
 fieldbus services and its own compiler core that generates C++
 from IEC 61131-3 code. The former IEC compiler matiec is no longer
 used for compiling. The object-oriented extensions of the standard

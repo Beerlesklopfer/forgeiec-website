@@ -8,12 +8,12 @@ components: [studio, anvild, tongs]
 
 {{< components "studio,anvild,tongs" >}}
 
-{{< callout type="note" title="Überarbeitet im Oktober 2026" >}}
+{{< callout type="note" title="Überarbeitet im Oktober 2026, ergänzt im Dezember 2026" >}}
 Dieser Beitrag beschreibt den Stand vom Mai 2026. Im Oktober 2026 wurde
 er an den heutigen Stand angepasst: matiec ist abgelöst, die
 Sicherheitsangaben sind vereinheitlicht, die Herkunft ist ohne
 Jahreszahl beschrieben. Im Dezember 2026 wurde die Herkunft
-präzisiert: ForgeIEC entstand aus OpenPLC v3 und ist inzwischen
+präzisiert: ForgeIEC entstand aus OpenPLC v3 und wurde
 seitdem weitgehend neu geschrieben.
 {{< /callout >}}
 
@@ -27,7 +27,7 @@ Dafür gebührt OpenPLC und seiner Gemeinschaft Dank.
 
 Von diesem Ausgangspunkt aus wurde ForgeIEC Schritt für Schritt
 **weitgehend neu geschrieben**: ein nativer Desktop-Editor, eine
-eigene Runtime, eigene Feldbus-Dienste und ein eigener
+weitgehend neue Runtime, eigene Feldbus-Dienste und ein eigener
 Compiler-Kern, der aus IEC-61131-3-Code C++ erzeugt. Der frühere
 IEC-Compiler matiec wird zum Übersetzen nicht mehr verwendet. Die
 objektorientierten Erweiterungen der Norm (METHOD, INTERFACE,

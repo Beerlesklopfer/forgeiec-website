@@ -80,7 +80,7 @@ ForgeIEC هي منصة أتمتة صناعية متكاملة -- من بيئة �
 
 <div style="text-align:center; padding: 2rem;">
 
-**الأصل** — نشأ ForgeIEC من [OpenPLC v3](https://autonomylogic.com/)
+**الأصل** — نشأ ForgeIEC من [OpenPLC v3](https://www.openplcproject.com/)
 (Thiago Alves والمساهمون)، ثم أُعيدت كتابة معظمه منذ ذلك الحين.
 نشكر OpenPLC على نقطة البداية.
 
