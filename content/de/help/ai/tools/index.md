@@ -87,7 +87,7 @@ Preview + Apply-Workflow:
   Editor-Highlight)
 - **Vollständiger Compile** — wie der Build-Knopf in der Toolbar;
   läuft seit 2026-05 über den C++-Codegen-Pfad (FCxxProjectEmitter).
-  Der alte matiec-/C-Pfad ist deprecated.
+  Der frühere matiec-/C-Pfad wird nicht mehr verwendet.
 - **Code generieren** (`codegen.generate`) — die emittierten C++-
   Files (`Gen<POU>.h/.cpp` + `AnvilGen.h` + `BellowsGen.h` +
   `GvlGen.h` + `runtime_main.cpp` + `CMakeLists.txt`) anschauen

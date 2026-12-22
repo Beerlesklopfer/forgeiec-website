@@ -86,10 +86,9 @@ de la produccion.
 
 <div style="text-align:center; padding: 2rem;">
 
-**Basado en OpenPLC** — ForgeIEC esta basado en el proyecto
-[OpenPLC](https://autonomylogic.com/) y es totalmente compatible con su
-arquitectura de archivos. Los proyectos OpenPLC existentes se pueden abrir
-y desarrollar directamente.
+**Inspirado en OpenPLC** — la idea de ForgeIEC nacio del proyecto
+[OpenPLC](https://autonomylogic.com/) (Thiago Alves y colaboradores);
+muchas gracias por ello. ForgeIEC es una implementacion independiente.
 
 **Todos los componentes son Open Source. Sin costes de licencia. Sin dependencia de proveedor.**
 

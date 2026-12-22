@@ -103,8 +103,7 @@ END_FOR;
 ```
 
 CONTINUE was introduced in IEC 61131-3 third edition (2013);
-older matiec versions may not accept it. ForgeIEC's matiec
-build does.
+older matiec versions may not accept it.
 
 ## GOTO — NOT in IEC 61131-3 third edition
 

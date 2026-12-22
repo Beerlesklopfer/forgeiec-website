@@ -76,7 +76,7 @@ MES 集成，用于生产订单管理、生产跟踪和可追溯性。连接自�
 
 <div style="text-align:center; padding: 2rem;">
 
-**基于 OpenPLC** -- ForgeIEC 基于 [OpenPLC](https://autonomylogic.com/) 项目，完全兼容其文件架构。现有的 OpenPLC 项目可以直接打开和开发。
+**受 OpenPLC 启发** -- ForgeIEC 的构想源自 [OpenPLC](https://autonomylogic.com/) 项目（Thiago Alves 及贡献者），在此致谢。ForgeIEC 是一个独立的实现。
 
 **所有组件均为开源。无许可费用。无供应商锁定。**
 

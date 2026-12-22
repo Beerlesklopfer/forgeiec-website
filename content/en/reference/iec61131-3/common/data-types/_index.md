@@ -76,6 +76,6 @@ types".
 - The ForgeIEC pool stores every variable's IEC type as a
   string field. The MCP tool `project.list_pool_variables`
   returns it in the `iec_type` field of each entry.
-- The ForgeIEC ST code generator emits matiec-compatible IEC
-  types verbatim — no remapping. A variable declared `INT` in
-  the editor is `INT` to matiec.
+- The editor passes the declared IEC type to the ForgeIEC code
+  generator unchanged — no remapping. A variable declared `INT`
+  in the editor is `INT` to the compiler.

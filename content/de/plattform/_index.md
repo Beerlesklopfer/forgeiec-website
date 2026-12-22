@@ -170,10 +170,10 @@ Ausgeliefert wird über signierte Pakete aus einer automatisierten
 CI: ein signiertes APT-Repository für Debian/Ubuntu und ein
 signiertes RPM-Repository für AlmaLinux 9 und Fedora 44.
 
-ForgeIEC begann als Fork von **OpenPLC** (Thiago Alves); der
-matiec-Compiler wurde durch einen eigenen, objektorientierungsfähigen
-Kern ersetzt. Die [Gründungsgeschichte](/de/news/die-forgeiec-geschichte/)
-erzählt den Weg.
+ForgeIEC ist ein eigenständiges Projekt. Die Idee dazu entstand an
+**OpenPLC** (Thiago Alves und Mitwirkende) — danke dafür. IEC-61131-3-Code
+übersetzt ein eigener, objektorientierungsfähiger Compiler-Kern nach C++.
+Die [Gründungsgeschichte](/de/news/die-forgeiec-geschichte/) erzählt den Weg.
 
 ---
 

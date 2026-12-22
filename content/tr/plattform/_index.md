@@ -82,7 +82,7 @@ entegrasyonu. Otomasyon ile uretim planlamasi arasindaki kopru.
 
 <div style="text-align:center; padding: 2rem;">
 
-**OpenPLC tabanli** -- ForgeIEC, [OpenPLC](https://autonomylogic.com/) projesine dayanir ve dosya mimarisiyle tam uyumludur. Mevcut OpenPLC projeleri dogrudan acilabilir ve gelistirilebilir.
+**OpenPLC'den ilham alindi** -- ForgeIEC fikri [OpenPLC](https://autonomylogic.com/) projesinden (Thiago Alves ve katkida bulunanlar) dogdu; kendilerine tesekkur ederiz. ForgeIEC bagimsiz bir uygulamadir.
 
 **Tum bilesenler Acik Kaynaktir. Lisans ucreti yok. Satici bagimliligi yok.**
 

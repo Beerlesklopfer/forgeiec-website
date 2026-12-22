@@ -28,12 +28,12 @@ partagees, structure de projet unifiee.
 
 ## Compilation et deploiement
 
-Forge Studio compile les programmes IEC localement sur le poste de travail.
-Les fichiers C generes sont transferes vers l'automate cible via gRPC chiffre.
-L'automate n'a besoin que d'un compilateur C -- aucun compilateur IEC n'est
-requis sur le systeme cible.
+Forge Studio traduit les programmes IEC localement sur le poste de travail
+en code C++. Les fichiers generes sont transferes vers l'automate cible via
+gRPC chiffre, ou le runtime les compile avec g++. L'automate n'a besoin que
+de `make` et `g++` -- aucun compilateur IEC n'est requis sur le systeme cible.
 
-- Compilation locale avec `iec2c` (IEC 61131-3 vers C)
+- Traduction locale avec le compilateur propre a ForgeIEC (IEC 61131-3 vers C++)
 - Transfert chiffre vers le systeme cible
 - Generation automatique du Makefile adapte a la plateforme
 - Support des architectures x86_64, ARM64 et ARMv7

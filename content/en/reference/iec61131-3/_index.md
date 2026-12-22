@@ -1,15 +1,20 @@
 ---
 title: "IEC 61131-3"
-summary: "ForgeIEC's IEC 61131-3 dialect — every construct, with the IEC definition, the matiec implementation, and an LLM auto-fix block."
+summary: "ForgeIEC's IEC 61131-3 dialect — every construct, with the IEC definition, ForgeIEC notes, and an LLM auto-fix block."
 weight: 10
 ---
 
 ## IEC 61131-3 in ForgeIEC
 
 ForgeIEC implements [IEC 61131-3 third edition (2013)](https://en.wikipedia.org/wiki/IEC_61131-3),
-the international standard for PLC programming languages. The
-ForgeIEC editor compiles ST and IL through **matiec** today, with
-a [matiec++](#) and [rustly](#) backend in preparation. This
+the international standard for PLC programming languages.
+ForgeIEC translates IEC 61131-3 code into C++ with its **own
+compiler core**; the runtime on the PLC builds that C++ with g++.
+Early ForgeIEC versions used the matiec compiler (`iec2c`); ForgeIEC
+no longer uses it. The **matiec conformance** sections that remain
+on many pages describe how matiec handles a construct — useful
+background when you maintain code that must also build with
+matiec, but not a description of ForgeIEC's current compiler. This
 section documents every construct of the language with the
 following layout:
 
@@ -18,9 +23,9 @@ following layout:
 2. **Syntax** — the formal grammar plus a runnable example.
 3. **Semantics** — what happens at run-time on the PLC.
 4. **IEC reference** — chapter and section number in the standard.
-5. **matiec conformance** — what the matiec compiler actually
-   does with this construct, including known quirks and emit-bugs
-   that an LLM should be aware of.
+5. **matiec conformance** (historical) — what the matiec
+   compiler, used in early ForgeIEC versions, does with this
+   construct, including known quirks and emit-bugs.
 6. **ForgeIEC notes** — Anvil/Bellows namespace rules, pool-
    resolver behaviour, and editor integration.
 7. **LLM auto-fix block** — every page carries an `llm_signals`
@@ -111,7 +116,7 @@ The `where` field constrains the matcher to a layer:
 | `where` value | Matches errors from |
 |---|---|
 | `FStCompiler` | the local ForgeIEC ST front-end (compile button) |
-| `matiec` | matiec's ST→C translator (deploy stage) |
+| `matiec` | matiec's ST→C translator (early ForgeIEC versions; historical) |
 | `gcc` | the PLC-side g++ compile pass |
 | `linker` | g++ link stage on the PLC |
 | `runtime` | anvild / forgeiec-plc runtime errors at scan time |

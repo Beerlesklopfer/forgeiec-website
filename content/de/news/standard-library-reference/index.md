@@ -7,6 +7,12 @@ components: [studio]
 
 {{< components "studio" >}}
 
+{{< callout type="note" title="Nachtrag Dezember 2026" >}}
+ForgeIEC verwendet matiec nicht mehr: IEC-61131-3-Code übersetzt ein
+eigener Compiler-Kern nach C++, den die Runtime auf der Steuerung mit
+g++ baut. Die matiec-Quirks unten beschreiben den Stand vom Mai 2026.
+{{< /callout >}}
+
 ## Worum es geht
 
 PLC-Programmierer haben es bis heute mit zwei sehr unterschiedlichen

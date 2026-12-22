@@ -2,7 +2,7 @@
 title: "From the first byte: the ForgeIEC story"
 date: 2026-05-13
 weight: 1
-summary: "How a fork of OpenPLC became an independent IEC 61131-3 platform — and why"
+summary: "How the idea behind OpenPLC grew into an independent IEC 61131-3 platform — and why"
 components: [studio, anvild, tongs]
 ---
 
@@ -11,44 +11,38 @@ components: [studio, anvild, tongs]
 {{< callout type="note" title="Revised in October 2026" >}}
 This post describes the state of May 2026. In October 2026 it was
 brought up to date: matiec has been replaced, the security figures
-are unified, and the origin is described without a year.
+are unified, and the origin is described without a year. In December
+2026 the role of OpenPLC was clarified: OpenPLC was the inspiration,
+ForgeIEC is an independent project.
 {{< /callout >}}
 
-## The beginning — a fork of OpenPLC
+## The beginning — the idea of OpenPLC
 
-ForgeIEC started as a **fork of OpenPLC** — the open PLC runtime by
-**Thiago Alves** and its contributors, written in C/C++ with a
-web-based configuration UI in Python/Flask.
-<!-- ENTWURF: Year of the fork open — git shows the author's own work only from February 2026 (audit W-17); the owner says 2018. No year until there is evidence. -->
+ForgeIEC began with an idea that **OpenPLC** showed first — the
+open PLC runtime by **Thiago Alves** and its contributors: run IEC
+61131-3 code on regular Linux hardware, without a commercial editor
+licence, without vendor lock-in. Thanks go to OpenPLC and its
+community for that.
 
-OpenPLC offers a clear value: you can run IEC 61131-3 code on
-regular Linux hardware, without a commercial editor licence,
-without vendor lock-in. Modbus master, GPIO, Raspberry Pi
-support — all there.
-
-What OpenPLC does not have: a serious **editor**. The web UI is
-fine for small projects, but at industrial complexity it falls
-behind.
-
-OpenPLC continues to be developed by its community; ForgeIEC takes
-over that foundation and builds on it. ForgeIEC has since replaced
-the matiec compiler with an **own, object-oriented-capable core**
-that translates ST into C++ and also handles METHOD, INTERFACE and
-EXTENDS.
+ForgeIEC takes up this idea and implements it **independently** —
+with a native desktop editor, its own
+runtime and its own fieldbus services. IEC 61131-3 code is
+translated to C++ by an **own, object-oriented-capable compiler
+core** that also handles METHOD, INTERFACE and EXTENDS.
 
 ---
 
-## 2026-03-01: The big rebuild begins
+## 2026-03-01: The desktop editor takes shape
 
 With commit `82780f7`
-on **1 March 2026** the next step arrives: a **standalone C++/Qt6
-editor** is introduced into the repository. Native desktop
-application, no browser, no Python/Flask in the UI path anymore.
+on **1 March 2026** the next step arrives: the **standalone
+C++/Qt6 editor** takes shape. Native desktop application, no
+browser.
 
 Same day, the next chunk: **gRPC client in the editor**, plus the
-backend is renamed to `forgeiecd` (commit `93ed9c9`).
-The old HTTP web server gives way to a modern **gRPC pipeline**
-with streaming + protocol versioning.
+backend daemon `forgeiecd` (commit `93ed9c9`). Editor and runtime
+talk over a modern **gRPC pipeline** with streaming + protocol
+versioning.
 
 The next days move fast:
 
@@ -61,8 +55,8 @@ The next days move fast:
 - **7 March** — **Forge Studio branding**, bridge family renamed
   `anvil-*`, dirty-bit management, BusModel MVC
 
-In **one week** a web-UI toolbox turns into a **standalone
-desktop editor with modern architecture**.
+Within **one week** a **standalone desktop editor with modern
+architecture** is in place.
 
 ---
 
@@ -181,6 +175,6 @@ verifiable in the source code (access on request).
 - [Download](/en/download/) — all components via the APT repository
 - Source tree: `ForgeIEC/forgeiec-studio` in the Forgejo — access
   once your SSH public key is enabled
-- Earliest roots:
+- The inspiration:
   [OpenPLC by Thiago Alves](https://www.openplcproject.com/) —
-  where it all began
+  where the idea came from

@@ -91,8 +91,8 @@ ST   result            (* result := a AND (b OR c) *)
 ST bugün varsayılan seçimdir. IL hâlâ şu durumlarda mantıklıdır:
 
   - **Mikrodenetleyici performansı** belirleyici olduğunda — IL,
-    çoğu matiec arka ucunda makine komutlarına 1:1 eşlenir, ara
-    optimizasyon olmadan.
+    makine komutlarına yakındır: her komut akümülatör üzerinde basit
+    bir adımdır.
   - **Eski sistemlerin** uyumlu tutulması gerektiğinde (S5/S7 AWL
     türevi mantık, eski ABB / Beckhoff kurulu taban).
   - **Çok kompakt mantık blokları** — kilitlemeler, mandallar, kenar
