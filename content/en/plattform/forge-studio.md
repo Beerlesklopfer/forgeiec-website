@@ -25,8 +25,8 @@ See the [roadmap](/en/roadmap/).
 
 - **Structured Text (ST)** — {{< status "use" >}} High-level language with syntax highlighting,
   auto-completion, and Tree-sitter-based parsing; own compiler core
-  that also handles the object-oriented extensions (METHOD,
-  INTERFACE, EXTENDS)
+  to C++; the object-oriented extensions (METHOD, INTERFACE,
+  EXTENDS) are in progress
 - **Ladder Diagram (LD)** — {{< status "plan" "planned: 0.3" >}} Familiar representation for switching logic,
   wired directly on screen
 - **Function Block Diagram (FBD)** — {{< status "plan" "planned: 0.4" >}} Graphical editor with

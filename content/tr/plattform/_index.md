@@ -82,9 +82,9 @@ entegrasyonu. Otomasyon ile uretim planlamasi arasindaki kopru.
 
 <div style="text-align:center; padding: 2rem;">
 
-**OpenPLC'den ilham alindi** -- ForgeIEC fikri [OpenPLC](https://autonomylogic.com/) projesinden (Thiago Alves ve katkida bulunanlar) dogdu; kendilerine tesekkur ederiz. ForgeIEC bagimsiz bir uygulamadir.
+**Koken** -- ForgeIEC, [OpenPLC v3](https://autonomylogic.com/) (Thiago Alves ve katkida bulunanlar) temelinden dogdu ve o zamandan beri tamamen yeniden yazildi; artik OpenPLC kodu icermiyor. Baslangic icin OpenPLC'ye tesekkur ederiz.
 
-**Tum bilesenler Acik Kaynaktir. Lisans ucreti yok. Satici bagimliligi yok.**
+**Araclar AGPL-3.0-or-later lisansli. Kontrolcu basina lisans ucreti yok. Satici bagimliligi yok.**
 
 blacksmith@forgeiec.io
 

@@ -9,9 +9,8 @@ components: [studio]
 
 {{< callout type="note" title="Nachtrag Oktober 2026, ergänzt Dezember 2026" >}}
 matiec ist abgelöst und wird in ForgeIEC nicht mehr verwendet. ForgeIEC
-übersetzt ST mit einem eigenen Kern nach C++, der auch die
-objektorientierten Erweiterungen (METHOD, INTERFACE, EXTENDS)
-beherrscht. Der folgende Beitrag gibt den Plan vom Mai 2026 wieder;
+übersetzt ST mit einem eigenen Kern nach C++; die objektorientierten
+Erweiterungen (METHOD, INTERFACE, EXTENDS) sind dort in Arbeit. Der folgende Beitrag gibt den Plan vom Mai 2026 wieder;
 die beschriebene Reihenfolge matiec → matiec++ → rustly ist so nicht
 eingetreten.
 {{< /callout >}}
@@ -95,8 +94,7 @@ Schnittstelle**; der Compiler ist austauschbar.
   dokumentiert, mehr kommen).
 - matiec++-Backend als eigene Codegen-Layer in den Editor
   integrieren. Sprint-Sequenz steht intern.
-- rustly-Evaluation als Drittprojekt anstoßen — Memory-
-  Eintrag `project_rusty_evaluation` fängt das auf.
+- rustly-Evaluation als Drittprojekt anstoßen.
 
 Drei Backends sollten kein Abenteuer sein, sondern eine ruhige
 Migrations-Strategie. Der Grundsatz hat gehalten — das ST ist die

@@ -25,8 +25,8 @@ Siehe [Roadmap](/de/roadmap/).
 
 - **Strukturierter Text (ST)** — {{< status "use" >}} Hochsprache mit Syntax-Hervorhebung,
   Auto-Vervollständigung und Tree-sitter-basiertem Parsing; eigener
-  Compiler-Kern, der auch die objektorientierten Erweiterungen
-  (METHOD, INTERFACE, EXTENDS) beherrscht
+  Compiler-Kern nach C++; die objektorientierten Erweiterungen
+  (METHOD, INTERFACE, EXTENDS) sind in Arbeit
 - **Kontaktplan (KOP/LD)** — {{< status "plan" "geplant: 0.3" >}} Vertraute Darstellung für Schaltlogik,
   direkt am Bildschirm verdrahten
 - **Funktionsbausteindiagramm (FBS/FBD)** — {{< status "plan" "geplant: 0.4" >}} Grafischer Editor mit

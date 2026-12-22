@@ -129,7 +129,7 @@ Die CLA ist ein Entwurf. **Solange sie nicht in Kraft ist, werden keine Beiträg
 <div class="grid grid-2">
 <ul class="ack-list">
 <li><strong>Jörg Bernau (alias „Blacksmith“)</strong><span>Urheber, Architekt und Hauptautor von ForgeIEC</span></li>
-<li><strong>OpenPLC v3 — Thiago Alves und Mitwirkende</strong><span>Inspiration: an OpenPLC entstand die Idee zu ForgeIEC — eine offene SPS auf normaler Linux-Hardware</span></li>
+<li><strong>OpenPLC v3 — Thiago Alves und Mitwirkende</strong><span>Ursprung: ForgeIEC entstand aus OpenPLC v3 und ist inzwischen vollständig neu geschrieben; es enthält keinen OpenPLC-Code mehr</span></li>
 <li><strong>matiec — Edouard Tisserant, Mario de Sousa, Laurent Bessard</strong><span>in frühen Versionen als IEC-Compiler genutzt; heute übersetzt ein eigener Compiler-Kern nach C++</span></li>
 <li><strong>Qt 6 — The Qt Company und Mitwirkende</strong><span>Oberfläche des Studios (LGPL-3.0; Qt Charts GPL-3.0)</span></li>
 <li><strong>gRPC — The gRPC Authors; Protocol Buffers — Google LLC</strong><span>Verbindung Studio ⇄ Runtime (Apache-2.0; BSD-3-Clause)</span></li>

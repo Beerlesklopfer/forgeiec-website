@@ -86,11 +86,11 @@ de la produccion.
 
 <div style="text-align:center; padding: 2rem;">
 
-**Inspirado en OpenPLC** — la idea de ForgeIEC nacio del proyecto
-[OpenPLC](https://autonomylogic.com/) (Thiago Alves y colaboradores);
-muchas gracias por ello. ForgeIEC es una implementacion independiente.
+**Origen** — ForgeIEC surgio de [OpenPLC v3](https://autonomylogic.com/)
+(Thiago Alves y colaboradores) y desde entonces ha sido reescrito por
+completo; ya no contiene codigo de OpenPLC. Gracias a OpenPLC por el comienzo.
 
-**Todos los componentes son Open Source. Sin costes de licencia. Sin dependencia de proveedor.**
+**Herramientas bajo AGPL-3.0-or-later. Sin tarifa de licencia por controlador. Sin dependencia de proveedor.**
 
 blacksmith@forgeiec.io
 

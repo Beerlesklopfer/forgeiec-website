@@ -9,8 +9,8 @@ components: [studio]
 
 {{< callout type="note" title="Addendum October 2026, extended December 2026" >}}
 matiec has been replaced and is no longer used in ForgeIEC. ForgeIEC
-translates ST into C++ with an own core that also handles the
-object-oriented extensions (METHOD, INTERFACE, EXTENDS). The post
+translates ST into C++ with an own core; the object-oriented
+extensions (METHOD, INTERFACE, EXTENDS) are in progress there. The post
 below reflects the plan of May 2026; the order matiec → matiec++ →
 rustly described there did not happen that way.
 {{< /callout >}}
@@ -91,8 +91,7 @@ is the interface**; the compiler is interchangeable.
   more on the way).
 - Integrate the matiec++ backend as its own codegen layer in
   the editor. Sprint sequence is internal.
-- Kick off the rustly evaluation as a third stream — captured
-  in the memory entry `project_rusty_evaluation`.
+- Kick off the rustly evaluation as a third stream.
 
 Three backends were meant as a calm migration strategy, not an
 adventure. The principle held — ST is the interface, the compiler

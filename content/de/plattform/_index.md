@@ -39,7 +39,8 @@ gRPC.
 
 Native C++/Qt6-IDE auf der Workstation (Linux; ein Windows-Build
 existiert, Installer auf Anfrage). Strukturierter Text (ST) mit
-eigenem, objektorientierungsfähigem Compiler-Kern ist im Einsatz;
+eigenem Compiler-Kern ist im Einsatz (objektorientierte Erweiterungen
+in Arbeit);
 LD, FBD und SFC sind für die Releases 0.3, 0.4 und 0.5 geplant
 ([Roadmap](/de/roadmap/)), IL ist abgekündigt.
 Bus-Konfiguration, Live-Monitor,
@@ -170,9 +171,11 @@ Ausgeliefert wird über signierte Pakete aus einer automatisierten
 CI: ein signiertes APT-Repository für Debian/Ubuntu und ein
 signiertes RPM-Repository für AlmaLinux 9 und Fedora 44.
 
-ForgeIEC ist ein eigenständiges Projekt. Die Idee dazu entstand an
-**OpenPLC** (Thiago Alves und Mitwirkende) — danke dafür. IEC-61131-3-Code
-übersetzt ein eigener, objektorientierungsfähiger Compiler-Kern nach C++.
+**Herkunft.** ForgeIEC entstand aus **OpenPLC v3** (Thiago Alves und
+Mitwirkende) und ist inzwischen vollständig neu geschrieben; es enthält
+keinen OpenPLC-Code mehr. Danke an OpenPLC für den Anfang.
+IEC-61131-3-Code übersetzt ein eigener Compiler-Kern nach C++;
+die objektorientierten Erweiterungen der Norm sind in Arbeit.
 Die [Gründungsgeschichte](/de/news/die-forgeiec-geschichte/) erzählt den Weg.
 
 ---

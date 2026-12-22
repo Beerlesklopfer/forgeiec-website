@@ -42,7 +42,7 @@ Everything on this page is backed by the project. How I go about it is described
 <article class="card">
 <p class="card-kicker">Control engineering</p>
 <h3>IEC 61131-3 with an own compiler core</h3>
-<p>An own core translates Structured Text to C++ – including the object-oriented extensions of the standard.</p>
+<p>An own core translates Structured Text to C++; the object-oriented extensions of the standard are in progress.</p>
 </article>
 <article class="card">
 <p class="card-kicker">Field level</p>
