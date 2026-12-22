@@ -93,9 +93,9 @@ ST   result            (* result := a AND (b OR c) *)
 
 Hoy, ST es la opción predeterminada. IL sigue teniendo sentido cuando:
 
-  - **El rendimiento del microcontrolador** es decisivo — IL se
-    corresponde 1:1 con las instrucciones máquina en la mayoría de los
-    back-ends matiec, sin optimización intermedia.
+  - **El rendimiento del microcontrolador** es decisivo — IL está
+    cerca de las instrucciones máquina: cada instrucción es un paso
+    sencillo sobre el acumulador.
   - **Sistemas heredados** deben mantenerse compatibles (lógica derivada
     de S5/S7 AWL, base instalada antigua de ABB / Beckhoff).
   - **Bloques de lógica muy compactos** — interbloqueos, autorretenciones,

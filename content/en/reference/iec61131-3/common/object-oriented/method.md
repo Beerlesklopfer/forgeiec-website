@@ -164,9 +164,8 @@ iec_bison.yy`) does not include any METHOD production. Source
 files that contain `METHOD … END_METHOD` blocks fail at
 parse-time with an "unexpected token" error.
 
-ForgeIEC's older codegen pipeline (`codegen.target = "c"`,
-deprecated since Phase 6 of the ST→C++-Codegen-Sprint) routes
-through matiec and therefore inherits this limitation.
+ForgeIEC no longer uses matiec for compiling; this note matters only for code
+that must also build with matiec.
 
 ## ForgeIEC notes
 

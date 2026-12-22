@@ -32,8 +32,8 @@ zero-copy IPC and gRPC.
 {{< components "studio" >}}
 
 Native C++/Qt6 IDE on the workstation (Linux; a Windows build
-exists, installer on request). Structured Text (ST) with an own,
-object-oriented-capable compiler core is in use; LD, FBD and SFC
+exists, installer on request). Structured Text (ST) with an own
+compiler core is in use (object-oriented extensions in progress); LD, FBD and SFC
 are planned for releases 0.3, 0.4 and 0.5
 ([roadmap](/en/roadmap/)), IL is deprecated. Bus configuration,
 live monitor,
@@ -163,9 +163,12 @@ packages from an automated CI: a signed APT repository for
 Debian/Ubuntu and a signed RPM repository for AlmaLinux 9 and
 Fedora 44.
 
-ForgeIEC started as a fork of **OpenPLC** (Thiago Alves); the matiec
-compiler was replaced by an own, object-oriented-capable core. The
-[founding story](/en/news/die-forgeiec-geschichte/) tells the path.
+**Origin.** ForgeIEC grew out of **OpenPLC v3** (Thiago Alves and
+contributors) and has since been largely rewritten. Thanks to OpenPLC
+for the start. IEC
+61131-3 code is translated to C++ by ForgeIEC's own compiler core;
+the object-oriented extensions of the standard are in progress. The [founding story](/en/news/die-forgeiec-geschichte/)
+tells the path.
 
 ---
 

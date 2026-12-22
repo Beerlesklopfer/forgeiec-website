@@ -101,9 +101,9 @@ ST   result            (* result := a AND (b OR c) *)
 
 ST is the default choice today. IL still makes sense when:
 
-  - **Microcontroller performance** is decisive — IL maps 1:1 to machine
-    instructions in most matiec back-ends, with no intermediate
-    optimisation.
+  - **Microcontroller performance** is decisive — IL stays close to machine
+    instructions: each instruction is one simple step on the
+    accumulator.
   - **Legacy systems** must be kept compatible (S5/S7 AWL-derived logic,
     older ABB / Beckhoff installed base).
   - **Very compact logic blocks** — interlocks, latches, edge conditions

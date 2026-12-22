@@ -25,10 +25,11 @@ Forge Studio 是 ForgeIEC 的集成开发环境，用于按照 IEC 61131-3 标�
 
 ## 编译与部署
 
-Forge Studio 在工作站上本地编译 IEC 程序。生成的 C 文件通过加密的 gRPC 传输到
-目标 PLC。PLC 只需要 C 编译器 -- 目标系统上不需要 IEC 编译器。
+Forge Studio 在工作站上将 IEC 程序本地翻译为 C++ 代码。生成的文件通过加密的
+gRPC 传输到目标 PLC，由运行时使用 g++ 构建。PLC 只需要 `make` 和 `g++` --
+目标系统上不需要 IEC 编译器。
 
-- 使用 `iec2c` 本地编译（IEC 61131-3 到 C）
+- 使用 ForgeIEC 自有编译器本地翻译（IEC 61131-3 到 C++）
 - 加密传输到目标系统
 - 自动生成适配平台的 Makefile
 - 支持 x86_64、ARM64 和 ARMv7 架构

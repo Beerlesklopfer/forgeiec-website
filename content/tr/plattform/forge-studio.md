@@ -27,11 +27,12 @@ birlesik proje yapisi.
 
 ## Derleme ve Dagitim
 
-Forge Studio, IEC programlarini is istasyonunda yerel olarak derler. Olusturulan
-C dosyalari sifrelenmis gRPC uzerinden hedef PLC'ye aktarilir. PLC yalnizca
-bir C derleyicisine ihtiyac duyar -- hedef sistemde IEC derleyicisi gerekmez.
+Forge Studio, IEC programlarini is istasyonunda yerel olarak C++ koduna
+cevirir. Olusturulan dosyalar sifrelenmis gRPC uzerinden hedef PLC'ye aktarilir
+ve orada runtime tarafindan g++ ile derlenir. PLC'nin yalnizca `make` ve
+`g++` araclarina ihtiyaci vardir -- hedef sistemde IEC derleyicisi gerekmez.
 
-- `iec2c` ile yerel derleme (IEC 61131-3'den C'ye)
+- ForgeIEC'in kendi derleyicisiyle yerel ceviri (IEC 61131-3'den C++'a)
 - Hedef sisteme sifrelenmis aktarim
 - Platforma uyarlanmis Makefile'in otomatik olusturulmasi
 - x86_64, ARM64 ve ARMv7 mimarileri destegi

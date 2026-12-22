@@ -2,55 +2,50 @@
 title: "Vom ersten Byte an: die ForgeIEC-Geschichte"
 date: 2026-05-13
 weight: 1
-summary: "Wie aus einem Fork von OpenPLC eine eigenständige IEC-61131-3-Plattform wurde — und warum"
+summary: "Wie aus einem Fork von OpenPLC v3 eine eigenständige, weitgehend neu geschriebene IEC-61131-3-Plattform wurde"
 components: [studio, anvild, tongs]
 ---
 
 {{< components "studio,anvild,tongs" >}}
 
-{{< callout type="note" title="Überarbeitet im Oktober 2026" >}}
+{{< callout type="note" title="Überarbeitet im Oktober 2026, ergänzt im Dezember 2026" >}}
 Dieser Beitrag beschreibt den Stand vom Mai 2026. Im Oktober 2026 wurde
 er an den heutigen Stand angepasst: matiec ist abgelöst, die
 Sicherheitsangaben sind vereinheitlicht, die Herkunft ist ohne
-Jahreszahl beschrieben.
+Jahreszahl beschrieben. Im Dezember 2026 wurde die Herkunft
+präzisiert: ForgeIEC entstand aus OpenPLC v3 und wurde
+seitdem weitgehend neu geschrieben.
 {{< /callout >}}
 
-## Der Anfang — ein Fork von OpenPLC
+## Der Anfang — ein Fork von OpenPLC v3
 
-ForgeIEC begann als **Fork von OpenPLC** — der offenen SPS-Runtime von
-**Thiago Alves** und ihren Mitwirkenden, geschrieben in C/C++ mit einer
-webbasierten Konfigurations-Oberfläche in Python/Flask.
-<!-- ENTWURF: Jahr des Forks offen — Git belegt eigene Arbeit erst ab Februar 2026 (Audit W-17); Eigentümer nennt 2018. Keine Jahreszahl, bis ein Beleg vorliegt. -->
+ForgeIEC begann als **Fork von OpenPLC v3** — der offenen
+SPS-Runtime von **Thiago Alves** und ihren Mitwirkenden. OpenPLC
+zeigt, dass IEC 61131-3-Code auf normaler Linux-Hardware laufen
+kann, ohne kommerzielle Editor-Lizenz, ohne Hersteller-Bindung.
+Dafür gebührt OpenPLC und seiner Gemeinschaft Dank.
 
-OpenPLC hat einen klaren Wert: Sie können IEC 61131-3-Code auf
-normaler Linux-Hardware ausführen, ohne kommerzielle Editor-Lizenz,
-ohne Hersteller-Bindung. Modbus-Master, GPIO, Raspberry-Pi-Support —
-alles drin.
-
-Was OpenPLC nicht hat: einen ernsthaften **Editor**. Die Web-UI
-ist gut für kleine Projekte, aber bei industrieller Komplexität
-fällt sie zurück.
-
-OpenPLC wird von seiner Gemeinschaft weiterentwickelt; ForgeIEC
-übernimmt dieses Fundament und baut darauf auf. Den Compiler matiec
-hat ForgeIEC inzwischen durch einen **eigenen, objektorientierungs­
-fähigen Kern** ersetzt, der ST nach C++ übersetzt und auch METHOD,
-INTERFACE und EXTENDS beherrscht.
+Von diesem Ausgangspunkt aus wurde ForgeIEC Schritt für Schritt
+**weitgehend neu geschrieben**: ein nativer Desktop-Editor, eine
+weitgehend neue Runtime, eigene Feldbus-Dienste und ein eigener
+Compiler-Kern, der aus IEC-61131-3-Code C++ erzeugt. Der frühere
+IEC-Compiler matiec wird zum Übersetzen nicht mehr verwendet. Die
+objektorientierten Erweiterungen der Norm (METHOD, INTERFACE,
+EXTENDS) sind im Compiler-Kern in Arbeit.
 
 ---
 
-## 2026-03-01: Der große Umbau beginnt
+## 2026-03-01: Der Desktop-Editor entsteht
 
 Mit dem Commit `82780f7`
-am **1. März 2026** kommt der nächste Schritt: ein
-**eigenständiger C++/Qt6-Editor** wird ins Repository
-eingeführt. Native Desktop-Anwendung, kein Browser, kein
-Python-Flask im UI-Pfad mehr.
+am **1. März 2026** kommt der nächste Schritt: der
+**eigenständige C++/Qt6-Editor** entsteht. Native
+Desktop-Anwendung, kein Browser.
 
 Gleichen Tag der nächste Brocken: **gRPC-Client im Editor**, plus
-das Backend wird zu `forgeiecd` umbenannt (commit `93ed9c9`).
-Die alte HTTP-Webserver-Bedienung weicht einer modernen
-**gRPC-Pipeline** mit Streaming + Protokoll-Versionierung.
+der Backend-Daemon `forgeiecd` (commit `93ed9c9`). Editor und
+Runtime sprechen über eine moderne **gRPC-Pipeline** mit
+Streaming + Protokoll-Versionierung.
 
 Die nächsten Tage taktet es eng:
 
@@ -63,8 +58,8 @@ Die nächsten Tage taktet es eng:
 - **7. März** — **Forge Studio Branding**, Bridge-Family
   `anvil-*` benannt, Dirty-Bit-Verwaltung, BusModel MVC
 
-In **eine Woche** wird aus einer Web-UI-Toolbox ein
-**eigenständiger Desktop-Editor mit moderner Architektur**.
+In **einer Woche** steht ein **eigenständiger Desktop-Editor
+mit moderner Architektur**.
 
 ---
 
@@ -186,6 +181,6 @@ nachprüfen können (Einsicht auf Anfrage).
 - [Download](/de/download/) — alle Komponenten via APT-Repository
 - Source-Tree: `ForgeIEC/forgeiec-studio` im Forgejo — Zugriff
   nach Freischaltung Ihres SSH-Public-Keys
-- Früheste Wurzeln:
+- Der Ursprung:
   [OpenPLC von Thiago Alves](https://www.openplcproject.com/) — wo
-  alles anfing
+  ForgeIEC als Fork begann

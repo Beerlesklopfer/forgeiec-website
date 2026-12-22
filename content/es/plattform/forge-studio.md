@@ -28,12 +28,12 @@ compartidas, estructura de proyecto unificada.
 
 ## Compilacion y despliegue
 
-Forge Studio compila los programas IEC localmente en la estacion de trabajo.
-Los archivos C generados se transfieren al PLC objetivo mediante gRPC cifrado.
-El PLC solo necesita un compilador C -- no se requiere ningun compilador IEC
-en el sistema objetivo.
+Forge Studio traduce los programas IEC localmente en la estacion de trabajo
+a codigo C++. Los archivos generados se transfieren al PLC objetivo mediante
+gRPC cifrado, donde el runtime los compila con g++. El PLC solo necesita
+`make` y `g++` -- no se requiere ningun compilador IEC en el sistema objetivo.
 
-- Compilacion local con `iec2c` (IEC 61131-3 a C)
+- Traduccion local con el compilador propio de ForgeIEC (IEC 61131-3 a C++)
 - Transferencia cifrada al sistema objetivo
 - Generacion automatica del Makefile adaptado a la plataforma
 - Soporte para arquitecturas x86_64, ARM64 y ARMv7

@@ -93,9 +93,9 @@ ST   result            (* result := a AND (b OR c) *)
 
 ST est le choix par défaut aujourd'hui. IL a encore du sens quand :
 
-  - **La performance microcontrôleur** est décisive — IL se mappe 1:1
-    aux instructions machine dans la plupart des back-ends matiec, sans
-    optimisation intermédiaire.
+  - **La performance microcontrôleur** est décisive — IL reste proche
+    des instructions machine : chaque instruction est une étape simple
+    sur l'accumulateur.
   - **Des systèmes hérités** doivent rester compatibles (logique
     AWL S5/S7-dérivée, base installée plus ancienne ABB / Beckhoff).
   - **Blocs de logique très compacts** — verrouillages, latches,

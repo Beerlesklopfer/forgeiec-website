@@ -30,7 +30,7 @@ solution:
     - icon: "code"
       kicker: "Program"
       title: "Structured Text to IEC 61131-3"
-      text: "A dedicated editor with its own compiler core that also understands object-oriented blocks."
+      text: "A dedicated editor with its own compiler core; object-oriented blocks are in progress."
       points:
         - "ST in use today; LD, FBD and SFC follow in the next versions"
         - "Manufacturers' device descriptions right in the project"

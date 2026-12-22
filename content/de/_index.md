@@ -30,7 +30,7 @@ solution:
     - icon: "code"
       kicker: "Programmieren"
       title: "Strukturierter Text nach IEC 61131-3"
-      text: "Ein eigener Editor mit eigenem Compiler-Kern, der auch objektorientierte Bausteine versteht."
+      text: "Ein eigener Editor mit eigenem Compiler-Kern; objektorientierte Bausteine sind in Arbeit."
       points:
         - "ST heute im Einsatz; KOP, FUP und AS folgen mit den nächsten Versionen"
         - "Gerätebeschreibungen der Hersteller direkt im Projekt"

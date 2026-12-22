@@ -100,9 +100,9 @@ ST   result            (* result := a AND (b OR c) *)
 
 ST ist heute die Default-Wahl. IL bleibt sinnvoll, wenn:
 
-  - **Mikrocontroller-Performance** den Ausschlag gibt — IL bildet sich
-    in den meisten matiec-Backends 1:1 auf Maschinen-Befehle ab, ohne
-    Zwischen-Optimierungen.
+  - **Mikrocontroller-Performance** den Ausschlag gibt — IL liegt nah an
+    den Maschinen-Befehlen: jede Anweisung ist ein einfacher Schritt
+    auf dem Akkumulator.
   - **Altsysteme** kompatibel zu pflegen sind (S5/S7-AWL-portierte Logik,
     älterer ABB-/Beckhoff-Bestand).
   - **Sehr knappe Logik-Blöcke** — Selbsthaltungen, Verriegelungen,

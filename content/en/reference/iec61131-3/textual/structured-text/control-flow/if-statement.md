@@ -105,9 +105,9 @@ matiec implements `IF` / `ELSIF` / `ELSE` exactly as the
 standard requires. No known emit-bugs.
 
 The strict typing rule is enforced more aggressively than some
-operators: `IF a = b THEN …` with `a: INT` and `b: UINT` will
-fail at the matiec layer (after the local FStCompiler accepts
-it). Always wrap one side in the explicit conversion call —
+operators: `IF a = b THEN …` with `a: INT` and `b: UINT` is
+rejected by matiec. Always wrap one side in the explicit
+conversion call —
 see `comparison of integer expressions of different types` in
 the `llm_signals` block.
 

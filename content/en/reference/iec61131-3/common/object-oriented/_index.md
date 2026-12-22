@@ -18,12 +18,10 @@ reference types.
 
 ForgeIEC's parser (tree-sitter-st) is being extended to cover
 the OOP layer ahead of the codegen pipeline that emits it.
-**matiec does not implement any of these constructs** — when
-ForgeIEC's codegen target is `c` (matiec/iec2c, deprecated since
-Phase 6 of the ST→C++-Codegen-Sprint), POUs using OOP fail to
-compile. With the C++-codegen pipeline (`target = "cxx"`,
-default since Phase 5), OOP support is **on the roadmap** but
-not yet emitted.
+**matiec does not implement any of these constructs**; ForgeIEC
+no longer uses matiec for compiling. ForgeIEC's own compiler core translates
+IEC 61131-3 into C++; OOP support in that pipeline is **on the
+roadmap**.
 
 Refer to the individual pages for the current status of each
 construct.

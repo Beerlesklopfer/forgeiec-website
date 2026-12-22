@@ -81,9 +81,9 @@ Modbus TCP/RTU、EtherCAT、Profibus DP のプロトコルブリッジ。各ブ�
 
 <div style="text-align:center; padding: 2rem;">
 
-**OpenPLC ベース** -- ForgeIEC は [OpenPLC](https://autonomylogic.com/) プロジェクトをベースとしており、そのファイルアーキテクチャと完全に互換性があります。既存の OpenPLC プロジェクトをそのまま開いて開発できます。
+**由来** -- ForgeIEC は [OpenPLC v3](https://www.openplcproject.com/)（Thiago Alves 氏と貢献者の皆さん）から生まれ、その後大部分が書き直されました。出発点となった OpenPLC に感謝します。
 
-**すべてのコンポーネントはオープンソース。ライセンス費用なし。ベンダーロックインなし。**
+**ツールは AGPL-3.0-or-later。コントローラーごとのライセンス料なし。ベンダーロックインなし。**
 
 blacksmith@forgeiec.io
 

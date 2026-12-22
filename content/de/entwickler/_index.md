@@ -41,7 +41,7 @@ Was diese Seite zeigt, ist am Projekt belegt. Wie ich dabei vorgehe, steht auf d
 <article class="card">
 <p class="card-kicker">Steuerungstechnik</p>
 <h3>IEC 61131-3 mit eigenem Compiler-Kern</h3>
-<p>Ein eigener Kern übersetzt Strukturierten Text nach C++ – einschließlich der objektorientierten Erweiterungen der Norm.</p>
+<p>Ein eigener Kern übersetzt Strukturierten Text nach C++; die objektorientierten Erweiterungen der Norm sind in Arbeit.</p>
 </article>
 <article class="card">
 <p class="card-kicker">Feldebene</p>

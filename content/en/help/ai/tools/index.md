@@ -87,7 +87,7 @@ a preview + apply workflow:
   for editor highlighting)
 - **Full compile** — like the build button in the toolbar; since
   2026-05 it runs through the C++-codegen path
-  (`FCxxProjectEmitter`). The old matiec / C path is deprecated.
+  (`FCxxProjectEmitter`). The former matiec / C path is no longer used.
 - **Generate code** (`codegen.generate`) — inspect the emitted
   C++ files (`Gen<POU>.h/.cpp` + `AnvilGen.h` + `BellowsGen.h` +
   `GvlGen.h` + `runtime_main.cpp` + `CMakeLists.txt`) without

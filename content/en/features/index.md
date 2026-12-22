@@ -9,7 +9,7 @@ Structured Text is in productive use (pilot operation). LD, FBD and
 SFC follow in releases 0.3, 0.4 and 0.5 and are not compiled until
 then; IL is deprecated ([roadmap](/en/roadmap/)).
 
-- **Structured Text (ST)** {{< status "use" >}} — syntax highlighting, auto-completion, search & replace; own compiler core with object-oriented extensions
+- **Structured Text (ST)** {{< status "use" >}} — syntax highlighting, auto-completion, search & replace; own compiler core (object-oriented extensions in progress)
 - **Ladder Diagram (LD)** {{< status "plan" "planned: 0.3" >}} — familiar representation for switching logic
 - **Function Block Diagram (FBD)** {{< status "plan" "planned: 0.4" >}} — graphical editor with block library
 - **Sequential Function Chart (SFC)** {{< status "plan" "planned: 0.5" >}} — step sequence diagrams for process control

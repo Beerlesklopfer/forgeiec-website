@@ -1,17 +1,18 @@
 ---
-title: "Offene Sprach-Erweiterung: matiec → matiec++ → rustly als Evolutionspfad"
+title: "Rückblick Mai 2026: matiec → matiec++ → rustly als geplanter Evolutionspfad"
 date: 2026-05-14
-summary: "Drei IEC-61131-3-Backends parallel — mit klarer Reihenfolge: matiec heute, matiec++ als nächstes, rustly als Ziel."
+summary: "Der Plan vom Mai 2026, inzwischen überholt: matiec, matiec++ und rustly als Reihenfolge. Heute erzeugt ein eigener Compiler-Kern C++; matiec wird zum Übersetzen nicht mehr verwendet."
 components: [studio]
 ---
 
 {{< components "studio" >}}
 
-{{< callout type="note" title="Nachtrag Oktober 2026" >}}
-matiec ist abgelöst. ForgeIEC übersetzt ST mit einem eigenen Kern nach
-C++, der auch die objektorientierten Erweiterungen (METHOD, INTERFACE,
-EXTENDS) beherrscht. Der folgende Beitrag gibt den Stand vom Mai 2026
-wieder.
+{{< callout type="note" title="Nachtrag Oktober 2026, ergänzt Dezember 2026" >}}
+matiec ist abgelöst und wird in ForgeIEC zum Übersetzen nicht mehr verwendet. ForgeIEC
+übersetzt ST mit einem eigenen Kern nach C++; die objektorientierten
+Erweiterungen (METHOD, INTERFACE, EXTENDS) sind dort in Arbeit. Der folgende Beitrag gibt den Plan vom Mai 2026 wieder;
+die beschriebene Reihenfolge matiec → matiec++ → rustly ist so nicht
+eingetreten.
 {{< /callout >}}
 <!-- ENTWURF: Ob eine Rust+LLVM-Migration ("rustly"/"rusty") noch Plan ist, ist offen (Audit W-16). Der Beitrag bleibt als historischer Stand stehen. -->
 
@@ -28,8 +29,8 @@ Wir nutzen das pragmatisch — nicht als akademische Übung. Die
 Reihenfolge ist:
 
 1. **matiec** — die etablierte ST→C-Pipeline aus dem
-   Beremiz-Universum. Heute der Default für jedes neue
-   ForgeIEC-Projekt. Pro Konstrukt dokumentiert in der
+   Beremiz-Universum. Im Mai 2026 der Default für jedes
+   neue ForgeIEC-Projekt. Pro Konstrukt dokumentiert in der
    neuen [IEC-Reference](/en/reference/iec61131-3/), inklusive
    der bekannten Quirks.
 2. **matiec++** — die in Vorbereitung befindliche C++-Variante.
@@ -63,10 +64,9 @@ Weil keiner alleine alle drei Anforderungen erfüllt:
 | Property-Checks bei Compile | ✗ | (geplant) | ✓ |
 | Sprache: Implementierung | C | C++ | Rust + LLVM |
 
-Wir können heute schon ForgeIEC mit matiec produktiv
-betreiben, nächstes Jahr Projekte mit matiec++ deployen und
-in 2-3 Jahren auf rustly umsteigen — alles ohne dass das
-ST-Source des Anwenders sich ändern muss. Das **ST ist die
+Der Plan im Mai 2026: zunächst matiec, danach matiec++,
+in 2-3 Jahren rustly — alles ohne dass das ST-Source des
+Anwenders sich ändern muss. Das **ST ist die
 Schnittstelle**; der Compiler ist austauschbar.
 
 ## Was bedeutet das praktisch?
@@ -94,10 +94,9 @@ Schnittstelle**; der Compiler ist austauschbar.
   dokumentiert, mehr kommen).
 - matiec++-Backend als eigene Codegen-Layer in den Editor
   integrieren. Sprint-Sequenz steht intern.
-- rustly-Evaluation als Drittprojekt anstoßen — Memory-
-  Eintrag `project_rusty_evaluation` fängt das auf.
+- rustly-Evaluation als Drittprojekt anstoßen.
 
-Drei Backends sind kein Abenteuer, sondern eine ruhige
-Migrations-Strategie. Was heute mit matiec geht, geht morgen
-mit matiec++ und übermorgen mit rustly — nur leiser, sauberer
-und mit besseren Werkzeugen.
+Drei Backends sollten kein Abenteuer sein, sondern eine ruhige
+Migrations-Strategie. Der Grundsatz hat gehalten — das ST ist die
+Schnittstelle, der Compiler austauschbar —, nur der Weg sah
+anders aus: heute übersetzt ein eigener Compiler-Kern nach C++.

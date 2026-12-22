@@ -9,7 +9,7 @@ Strukturierter Text ist im produktiven Einsatz (Pilotbetrieb). LD,
 FBD und SFC folgen in den Releases 0.3, 0.4 und 0.5 und werden bis
 dahin nicht übersetzt; IL ist abgekündigt ([Roadmap](/de/roadmap/)).
 
-- **Strukturierter Text (ST)** {{< status "use" >}} — Syntax-Hervorhebung, Auto-Vervollständigung, Suchen & Ersetzen; eigener Compiler-Kern mit objektorientierten Erweiterungen
+- **Strukturierter Text (ST)** {{< status "use" >}} — Syntax-Hervorhebung, Auto-Vervollständigung, Suchen & Ersetzen; eigener Compiler-Kern (objektorientierte Erweiterungen in Arbeit)
 - **Kontaktplan (KOP)** {{< status "plan" "geplant: 0.3" >}} — vertraute Darstellung für Schaltlogik
 - **Funktionsbausteindiagramm (FBS)** {{< status "plan" "geplant: 0.4" >}} — grafischer Editor mit Baustein-Bibliothek
 - **Ablaufsprache (AS)** {{< status "plan" "geplant: 0.5" >}} — Schrittkettendiagramme für Sequenzsteuerungen
