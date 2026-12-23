@@ -1,11 +1,10 @@
 {{- /* System overview. Labels in the page language. Colours only via classes (theme tokens). */ -}}
 {{- $de := eq .page.Language.Lang "de" -}}
 {{- $id := .id -}}
-<svg class="diagram diagram--wide" viewBox="0 0 960 610" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
-  <title id="{{ $id }}-t">{{ if $de }}Systemübersicht: Studio, Anvil-Server, SPS-Zyklus, Anvil-Bus, Tongs, Feldgeräte, Hearth und Rivet{{ else }}System overview: Studio, Anvil server, PLC cycle, Anvil bus, Tongs, field devices, Hearth and Rivet{{ end }}</title>
+<svg class="diagram diagram--wide" viewBox="0 0 960 630" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Systemübersicht: Studio, Anvil-Server, SPS-Zyklus, Anvil-Bus, Tongs-Bus, Tongs, Feldgeräte, Hearth und Rivet{{ else }}System overview: Studio, Anvil server, PLC cycle, Anvil bus, Tongs-Bus, Tongs, field devices, Hearth and Rivet{{ end }}</title>
   <defs>
     <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
-    <marker id="{{ $id }}-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0,0 L10,5 L0,10 z"/></marker>
   </defs>
 
   <!-- Studio -->
@@ -19,7 +18,7 @@
   <text class="t-sm" x="196" y="143">{{ if $de }}Projekt, Monitor, Parameter{{ else }}project, monitor, parameters{{ end }}</text>
 
   <!-- Controller zone -->
-  <rect class="zone" x="20" y="112" width="720" height="368" rx="14"/>
+  <rect class="zone" x="20" y="112" width="720" height="388" rx="14"/>
   <text class="t-sm t-b" x="722" y="136" text-anchor="end">{{ if $de }}STEUERUNG · Industrie-PC{{ else }}CONTROLLER · industrial PC{{ end }}</text>
 
   <!-- anvild -->
@@ -36,52 +35,70 @@
   <text class="t-b" x="440" y="200">forgeiec_plc</text>
   <text class="t-sm" x="440" y="222">{{ if $de }}SPS-Zyklus, eigener Prozess{{ else }}PLC cycle, own process{{ end }}</text>
 
+  <!-- Lines are drawn before the lanes: what passes a bus runs behind it. -->
+  <!-- anvild and plc on the Anvil bus -->
+  <line class="line" x1="110" y1="248" x2="110" y2="280" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="570" y1="248" x2="570" y2="280" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <!-- each Tongs on the Anvil bus, behind the Tongs-Bus -->
+  <line class="line" x1="85" y1="320" x2="85" y2="410" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="247" y1="320" x2="247" y2="410" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="420" y1="320" x2="420" y2="410" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <!-- Hearth only reads, and only the Anvil bus -->
+  <line class="line" x1="636" y1="320" x2="636" y2="410" marker-end="url(#{{ $id }}-a)"/>
+
   <!-- Anvil bus: data lane -->
   <rect class="box-2" x="40" y="282" width="680" height="36" rx="8"/>
   <text class="t-b" x="56" y="305">{{ if $de }}Anvil-Bus{{ else }}Anvil bus{{ end }}</text>
   <text class="t-sm" x="310" y="305">{{ if $de }}Shared Memory · Prozessdaten · Status · Diagnose{{ else }}shared memory · process data · status · diagnosis{{ end }}</text>
-  <!-- Tongs-Bus lane -->
-  <rect class="box-accent" x="40" y="326" width="680" height="34" rx="8"/>
-  <text class="t-b" x="56" y="348">Tongs-Bus</text>
-  <text class="t-sm" x="150" y="348">{{ if $de }}Steuerebene auf dem Anvil-Bus · anvild ist der einzige Master{{ else }}control plane on the Anvil bus · anvild is the only master{{ end }}</text>
-
-  <!-- verticals from anvild and plc -->
-  <line class="line" x1="110" y1="248" x2="110" y2="280" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
-  <line class="line-accent" x1="290" y1="248" x2="290" y2="324" marker-end="url(#{{ $id }}-b)"/>
-  <line class="line" x1="570" y1="248" x2="570" y2="280" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <!-- Tongs-Bus: one shared line in the manner of I2C, every participant taps it.
+       No arrowheads: on a bus everyone hears every frame. Addresses are examples. -->
+  <rect class="box-accent" x="40" y="340" width="680" height="44" rx="8"/>
+  <text class="t-b" x="512" y="358">Tongs-Bus</text>
+  <text class="t-sm" x="602" y="358">{{ if $de }}nach I²C-Vorbild{{ else }}modelled on I²C{{ end }}</text>
+  <text class="t-sm" x="512" y="375">{{ if $de }}eine Leitung · Master: anvild{{ else }}one shared line · master: anvild{{ end }}</text>
+  <line class="line-accent" x1="60" y1="362" x2="498" y2="362" style="stroke-width:4"/>
+  <!-- master tap, in two parts: it passes behind the Anvil bus -->
+  <line class="line-accent" x1="215" y1="247" x2="215" y2="282"/>
+  <line class="line-accent" x1="215" y1="318" x2="215" y2="362"/>
+  <text class="t-sm" x="222" y="269">Master 0x01</text>
+  <!-- Tongs taps -->
+  <line class="line-accent" x1="145" y1="362" x2="145" y2="412"/>
+  <line class="line-accent" x1="307" y1="362" x2="307" y2="412"/>
+  <line class="line-accent" x1="484" y1="362" x2="484" y2="412"/>
+  <circle class="arrowhead-accent" cx="215" cy="362" r="5"/>
+  <circle class="arrowhead-accent" cx="145" cy="362" r="5"/>
+  <circle class="arrowhead-accent" cx="307" cy="362" r="5"/>
+  <circle class="arrowhead-accent" cx="484" cy="362" r="5"/>
+  <text class="t-sm" x="152" y="403">0x20</text>
+  <text class="t-sm" x="314" y="403">0x21</text>
+  <text class="t-sm" x="491" y="403">0x22</text>
 
   <!-- Tongs row -->
-  <rect class="box" x="40" y="392" width="150" height="64" rx="10"/>
-  <text class="t-b" x="54" y="418">tongs-modbus</text>
-  <text class="t-sm" x="54" y="440">TCP / RTU</text>
-  <rect class="box" x="202" y="392" width="150" height="64" rx="10"/>
-  <text class="t-b" x="216" y="418">tongs-lorawan</text>
-  <text class="t-sm" x="216" y="440">{{ if $de }}in Arbeit{{ else }}in progress{{ end }}</text>
-  <rect class="box" x="364" y="392" width="176" height="64" rx="10"/>
-  <text class="t-b" x="378" y="418">tongs-…</text>
-  <text class="t-sm" x="378" y="440">{{ if $de }}ein Prozess je Segment{{ else }}one process per segment{{ end }}</text>
-  <rect class="box" x="552" y="392" width="168" height="64" rx="10"/>
-  <text class="t-b" x="566" y="418">Hearth</text>
-  <text class="t-sm" x="566" y="440">{{ if $de }}HMI, Vorschau{{ else }}HMI, preview{{ end }}</text>
-
-  <!-- connectors tongs to bus (both lanes) -->
-  <line class="line" x1="115" y1="362" x2="115" y2="390" marker-start="url(#{{ $id }}-a)"/>
-  <line class="line" x1="277" y1="362" x2="277" y2="390" marker-start="url(#{{ $id }}-a)"/>
-  <line class="line" x1="452" y1="362" x2="452" y2="390" marker-start="url(#{{ $id }}-a)"/>
-  <line class="line" x1="636" y1="362" x2="636" y2="390" marker-start="url(#{{ $id }}-a)"/>
+  <rect class="box" x="40" y="412" width="150" height="64" rx="10"/>
+  <text class="t-b" x="54" y="438">tongs-modbus</text>
+  <text class="t-sm" x="54" y="460">TCP / RTU</text>
+  <rect class="box" x="202" y="412" width="150" height="64" rx="10"/>
+  <text class="t-b" x="216" y="438">tongs-lorawan</text>
+  <text class="t-sm" x="216" y="460">{{ if $de }}in Arbeit{{ else }}in progress{{ end }}</text>
+  <rect class="box" x="364" y="412" width="176" height="64" rx="10"/>
+  <text class="t-b" x="378" y="438">tongs-…</text>
+  <text class="t-sm" x="378" y="460">{{ if $de }}ein Prozess je Segment{{ else }}one process per segment{{ end }}</text>
+  <rect class="box" x="552" y="412" width="168" height="64" rx="10"/>
+  <text class="t-b" x="566" y="438">Hearth</text>
+  <text class="t-sm" x="566" y="460">{{ if $de }}HMI, Vorschau{{ else }}HMI, preview{{ end }}</text>
 
   <!-- Field row -->
-  <line class="line" x1="115" y1="458" x2="115" y2="512" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
-  <line class="line" x1="277" y1="458" x2="277" y2="512" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
-  <line class="line" x1="452" y1="458" x2="452" y2="512" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
-  <line class="line" x1="636" y1="458" x2="636" y2="512" marker-end="url(#{{ $id }}-a)"/>
-  <text class="t-sm" x="646" y="500">{{ if $de }}Web{{ else }}web{{ end }}</text>
-  <rect class="box-2" x="40" y="514" width="500" height="70" rx="10"/>
-  <text class="t-b" x="56" y="542">{{ if $de }}Feldgeräte{{ else }}Field devices{{ end }}</text>
-  <text class="t-sm" x="56" y="564">{{ if $de }}Modbus · LoRaWAN-Sensoren · EtherCAT, PROFIBUS, EtherNet/IP{{ else }}Modbus · LoRaWAN sensors · EtherCAT, PROFIBUS, EtherNet/IP{{ end }}</text>
-  <rect class="box-2" x="552" y="514" width="168" height="70" rx="10"/>
-  <text class="t-b" x="566" y="542">Browser</text>
-  <text class="t-sm" x="566" y="564">{{ if $de }}Panel, Tablet{{ else }}panel, tablet{{ end }}</text>
+  <line class="line" x1="115" y1="478" x2="115" y2="532" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="277" y1="478" x2="277" y2="532" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="452" y1="478" x2="452" y2="532" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="636" y1="478" x2="636" y2="532" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="646" y="520">{{ if $de }}Web{{ else }}web{{ end }}</text>
+  <rect class="box-2" x="40" y="534" width="500" height="70" rx="10"/>
+  <text class="t-b" x="56" y="562">{{ if $de }}Feldgeräte{{ else }}Field devices{{ end }}</text>
+  <text class="t-sm" x="56" y="584">{{ if $de }}Modbus · LoRaWAN-Sensoren · EtherCAT, PROFIBUS, EtherNet/IP{{ else }}Modbus · LoRaWAN sensors · EtherCAT, PROFIBUS, EtherNet/IP{{ end }}</text>
+  <rect class="box-2" x="552" y="534" width="168" height="70" rx="10"/>
+  <text class="t-b" x="566" y="562">Browser</text>
+  <text class="t-sm" x="566" y="584">{{ if $de }}Panel, Tablet{{ else }}panel, tablet{{ end }}</text>
 
   <!-- Rivet column -->
   <text class="t-sm t-b" x="770" y="40">{{ if $de }}FERNZUGRIFF · Rivet{{ else }}REMOTE ACCESS · Rivet{{ end }}</text>
