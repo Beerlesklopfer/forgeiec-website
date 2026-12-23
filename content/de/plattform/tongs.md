@@ -50,9 +50,9 @@ seinen eigenen IPC-Kanal.
 
 ## Der Tongs-Bus: die Steuerebene
 
-**Stand:** {{< status "wip" "in Arbeit, in keiner Version enthalten" >}}
+**Stand:** {{< status "wip" "wird gerade umgesetzt" >}}
 
-Über den Tongs-Bus verwaltet der Anvil-Server seine Bridges. Vorbild ist
+Der Tongs-Bus parametriert die Zangen (Tongs) und die Geräte daran. Vorbild ist
 I²C: ein Master (anvild), adressierte Teilnehmer, eine Alarmabfrage
 (Alert Response). Er läuft im gemeinsamen Speicher der Steuerung, nicht über ein Kabel.
 
@@ -74,9 +74,10 @@ einzelne Bridge ab, laufen die anderen weiter.
 {{< callout type="note" title="Stand 23.12.2026" >}}
 Veröffentlicht sind das Protokoll, die Anbindung für eine Tongs und das
 Parametermodell. Der Master in anvild und die Anzeige im Studio sind
-geschrieben und getestet, aber noch nicht veröffentlicht. Die vorhandenen
-Bridges (Modbus, EtherCAT, PROFIBUS, EtherNet/IP) nutzen den Bus noch nicht;
-für sie gilt die Herzschlag-Regel deshalb nicht. Authentifizierung und
+geschrieben und getestet und werden gerade eingebaut. Die vorhandenen Bridges
+(Modbus, EtherCAT, PROFIBUS, EtherNet/IP) stellen wir gerade auf den Bus um;
+die Herzschlag-Regel gilt für eine Bridge, sobald sie umgestellt ist. In einer
+veröffentlichten Version ist der Bus noch nicht enthalten. Authentifizierung und
 Verschlüsselung auf dem Bus sind spezifiziert, nicht gebaut. Der Tongs-Bus ist
 keine Sicherheitsfunktion (kein SIL/PL).
 {{< /callout >}}

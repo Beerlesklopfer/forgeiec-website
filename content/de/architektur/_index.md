@@ -18,6 +18,7 @@ ForgeIEC trennt drei Aufgaben sauber voneinander: **Programmieren** am Arbeitspl
 
 <ul class="toc-inline" aria-label="Inhalt dieser Seite">
 <li><a href="#ueberblick">Überblick</a></li>
+<li><a href="#zwei-busse">Warum zwei Busse</a></li>
 <li><a href="#bausteine">Bausteine und Repositories</a></li>
 <li><a href="#crates">Crate-Baum</a></li>
 <li><a href="#ebenen">Datenebenen</a></li>
@@ -39,14 +40,33 @@ ForgeIEC trennt drei Aufgaben sauber voneinander: **Programmieren** am Arbeitspl
 
 Das Studio auf dem Arbeitsplatz spricht über **gRPC** mit dem **Anvil-Server (anvild)** auf der Steuerung. Dort laufen das SPS-Programm, die Busanbindungen und die Bedienoberfläche als getrennte Prozesse; sie tauschen ihre Daten über den **Anvil-Bus**, einen Publish/Subscribe-Bus auf gemeinsamem Speicher.
 
-{{< figure-svg name="system-overview" caption="Prozesse und Verbindungen. Durchgezogene Pfeile: Daten; farbig: die Steuerebene (Tongs-Bus), auf der nur anvild in eine Tongs schreibt." >}}
-Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Steuerung verbunden. anvild startet den SPS-Zyklus forgeiec_plc als eigenen Prozess. Beide hängen am Anvil-Bus (Shared Memory, gemeinsamer Speicher), auf dem Prozessdaten, Status und Diagnose laufen. Auf demselben Bus liegt der Tongs-Bus als Steuerebene, deren einziger Master anvild ist. Darunter je Bussegment ein Tongs-Prozess (Modbus TCP/RTU, LoRaWAN in Arbeit, weitere) sowie Hearth, die Bedienoberfläche als Vorschau. Die Tongs sprechen mit den Feldgeräten, Hearth liefert Bildschirme an Browser auf Panel oder Tablet. Rechts der Fernzugriff Rivet (in Entwicklung): Ein Gateway im LAN der Steuerung baut nur ausgehende Verbindungen zu einem zentralen Server auf, über den ein Handy mit WireGuard-App die freigegebene Steuerung erreicht.
+{{< figure-svg name="system-overview" caption="Prozesse und Verbindungen. Graue Pfeile: Daten. Farbige Leitung: der Tongs-Bus nach I²C-Vorbild; über ihn parametriert anvild die Tongs und die Geräte daran (Adressen als Beispiel). Jede Tongs hängt an beiden Bussen." >}}
+Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Steuerung verbunden. anvild startet den SPS-Zyklus forgeiec_plc als eigenen Prozess. Beide hängen am Anvil-Bus (Shared Memory, gemeinsamer Speicher), auf dem Prozessdaten, Status und Diagnose laufen. Auf demselben Speicher läuft der Tongs-Bus als Steuerebene. Er ist nach dem Vorbild von I²C gezeichnet und gebaut: eine gemeinsame Leitung, an der der Master anvild (Adresse 0x01) und alle Tongs (ab 0x20) hängen, jeder mit eigener Adresse. Elektrisch ist es kein I²C. Darunter je Bussegment ein Tongs-Prozess (Modbus TCP/RTU, LoRaWAN in Arbeit, weitere) sowie Hearth, die Bedienoberfläche als Vorschau. Jede Tongs hängt an beiden Bussen: Über den Anvil-Bus tauscht sie Prozessdaten aus und meldet Status und Diagnose, über den Tongs-Bus bekommt sie Adresse, Herzschlag, Parameter und Befehle. Hearth liest vom Anvil-Bus. Die Tongs sprechen mit den Feldgeräten, Hearth liefert Bildschirme an Browser auf Panel oder Tablet. Rechts der Fernzugriff Rivet (in Entwicklung): Ein Gateway im LAN der Steuerung baut nur ausgehende Verbindungen zu einem zentralen Server auf, über den ein Handy mit WireGuard-App die freigegebene Steuerung erreicht.
 {{< /figure-svg >}}
+
+### Warum zwei Busse nebeneinander? {#zwei-busse}
+
+**Der Anvil-Bus überträgt die Prozesswerte. Der Tongs-Bus parametriert die Zangen (Tongs) und die Geräte daran.**
+
+<div class="table-wrap">
+<table>
+<thead><tr><td></td><th scope="col">Anvil-Bus</th><th scope="col">Tongs-Bus</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aufgabe</th><td>Ein- und Ausgänge, Status und Diagnose</td><td>Einstellungen für die Tongs und ihre Geräte, dazu Befehle und Herzschlag</td></tr>
+<tr><th scope="row">Wer mit wem</th><td>SPS-Programm und Tongs</td><td>anvild als Master und die Tongs</td></tr>
+<tr><th scope="row">Ablauf</th><td>ohne Rückfrage, es gilt der neueste Wert</td><td>jeder Auftrag an eine Tongs wird geprüft und beantwortet</td></tr>
+</tbody>
+</table>
+</div>
+
+Deshalb sind es zwei: Prozesswerte sollen ohne Warten fließen, eine Einstellung muss geprüft und bestätigt werden. So bremst das Parametrieren die Prozesswerte nicht. Beide Busse laufen im selben gemeinsamen Speicher, nur auf getrennten Kanälen ([Datenebenen](#ebenen)).
+
+### Die Bausteine im Bild {#bausteine-im-bild}
 
 - **ForgeIEC Studio** übersetzt das IEC-Programm (Strukturierter Text) in C++-Quelltext und überträgt ihn an die Steuerung.
 - **anvild** baut daraus mit `make` und `g++` das Programm **`forgeiec_plc`** und startet es als eigenen Prozess. Er startet und überwacht auch je Bussegment eine **Tongs** (deutsch: *Zange*), eine Brücke zwischen SPS und Feldgeräten.
 - **Der Anvil-Bus** verbindet alle Prozesse der Steuerung, ohne die Daten zu kopieren.
-- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen. Der Bus ist noch in keiner Version enthalten ([Stand](#stand)); Hearth nutzt ihn noch nicht.
+- **Der Tongs-Bus** parametriert die Tongs und die Geräte daran. anvild ist sein Master, jede Tongs hat eine eigene Adresse.
 - **Hearth** liest die Prozessdaten direkt vom Anvil-Bus; die HMI-Gruppen gibt anvild aus dem Monitorstrom des SPS-Programms heraus. Hearth erzeugt keine Werte, es zeigt sie.
 - **Rivet** bringt den Bildschirm der Steuerung sicher aufs Handy, ohne Portfreigabe — mehr auf der [Rivet-Seite](/de/rivet/).
 
@@ -200,12 +220,12 @@ Veröffentlicht ist bisher das Modell selbst. Die Beschreibung per `--describe`,
 <div class="card decision">
 <p class="card-kicker">Eindeutige Zuständigkeit</p>
 <h3>Ein Master pro Maschine</h3>
-<p class="why">Nur anvild schreibt in eine Tongs; jeder andere Schreibversuch wird abgewiesen. Eine Tongs braucht deshalb keine Rechteliste. Hört ein Master beim Start einen zweiten, verlässt er den Bus und anvild beendet sich. Der Master ist geschrieben, aber noch nicht veröffentlicht.</p>
+<p class="why">Nur anvild schreibt in eine Tongs; jeder andere Schreibversuch wird abgewiesen. Eine Tongs braucht deshalb keine Rechteliste. Hört ein Master beim Start einen zweiten, verlässt er den Bus und anvild beendet sich. Der Master ist geschrieben und getestet und wird gerade eingebaut.</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Lebenszeit</p>
 <h3>Die Bridges enden mit dem Master</h3>
-<p class="why">SPS-Programm und Tongs enden mit anvild; ohne Herzschlag (Vorgabe 3 s) muss eine Tongs sich beenden. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren Zustand. Die Regel gilt für Tongs am Tongs-Bus; die vorhandenen Protokoll-Tongs nutzen ihn noch nicht (Stand 23.12.2026).</p>
+<p class="why">SPS-Programm und Tongs enden mit anvild; ohne Herzschlag (Vorgabe 3 s) muss eine Tongs sich beenden. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren Zustand. Die Regel gilt für Tongs am Tongs-Bus; die vorhandenen Protokoll-Tongs werden gerade darauf umgestellt (Stand 23.12.2026).</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Abtastung</p>
@@ -234,7 +254,7 @@ Zur Sicherheit auf der Maschine: Der Anvil-Transport lässt nur Prozesse der Ben
 <tr><td>Modbus TCP / RTU</td><td class="detail">Bridges für beide Varianten</td><td>{{< status "use" "verfügbar" >}}</td></tr>
 <tr><td>LoRaWAN</td><td class="detail">Schwerpunkt für die SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>EtherCAT, PROFIBUS, EtherNet/IP</td><td class="detail">Gerüst mit Fehlermodell und Anbindung, Protokollteil folgt</td><td>{{< status "wip" >}}</td></tr>
-<tr><td>Tongs-Bus (Steuerebene)</td><td class="detail">Protokoll und Parametermodell veröffentlicht; Master in anvild noch nicht, die vorhandenen Bridges nutzen ihn noch nicht</td><td>{{< status "wip" >}}</td></tr>
+<tr><td>Tongs-Bus (Steuerebene)</td><td class="detail">wird gerade umgesetzt: Protokoll und Parametermodell veröffentlicht, Master in anvild geschrieben und getestet, Umstellung der vorhandenen Bridges läuft; noch in keiner Version</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>Hearth (Bedienung)</td><td class="detail">über den Anvil-Bus, als Vorschau</td><td>{{< status "wip" "Vorschau" >}}</td></tr>
 <tr><td>Rivet (Fernzugriff)</td><td class="detail">in Entwicklung, Pilot mit SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>bellowsd (HMI/OPC-UA-Gateway)</td><td class="detail">derzeit nicht in Entwicklung</td><td>{{< status "rest" >}}</td></tr>

@@ -19,6 +19,7 @@ ForgeIEC keeps three jobs apart: **programming** at the workstation, **running**
 
 <ul class="toc-inline" aria-label="On this page">
 <li><a href="#overview">Overview</a></li>
+<li><a href="#two-buses">Why two buses</a></li>
 <li><a href="#building-blocks">Building blocks and repositories</a></li>
 <li><a href="#crates">Crate tree</a></li>
 <li><a href="#planes">Data planes</a></li>
@@ -40,14 +41,33 @@ ForgeIEC keeps three jobs apart: **programming** at the workstation, **running**
 
 The Studio on the workstation talks **gRPC** to the **Anvil server (anvild)** on the controller. There, the PLC program, the bus connections and the operator interface run as separate processes; they exchange data over the **Anvil bus**, a publish/subscribe bus on shared memory.
 
-{{< figure-svg name="system-overview" caption="Processes and connections. Solid arrows: data; coloured: the control plane (Tongs-Bus), on which only anvild writes into a Tongs." >}}
-Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the Anvil server (anvild) on the controller. anvild starts the PLC cycle forgeiec_plc as a process of its own. Both are attached to the Anvil bus (shared memory, shared memory), which carries process data, status and diagnosis. On the same bus runs the Tongs-Bus, the control plane whose only master is anvild. Below, one Tongs process per bus segment (Modbus TCP/RTU, LoRaWAN in progress, others) and Hearth, the operator interface, as a preview. The Tongs talk to the field devices; Hearth delivers screens to a browser on a panel or tablet. On the right, the remote access Rivet (in development): a gateway in the controller's LAN builds only outgoing connections to a central server, through which a phone with the WireGuard app reaches the released controller.
+{{< figure-svg name="system-overview" caption="Processes and connections. Grey arrows: data. Coloured line: the Tongs-Bus, modelled on I²C, over which anvild configures the Tongs and the devices attached to them (addresses are examples). Every Tongs is attached to both buses." >}}
+Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the Anvil server (anvild) on the controller. anvild starts the PLC cycle forgeiec_plc as a process of its own. Both are attached to the Anvil bus (shared memory), which carries process data, status and diagnosis. In the same memory runs the Tongs-Bus, the control plane. It is drawn and built on the model of I²C: one shared line to which the master anvild (address 0x01) and all Tongs (from 0x20) are attached, each with an address of its own. Electrically it is not I²C. Below, one Tongs process per bus segment (Modbus TCP/RTU, LoRaWAN in progress, others) and Hearth, the operator interface, as a preview. Every Tongs is attached to both buses: over the Anvil bus it exchanges process data and reports status and diagnosis, over the Tongs-Bus it receives its address, heartbeat, parameters and commands. Hearth reads from the Anvil bus. The Tongs talk to the field devices; Hearth delivers screens to a browser on a panel or tablet. On the right, the remote access Rivet (in development): a gateway in the controller's LAN builds only outgoing connections to a central server, through which a phone with the WireGuard app reaches the released controller.
 {{< /figure-svg >}}
+
+### Why two buses side by side? {#two-buses}
+
+**The Anvil bus carries the process values. The Tongs-Bus configures the Tongs and the devices attached to them.**
+
+<div class="table-wrap">
+<table>
+<thead><tr><td></td><th scope="col">Anvil bus</th><th scope="col">Tongs-Bus</th></tr></thead>
+<tbody>
+<tr><th scope="row">Job</th><td>Inputs and outputs, status and diagnosis</td><td>Settings for the Tongs and their devices, plus commands and heartbeat</td></tr>
+<tr><th scope="row">Who with whom</th><td>PLC program and Tongs</td><td>anvild as the master, and the Tongs</td></tr>
+<tr><th scope="row">How it works</th><td>without acknowledgement, the latest value counts</td><td>every request to a Tongs is checked and answered</td></tr>
+</tbody>
+</table>
+</div>
+
+That is why there are two: process values should flow without waiting, while a setting has to be checked and confirmed. Configuration therefore does not slow down the process values. Both buses run in the same shared memory, only on separate channels ([data planes](#planes)).
+
+### The parts in the picture {#parts-in-the-picture}
 
 - **ForgeIEC Studio** translates the IEC program (Structured Text) into C++ source and transfers it to the controller.
 - **anvild** builds the program **`forgeiec_plc`** from it with `make` and `g++` and starts it as a process of its own. It also starts and supervises one **Tongs** per bus segment (German *Zange*, tongs): a bridge between the PLC and the field devices.
 - **The Anvil bus** connects all processes on the controller without copying the data.
-- **The Tongs-Bus** is the backplane of anvild: addresses, heartbeat, parameters and commands for the Tongs. Hearth (and the resting gateway bellowsd) read along and instruct anvild when they want something changed. The bus is not in any release yet ([state](#status)); Hearth does not use it yet.
+- **The Tongs-Bus** configures the Tongs and the devices attached to them. anvild is its master, and every Tongs has an address of its own.
 - **Hearth** reads the process data directly from the Anvil bus; anvild publishes the HMI groups from the PLC program's monitor stream. Hearth produces no values, it shows them.
 - **Rivet** brings the controller's screen safely to a phone, without port forwarding — more on the [Rivet page](/en/rivet/).
 
@@ -201,12 +221,12 @@ So far the model itself is published. The description through `--describe`, the 
 <div class="card decision">
 <p class="card-kicker">Clear authority</p>
 <h3>One master per machine</h3>
-<p class="why">Only anvild writes into a Tongs; any other write is refused. A Tongs therefore needs no rights list. If a master hears a second one at start-up, it leaves the bus and anvild ends. The master is written, but not published yet.</p>
+<p class="why">Only anvild writes into a Tongs; any other write is refused. A Tongs therefore needs no rights list. If a master hears a second one at start-up, it leaves the bus and anvild ends. The master is written and tested and is being integrated now.</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Lifetime</p>
 <h3>The bridges end with the master</h3>
-<p class="why">PLC program and Tongs end with anvild; without a heartbeat (default 3 s) a Tongs must end. The field devices go to their safe state through their own supervision. The rule applies to Tongs on the Tongs-Bus; the existing protocol Tongs do not use it yet (as of 23 December 2026).</p>
+<p class="why">PLC program and Tongs end with anvild; without a heartbeat (default 3 s) a Tongs must end. The field devices go to their safe state through their own supervision. The rule applies to Tongs on the Tongs-Bus; the existing protocol Tongs are being moved to it now (as of 23 December 2026).</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Sampling</p>
@@ -235,7 +255,7 @@ On security on the machine: the Anvil transport admits only processes of anvild'
 <tr><td>Modbus TCP / RTU</td><td class="detail">bridges for both variants</td><td>{{< status "use" "available" >}}</td></tr>
 <tr><td>LoRaWAN</td><td class="detail">the focus for the SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>EtherCAT, PROFIBUS, EtherNet/IP</td><td class="detail">skeleton with fault model and binding, protocol part to follow</td><td>{{< status "wip" >}}</td></tr>
-<tr><td>Tongs-Bus (control plane)</td><td class="detail">protocol and parameter model published; the master in anvild is not yet, and the existing bridges do not use it yet</td><td>{{< status "wip" >}}</td></tr>
+<tr><td>Tongs-Bus (control plane)</td><td class="detail">being implemented now: protocol and parameter model published, master in anvild written and tested, existing bridges being moved to it; not in any release yet</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>Hearth (operation)</td><td class="detail">over the Anvil bus, as a preview</td><td>{{< status "wip" "preview" >}}</td></tr>
 <tr><td>Rivet (remote access)</td><td class="detail">in development, pilot with SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>bellowsd (HMI/OPC UA gateway)</td><td class="detail">not in development at present</td><td>{{< status "rest" >}}</td></tr>
