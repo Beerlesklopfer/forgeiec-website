@@ -47,6 +47,42 @@ Communication between `anvild` and the bridges uses Anvil Technology
 
 ---
 
+## The Tongs-Bus: the Control Plane
+
+**Status:** {{< status "wip" "in progress, not in any release" >}}
+
+The Tongs-Bus is how the Anvil server manages its bridges. It is modelled
+on I²C: one master (anvild), addressed participants, an alert call. It runs
+in the shared memory of the controller, not over a cable.
+
+| The Tongs-Bus carries | It never carries |
+|-----------------------|------------------|
+| Addresses and heartbeat | Process values: they travel on topics of their own |
+| Parameters and commands | Fieldbus telegrams |
+| Status, events, diagnosis | Data between two machines |
+
+**Only the master writes.** A changed parameter lands in a draft first and
+takes effect only after a check.
+
+**If the master fails,** every Tongs on the bus ends: without a heartbeat
+(default 3 seconds) it stops writing old values to the field. The field devices
+go to their safe state through their own supervision, which has to be set up in
+the device. If a single bridge crashes, the others keep running.
+
+{{< callout type="note" title="As of 23 December 2026" >}}
+Published are the protocol, the connection for a Tongs and the parameter model.
+The master in anvild and the display in the Studio are written and tested, but
+not published yet. The existing bridges (Modbus, EtherCAT, PROFIBUS,
+EtherNet/IP) do not use the bus yet, so the heartbeat rule does not apply to
+them. Authentication and encryption on the bus are specified, not built. The
+Tongs-Bus is not a safety function (no SIL/PL).
+{{< /callout >}}
+
+Sequence, commissioning, troubleshooting and an example that compiles are in the
+[Tongs-Bus manual](https://git.forgeiec.io/ForgeIEC/tongs-core/wiki/Tongs-Bus-Manual).
+
+---
+
 ## Segment Hierarchy
 
 Tongs organizes industrial communication in a hierarchy familiar
@@ -107,17 +143,18 @@ Segments and devices are configured in `config.toml`:
 
 ```toml
 [[bus_segments]]
-id = "mb1"
-protocol = "modbus_tcp"
+segment_id = "mb1"
+protocol = "modbustcp"
+name = "Hall 1"
 enabled = true
+interface = "eth0"
 
 [bus_segments.settings]
-interface = "eth0"
-port = 502
+port = "502"
 
 [[bus_segments.devices]]
-name = "Temperature Module"
-host = "192.168.1.100"
+hostname = "temperature-module"
+ip_address = "192.168.1.100"
 slave_id = 1
 ```
 

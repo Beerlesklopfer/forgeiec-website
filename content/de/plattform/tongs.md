@@ -48,6 +48,44 @@ seinen eigenen IPC-Kanal.
 
 ---
 
+## Der Tongs-Bus: die Steuerebene
+
+**Stand:** {{< status "wip" "in Arbeit, in keiner Version enthalten" >}}
+
+Über den Tongs-Bus verwaltet der Anvil-Server seine Bridges. Vorbild ist
+I²C: ein Master (anvild), adressierte Teilnehmer, ein Alarmruf. Er läuft
+im gemeinsamen Speicher der Steuerung, nicht über ein Kabel.
+
+| Der Tongs-Bus trägt | Er trägt nie |
+|---------------------|--------------|
+| Adressen und Herzschlag | Prozesswerte: sie laufen auf eigenen Topics |
+| Parameter und Befehle | Feldbus-Telegramme |
+| Status, Ereignisse, Diagnose | Daten zwischen zwei Maschinen |
+
+**Nur der Master schreibt.** Ein geänderter Parameter landet zuerst in einem
+Entwurf und wird erst nach einer Prüfung wirksam.
+
+**Bei Ausfall des Masters** beendet sich jede Tongs am Bus: Bleibt der
+Herzschlag aus (Vorgabe 3 Sekunden), schreibt sie keine alten Werte mehr ins
+Feld. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren
+Zustand; diese Überwachung muss im Gerät eingestellt sein. Stürzt eine
+einzelne Bridge ab, laufen die anderen weiter.
+
+{{< callout type="note" title="Stand 23.12.2026" >}}
+Veröffentlicht sind das Protokoll, die Anbindung für eine Tongs und das
+Parametermodell. Der Master in anvild und die Anzeige im Studio sind
+geschrieben und getestet, aber noch nicht veröffentlicht. Die vorhandenen
+Bridges (Modbus, EtherCAT, PROFIBUS, EtherNet/IP) nutzen den Bus noch nicht;
+für sie gilt die Herzschlag-Regel deshalb nicht. Authentifizierung und
+Verschlüsselung auf dem Bus sind spezifiziert, nicht gebaut. Der Tongs-Bus ist
+keine Sicherheitsfunktion (kein SIL/PL).
+{{< /callout >}}
+
+Ablauf, Inbetriebnahme, Fehlersuche und ein übersetzbares Beispiel stehen im
+[Tongs-Bus-Handbuch](https://git.forgeiec.io/ForgeIEC/tongs-core/wiki/Tongs-Bus-Manual) (englisch).
+
+---
+
 ## Segment-Hierarchie
 
 Tongs organisiert die industrielle Kommunikation in einer
@@ -110,17 +148,18 @@ Segmente und Geräte werden in `config.toml` konfiguriert:
 
 ```toml
 [[bus_segments]]
-id = "mb1"
-protocol = "modbus_tcp"
+segment_id = "mb1"
+protocol = "modbustcp"
+name = "Halle 1"
 enabled = true
+interface = "eth0"
 
 [bus_segments.settings]
-interface = "eth0"
-port = 502
+port = "502"
 
 [[bus_segments.devices]]
-name = "Temperaturmodul"
-host = "192.168.1.100"
+hostname = "temperaturmodul"
+ip_address = "192.168.1.100"
 slave_id = 1
 ```
 

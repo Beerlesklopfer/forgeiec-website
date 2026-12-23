@@ -8,7 +8,8 @@ full: true
 
 <!-- Quellen: tongs-core-Wiki (Zweig main: Architecture, Platform, Tongs-Bus, Runtime, Parameters, Diagnostics),
      Gutachten widersprueche/03-architektur.md (A-03, A-04, A-15), 01-webseite.md (W-15),
-     forgeiec-rivet README (Zweig development), Cargo-Beschreibungen in anvil-server/crate-contract und shared. Stand 22.10.2026. -->
+     forgeiec-rivet README (Zweig development), Cargo-Beschreibungen in anvil-server/crate-contract und shared. Stand 22.10.2026,
+     Tongs-Bus und Wiki-Verweis 23.12.2026. -->
 
 <section class="band band--tight">
 <div class="container arch">
@@ -45,7 +46,7 @@ Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem A
 - **ForgeIEC Studio** übersetzt das IEC-Programm (Strukturierter Text) in C++-Quelltext und überträgt ihn an die Steuerung.
 - **anvild** baut daraus mit `make` und `g++` das Programm **`forgeiec_plc`** und startet es als eigenen Prozess. Er startet und überwacht auch je Bussegment eine **Tongs** (deutsch: *Zange*), eine Brücke zwischen SPS und Feldgeräten.
 - **Der Anvil-Bus** verbindet alle Prozesse der Steuerung, ohne die Daten zu kopieren.
-- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen.
+- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen. Der Bus ist noch in keiner Version enthalten ([Stand](#stand)); Hearth nutzt ihn noch nicht.
 - **Hearth** liest die Prozessdaten direkt vom Anvil-Bus; die HMI-Gruppen gibt anvild aus dem Monitorstrom des SPS-Programms heraus. Hearth erzeugt keine Werte, es zeigt sie.
 - **Rivet** bringt den Bildschirm der Steuerung sicher aufs Handy, ohne Portfreigabe — mehr auf der [Rivet-Seite](/de/rivet/).
 
@@ -168,6 +169,8 @@ Start ist Unknown. Von Unknown geht es nach Connecting oder Disabled; von Disabl
 
 Werte sind binär, nach IEC-Typen kodiert und über Nummern adressiert. Ein Schreibzugriff landet zuerst in einem Entwurf; `APPLY` macht ihn wirksam oder lehnt ihn mit Begründung ab, `SAVE` speichert ihn atomar, `DISCARD` verwirft ihn. anvild prüft jeden Wert vor dem Bus genauso, wie die Tongs ihn prüfen wird, und nennt jeden abgelehnten. Geheime Werte werden nie zurückgelesen, nur ob sie gesetzt sind und ein Fingerabdruck; über den Bus schreibt anvild sie heute nicht, weil dessen Verschlüsselung noch nicht gebaut ist — sie kommen aus dem Projekt.
 
+Veröffentlicht ist bisher das Modell selbst. Die Beschreibung per `--describe`, die Prüfung in anvild und die Anzeige im Studio sind geschrieben, aber noch nicht veröffentlicht (Stand 23.12.2026).
+
 </div>
 </section>
 
@@ -197,17 +200,17 @@ Werte sind binär, nach IEC-Typen kodiert und über Nummern adressiert. Ein Schr
 <div class="card decision">
 <p class="card-kicker">Eindeutige Zuständigkeit</p>
 <h3>Ein Master pro Maschine</h3>
-<p class="why">Nur anvild schreibt in eine Tongs; jeder andere Schreibversuch wird abgewiesen. Eine Tongs braucht deshalb keine Rechteliste. Hört ein Master beim Start einen zweiten, verlässt er den Bus und anvild beendet sich.</p>
+<p class="why">Nur anvild schreibt in eine Tongs; jeder andere Schreibversuch wird abgewiesen. Eine Tongs braucht deshalb keine Rechteliste. Hört ein Master beim Start einen zweiten, verlässt er den Bus und anvild beendet sich. Der Master ist geschrieben, aber noch nicht veröffentlicht.</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Lebenszeit</p>
 <h3>Die Bridges enden mit dem Master</h3>
-<p class="why">SPS-Programm und Tongs enden mit anvild; ohne Herzschlag (Vorgabe 3 s) muss eine Tongs sich beenden. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren Zustand. Die Regel gilt für Tongs am Tongs-Bus; die vorhandenen Protokoll-Tongs nutzen ihn noch nicht (Stand 22.10.2026).</p>
+<p class="why">SPS-Programm und Tongs enden mit anvild; ohne Herzschlag (Vorgabe 3 s) muss eine Tongs sich beenden. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren Zustand. Die Regel gilt für Tongs am Tongs-Bus; die vorhandenen Protokoll-Tongs nutzen ihn noch nicht (Stand 23.12.2026).</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Abtastung</p>
 <h3>Höchstens halb so lang wie der Systemzyklus</h3>
-<p class="why">Damit ein Signal ohne Aliasing erfasst wird, darf die Abfrageperiode höchstens 0,5 × Systemzyklus betragen. Die erreichte Periode wird gemessen, nicht angenommen: anvild berechnet je Gerät Mittelwert, Schwankung und Überläufe und meldet Verstöße.</p>
+<p class="why">Damit ein Signal ohne Aliasing erfasst wird, darf die Abfrageperiode höchstens 0,5 × Systemzyklus betragen. Die erreichte Periode wird gemessen, nicht angenommen: anvild berechnet je Gerät Mittelwert, Schwankung und Überläufe und meldet Verstöße. Die Messung ist geschrieben, aber noch nicht veröffentlicht.</p>
 </div>
 </div>
 
@@ -231,6 +234,7 @@ Zur Sicherheit auf der Maschine: Der Anvil-Transport lässt nur Prozesse der Ben
 <tr><td>Modbus TCP / RTU</td><td class="detail">Bridges für beide Varianten</td><td>{{< status "use" "verfügbar" >}}</td></tr>
 <tr><td>LoRaWAN</td><td class="detail">Schwerpunkt für die SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>EtherCAT, PROFIBUS, EtherNet/IP</td><td class="detail">Gerüst mit Fehlermodell und Anbindung, Protokollteil folgt</td><td>{{< status "wip" >}}</td></tr>
+<tr><td>Tongs-Bus (Steuerebene)</td><td class="detail">Protokoll und Parametermodell veröffentlicht; Master in anvild noch nicht, die vorhandenen Bridges nutzen ihn noch nicht</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>Hearth (Bedienung)</td><td class="detail">über den Anvil-Bus, als Vorschau</td><td>{{< status "wip" "Vorschau" >}}</td></tr>
 <tr><td>Rivet (Fernzugriff)</td><td class="detail">in Entwicklung, Pilot mit SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>bellowsd (HMI/OPC-UA-Gateway)</td><td class="detail">derzeit nicht in Entwicklung</td><td>{{< status "rest" >}}</td></tr>
@@ -238,7 +242,7 @@ Zur Sicherheit auf der Maschine: Der Anvil-Transport lässt nur Prozesse der Ben
 </table>
 </div>
 
-Quellcode unter AGPL-3.0-or-later, öffentlich unter git.forgeiec.io/ForgeIEC. Die Entwickler-Dokumentation (Wiki von tongs-core mit Architektur, Abhängigkeitsbaum und „Wo ändere ich was“) ist noch nicht öffentlich — Zugang ebenfalls auf Anfrage an [blacksmith@forgeiec.io](mailto:blacksmith@forgeiec.io).
+Quellcode unter AGPL-3.0-or-later, öffentlich unter git.forgeiec.io/ForgeIEC. Die Entwickler-Dokumentation steht im [Wiki von tongs-core](https://git.forgeiec.io/ForgeIEC/tongs-core/wiki) (englisch): Architektur, Abhängigkeitsbaum, „Wo ändere ich was“ und das [Tongs-Bus-Handbuch](https://git.forgeiec.io/ForgeIEC/tongs-core/wiki/Tongs-Bus-Manual). Fragen an [blacksmith@forgeiec.io](mailto:blacksmith@forgeiec.io).
 
 </div>
 </section>
