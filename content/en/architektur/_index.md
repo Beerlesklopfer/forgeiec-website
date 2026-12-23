@@ -9,7 +9,8 @@ full: true
 
 <!-- Sources: tongs-core wiki (branch main: Architecture, Platform, Tongs-Bus, Runtime, Parameters, Diagnostics),
      audit widersprueche/03-architektur.md (A-03, A-04, A-15), 01-webseite.md (W-15),
-     forgeiec-rivet README (branch development), Cargo descriptions in anvil-server/crate-contract and shared. As of 22.10.2026. -->
+     forgeiec-rivet README (branch development), Cargo descriptions in anvil-server/crate-contract and shared. As of 22.10.2026,
+     Tongs-Bus and wiki link 23.12.2026. -->
 
 <section class="band band--tight">
 <div class="container arch">
@@ -46,7 +47,7 @@ Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the A
 - **ForgeIEC Studio** translates the IEC program (Structured Text) into C++ source and transfers it to the controller.
 - **anvild** builds the program **`forgeiec_plc`** from it with `make` and `g++` and starts it as a process of its own. It also starts and supervises one **Tongs** per bus segment (German *Zange*, tongs): a bridge between the PLC and the field devices.
 - **The Anvil bus** connects all processes on the controller without copying the data.
-- **The Tongs-Bus** is the backplane of anvild: addresses, heartbeat, parameters and commands for the Tongs. Hearth (and the resting gateway bellowsd) read along and instruct anvild when they want something changed.
+- **The Tongs-Bus** is the backplane of anvild: addresses, heartbeat, parameters and commands for the Tongs. Hearth (and the resting gateway bellowsd) read along and instruct anvild when they want something changed. The bus is not in any release yet ([state](#status)); Hearth does not use it yet.
 - **Hearth** reads the process data directly from the Anvil bus; anvild publishes the HMI groups from the PLC program's monitor stream. Hearth produces no values, it shows them.
 - **Rivet** brings the controller's screen safely to a phone, without port forwarding — more on the [Rivet page](/en/rivet/).
 
@@ -169,6 +170,8 @@ The start is Unknown. From Unknown to Connecting or Disabled; from Disabled to C
 
 Values are binary, encoded as IEC types and addressed by number. A write lands in a draft first; `APPLY` makes it effective or refuses it with reasons, `SAVE` stores it atomically, `DISCARD` drops it. anvild checks every value before the bus exactly as the Tongs will and names every refused one. Secret values are never read back, only whether they are set and a fingerprint; anvild does not write them over the bus today because its encryption is not built yet — they come from the project.
 
+So far the model itself is published. The description through `--describe`, the check in anvild and the display in the Studio are written, but not published yet (as of 23 December 2026).
+
 </div>
 </section>
 
@@ -198,17 +201,17 @@ Values are binary, encoded as IEC types and addressed by number. A write lands i
 <div class="card decision">
 <p class="card-kicker">Clear authority</p>
 <h3>One master per machine</h3>
-<p class="why">Only anvild writes into a Tongs; any other write is refused. A Tongs therefore needs no rights list. If a master hears a second one at start-up, it leaves the bus and anvild ends.</p>
+<p class="why">Only anvild writes into a Tongs; any other write is refused. A Tongs therefore needs no rights list. If a master hears a second one at start-up, it leaves the bus and anvild ends. The master is written, but not published yet.</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Lifetime</p>
 <h3>The bridges end with the master</h3>
-<p class="why">PLC program and Tongs end with anvild; without a heartbeat (default 3 s) a Tongs must end. The field devices go to their safe state through their own supervision. The rule applies to Tongs on the Tongs-Bus; the existing protocol Tongs do not use it yet (as of 22.10.2026).</p>
+<p class="why">PLC program and Tongs end with anvild; without a heartbeat (default 3 s) a Tongs must end. The field devices go to their safe state through their own supervision. The rule applies to Tongs on the Tongs-Bus; the existing protocol Tongs do not use it yet (as of 23 December 2026).</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Sampling</p>
 <h3>At most half the system cycle</h3>
-<p class="why">To sample a signal without aliasing, the poll period may be at most 0.5 × the system cycle. The achieved period is measured, not assumed: anvild computes mean, jitter and overruns per device and reports violations.</p>
+<p class="why">To sample a signal without aliasing, the poll period may be at most 0.5 × the system cycle. The achieved period is measured, not assumed: anvild computes mean, jitter and overruns per device and reports violations. The measurement is written, but not published yet.</p>
 </div>
 </div>
 
@@ -232,6 +235,7 @@ On security on the machine: the Anvil transport admits only processes of anvild'
 <tr><td>Modbus TCP / RTU</td><td class="detail">bridges for both variants</td><td>{{< status "use" "available" >}}</td></tr>
 <tr><td>LoRaWAN</td><td class="detail">the focus for the SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>EtherCAT, PROFIBUS, EtherNet/IP</td><td class="detail">skeleton with fault model and binding, protocol part to follow</td><td>{{< status "wip" >}}</td></tr>
+<tr><td>Tongs-Bus (control plane)</td><td class="detail">protocol and parameter model published; the master in anvild is not yet, and the existing bridges do not use it yet</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>Hearth (operation)</td><td class="detail">over the Anvil bus, as a preview</td><td>{{< status "wip" "preview" >}}</td></tr>
 <tr><td>Rivet (remote access)</td><td class="detail">in development, pilot with SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>bellowsd (HMI/OPC UA gateway)</td><td class="detail">not in development at present</td><td>{{< status "rest" >}}</td></tr>
@@ -239,7 +243,7 @@ On security on the machine: the Anvil transport admits only processes of anvild'
 </table>
 </div>
 
-Source code under AGPL-3.0-or-later, public at git.forgeiec.io/ForgeIEC. The developer documentation (the tongs-core wiki with architecture, dependency tree and "where do I change what") is not public yet — access on request as well, at [blacksmith@forgeiec.io](mailto:blacksmith@forgeiec.io).
+Source code under AGPL-3.0-or-later, public at git.forgeiec.io/ForgeIEC. The developer documentation is in the [tongs-core wiki](https://git.forgeiec.io/ForgeIEC/tongs-core/wiki): architecture, dependency tree, "where do I change what" and the [Tongs-Bus manual](https://git.forgeiec.io/ForgeIEC/tongs-core/wiki/Tongs-Bus-Manual). Questions to [blacksmith@forgeiec.io](mailto:blacksmith@forgeiec.io).
 
 </div>
 </section>
