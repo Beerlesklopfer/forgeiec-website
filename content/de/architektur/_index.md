@@ -18,6 +18,7 @@ ForgeIEC trennt drei Aufgaben sauber voneinander: **Programmieren** am Arbeitspl
 
 <ul class="toc-inline" aria-label="Inhalt dieser Seite">
 <li><a href="#ueberblick">Überblick</a></li>
+<li><a href="#zwei-busse">Warum zwei Busse</a></li>
 <li><a href="#bausteine">Bausteine und Repositories</a></li>
 <li><a href="#crates">Crate-Baum</a></li>
 <li><a href="#ebenen">Datenebenen</a></li>
@@ -42,6 +43,30 @@ Das Studio auf dem Arbeitsplatz spricht über **gRPC** mit dem **Anvil-Server (a
 {{< figure-svg name="system-overview" caption="Prozesse und Verbindungen. Graue Pfeile: Daten. Farbige Leitung: der Tongs-Bus, die Steuerebene nach I²C-Vorbild mit anvild als Master und den Tongs als adressierten Teilnehmern (Adressen als Beispiel). Jede Tongs hängt an beiden Bussen." >}}
 Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Steuerung verbunden. anvild startet den SPS-Zyklus forgeiec_plc als eigenen Prozess. Beide hängen am Anvil-Bus (Shared Memory, gemeinsamer Speicher), auf dem Prozessdaten, Status und Diagnose laufen. Auf demselben Speicher läuft der Tongs-Bus als Steuerebene. Er ist nach dem Vorbild von I²C gezeichnet und gebaut: eine gemeinsame Leitung, an der der Master anvild (Adresse 0x01) und alle Tongs (ab 0x20) hängen, jeder mit eigener Adresse. Elektrisch ist es kein I²C. Darunter je Bussegment ein Tongs-Prozess (Modbus TCP/RTU, LoRaWAN in Arbeit, weitere) sowie Hearth, die Bedienoberfläche als Vorschau. Jede Tongs hängt an beiden Bussen: Über den Anvil-Bus tauscht sie Prozessdaten aus und meldet Status und Diagnose, über den Tongs-Bus bekommt sie Adresse, Herzschlag, Parameter und Befehle. Hearth liest vom Anvil-Bus. Die Tongs sprechen mit den Feldgeräten, Hearth liefert Bildschirme an Browser auf Panel oder Tablet. Rechts der Fernzugriff Rivet (in Entwicklung): Ein Gateway im LAN der Steuerung baut nur ausgehende Verbindungen zu einem zentralen Server auf, über den ein Handy mit WireGuard-App die freigegebene Steuerung erreicht.
 {{< /figure-svg >}}
+
+### Warum zwei Busse nebeneinander? {#zwei-busse}
+
+**Der Anvil-Bus transportiert, was die Anlage gerade tut. Der Tongs-Bus regelt, wer mitarbeitet und wie er eingestellt ist.** Eine Tongs braucht beides: Ohne Anvil-Bus hätte sie keine Werte für die Feldgeräte, ohne Tongs-Bus könnte anvild sie im laufenden Betrieb weder ansprechen noch einstellen.
+
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>Anvil-Bus: Daten</th><th>Tongs-Bus: Steuerung</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aufgabe</th><td>Ein- und Ausgänge der SPS, Status und Diagnose der Geräte</td><td>Adressen vergeben, Herzschlag, Parameter lesen und ändern, Befehle, Ereignisse melden</td></tr>
+<tr><th scope="row">Wer spricht mit wem</th><td>SPS-Programm und Tongs tauschen die Prozesswerte direkt aus; Status und Diagnose liest, wer sie braucht</td><td>anvild als einziger Master mit einer bestimmten Tongs oder mit allen</td></tr>
+<tr><th scope="row">Ablauf</th><td>Senden ohne Rückfrage: Es zählt der aktuelle Wert</td><td>Frage und Antwort: Ein Auftrag an eine Tongs wird bestätigt oder abgelehnt; nur Rundrufe wie der Herzschlag bleiben ohne Antwort</td></tr>
+<tr><th scope="row">Geht etwas verloren</th><td>Der nächste Wert ersetzt den verlorenen</td><td>Die Bestätigung bleibt aus; der Absender merkt es und wiederholt den Auftrag</td></tr>
+</tbody>
+</table>
+</div>
+
+**Warum getrennt?** Ein Messwert darf veralten, ein Befehl nicht. Prozesswerte müssen schnell und ohne Rückfrage fließen; eine Parameteränderung braucht dagegen einen Empfänger, eine Prüfung und eine Antwort. Auf getrennten Wegen wartet kein Prozesswert auf eine Parameterübertragung. Und es bleibt klar, wer zuständig ist: Die Werte kommen vom SPS-Programm und den Geräten, die Anweisungen nur von anvild.
+
+**Warum beide auf Anvil?** Beide nutzen denselben gemeinsamen Speicher, nur auf getrennten Kanälen (Topics). So brauchen die Tongs für die Steuerung weder einen Netzwerkanschluss noch eine zweite Kommunikationstechnik. „Bus“ meint hier zwei Aufgaben auf einer Technik, keine zwei Kabel.
+
+**Ganz unabhängig sind sie nicht:** Der Herzschlag läuft über den Tongs-Bus. Bleibt er aus (Vorgabe 3 s), beendet sich die Tongs, und damit enden auch ihre Prozesswerte. Das ist Absicht: Keine Tongs soll ohne anvild weiter Feldgeräte ansteuern. Heute gilt das noch nicht: Der Tongs-Bus ist in keiner Version enthalten, bis dahin steuert anvild die Tongs über Prozessstart, Signale und die Datei `config.toml`.
+
+### Die Bausteine im Bild {#bausteine-im-bild}
 
 - **ForgeIEC Studio** übersetzt das IEC-Programm (Strukturierter Text) in C++-Quelltext und überträgt ihn an die Steuerung.
 - **anvild** baut daraus mit `make` und `g++` das Programm **`forgeiec_plc`** und startet es als eigenen Prozess. Er startet und überwacht auch je Bussegment eine **Tongs** (deutsch: *Zange*), eine Brücke zwischen SPS und Feldgeräten.

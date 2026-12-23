@@ -19,6 +19,7 @@ ForgeIEC keeps three jobs apart: **programming** at the workstation, **running**
 
 <ul class="toc-inline" aria-label="On this page">
 <li><a href="#overview">Overview</a></li>
+<li><a href="#two-buses">Why two buses</a></li>
 <li><a href="#building-blocks">Building blocks and repositories</a></li>
 <li><a href="#crates">Crate tree</a></li>
 <li><a href="#planes">Data planes</a></li>
@@ -43,6 +44,30 @@ The Studio on the workstation talks **gRPC** to the **Anvil server (anvild)** on
 {{< figure-svg name="system-overview" caption="Processes and connections. Grey arrows: data. Coloured line: the Tongs-Bus, the control plane modelled on I²C, with anvild as the master and the Tongs as addressed participants (addresses are examples). Every Tongs is attached to both buses." >}}
 Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the Anvil server (anvild) on the controller. anvild starts the PLC cycle forgeiec_plc as a process of its own. Both are attached to the Anvil bus (shared memory), which carries process data, status and diagnosis. In the same memory runs the Tongs-Bus, the control plane. It is drawn and built on the model of I²C: one shared line to which the master anvild (address 0x01) and all Tongs (from 0x20) are attached, each with an address of its own. Electrically it is not I²C. Below, one Tongs process per bus segment (Modbus TCP/RTU, LoRaWAN in progress, others) and Hearth, the operator interface, as a preview. Every Tongs is attached to both buses: over the Anvil bus it exchanges process data and reports status and diagnosis, over the Tongs-Bus it receives its address, heartbeat, parameters and commands. Hearth reads from the Anvil bus. The Tongs talk to the field devices; Hearth delivers screens to a browser on a panel or tablet. On the right, the remote access Rivet (in development): a gateway in the controller's LAN builds only outgoing connections to a central server, through which a phone with the WireGuard app reaches the released controller.
 {{< /figure-svg >}}
+
+### Why two buses side by side? {#two-buses}
+
+**The Anvil bus carries what the plant is doing right now. The Tongs-Bus settles who takes part and how it is set up.** A Tongs needs both: without the Anvil bus it would have no values for the field devices, without the Tongs-Bus anvild could neither address nor configure it while it is running.
+
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>Anvil bus: data</th><th>Tongs-Bus: control</th></tr></thead>
+<tbody>
+<tr><th scope="row">Job</th><td>Inputs and outputs of the PLC, status and diagnosis of the devices</td><td>Assigning addresses, heartbeat, reading and changing parameters, commands, reporting events</td></tr>
+<tr><th scope="row">Who talks to whom</th><td>The PLC program and the Tongs exchange process values directly; status and diagnosis are read by whoever needs them</td><td>anvild, the only master, with one particular Tongs or with all of them</td></tr>
+<tr><th scope="row">How it works</th><td>Sending without asking back: the current value is what counts</td><td>Request and response: an order to a Tongs is acknowledged or refused; only general calls such as the heartbeat get no answer</td></tr>
+<tr><th scope="row">If something is lost</th><td>The next value replaces the lost one</td><td>The acknowledgement is missing; the sender notices and repeats the order</td></tr>
+</tbody>
+</table>
+</div>
+
+**Why separate?** A measured value may go out of date, a command may not. Process values have to flow quickly and without asking back; a parameter change needs a recipient, a check and an answer. On separate paths, no process value waits for a parameter transfer. And it stays clear who is responsible: the values come from the PLC program and the devices, the instructions only from anvild.
+
+**Why both on Anvil?** Both use the same shared memory, only on separate channels (topics). The Tongs therefore need neither a network port nor a second communication technology for control. "Bus" here means two jobs on one technology, not two cables.
+
+**They are not fully independent:** the heartbeat runs over the Tongs-Bus. If it stops (default 3 s), the Tongs ends, and its process values end with it. That is intended: no Tongs should keep driving field devices without anvild. This does not apply yet: the Tongs-Bus is not in any release, and until then anvild controls the Tongs through process start, signals and the file `config.toml`.
+
+### The parts in the picture {#parts-in-the-picture}
 
 - **ForgeIEC Studio** translates the IEC program (Structured Text) into C++ source and transfers it to the controller.
 - **anvild** builds the program **`forgeiec_plc`** from it with `make` and `g++` and starts it as a process of its own. It also starts and supervises one **Tongs** per bus segment (German *Zange*, tongs): a bridge between the PLC and the field devices.
