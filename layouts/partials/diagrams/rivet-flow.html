@@ -14,13 +14,14 @@
   <rect x="70" y="60" width="28" height="48" rx="5" class="box-2"/>
   <text x="84" y="128" text-anchor="middle" class="t-b">{{ if $de }}Handy{{ else }}Phone{{ end }}</text>
   <!-- server -->
-  <rect x="300" y="40" width="160" height="112" rx="12" class="box"/>
-  <text x="380" y="78" text-anchor="middle" class="t-b">{{ if $de }}Vermittlungsserver{{ else }}Relay server{{ end }}</text>
-  <text x="380" y="100" text-anchor="middle" class="t-sm">{{ if $de }}feste IP-Adresse{{ else }}fixed IP address{{ end }}</text>
-  <text x="380" y="120" text-anchor="middle" class="t-sm">{{ if $de }}selbst betrieben{{ else }}self-hosted{{ end }}</text>
+  <rect x="274" y="40" width="202" height="112" rx="12" class="box"/>
+  <text x="375" y="78" text-anchor="middle" class="t-b">{{ if $de }}Vermittlungsserver{{ else }}Relay server{{ end }}</text>
+  <text x="375" y="100" text-anchor="middle" class="t-sm">{{ if $de }}feste IP-Adresse{{ else }}fixed IP address{{ end }}</text>
+  <text x="375" y="120" text-anchor="middle" class="t-sm">{{ if $de }}selbst betrieben{{ else }}self-hosted{{ end }}</text>
   <!-- phone -> server -->
-  <path d="M146 96 H296" class="line" marker-end="url(#{{ $id }}-a)"/>
-  <text x="221" y="86" text-anchor="middle" class="t-sm">WireGuard / HTTPS</text>
+  <path d="M146 96 H270" class="line" marker-end="url(#{{ $id }}-a)"/>
+  <text x="207" y="68" text-anchor="middle" class="t-sm">WireGuard /</text>
+  <text x="207" y="86" text-anchor="middle" class="t-sm">HTTPS</text>
   <!-- LAN zone -->
   <rect x="12" y="214" width="456" height="200" rx="14" class="zone"/>
   <text x="28" y="240" class="t-sm t-b">{{ if $de }}LOKALES NETZ DER ANLAGE{{ else }}LOCAL NETWORK OF THE PLANT{{ end }}</text>

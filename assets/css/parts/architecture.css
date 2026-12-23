@@ -19,10 +19,10 @@
 .arch .toc-inline, .toc-inline { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .toc-inline a { display: inline-block; padding: .35rem .8rem; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; color: var(--text-2); font-size: .92rem; background: var(--surface); }
 .toc-inline a:hover { border-color: var(--border-strong); color: var(--heading); }
-/* Diagrams keep a legible size on phones: the frame scrolls sideways instead of shrinking the text. */
+/* Diagrams keep a legible size (12 px and up) on small windows: the frame scrolls sideways instead of shrinking the text. */
+.arch .figure-frame .diagram, .figure-breakout .figure-frame .diagram { min-width: 980px; }
 @media (max-width: 760px) {
   .arch .figure-frame { padding: .75rem; }
-  .arch .figure-frame .diagram, .figure-breakout .figure-frame .diagram { min-width: 940px; }
 }
 /* A wide diagram in a narrow, centred text column may use the page width. */
 .figure-breakout { --w: min(100vw - 3rem, 71rem); width: var(--w); margin: 2rem calc(50% - var(--w) / 2); }
