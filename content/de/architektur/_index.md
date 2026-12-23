@@ -64,14 +64,14 @@ Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem A
 
 **Warum beide auf Anvil?** Beide nutzen denselben gemeinsamen Speicher, nur auf getrennten Kanälen (Topics). So brauchen die Tongs für die Steuerung weder einen Netzwerkanschluss noch eine zweite Kommunikationstechnik. „Bus“ meint hier zwei Aufgaben auf einer Technik, keine zwei Kabel.
 
-**Ganz unabhängig sind sie nicht:** Der Herzschlag läuft über den Tongs-Bus. Bleibt er aus (Vorgabe 3 s), beendet sich die Tongs, und damit enden auch ihre Prozesswerte. Das ist Absicht: Keine Tongs soll ohne anvild weiter Feldgeräte ansteuern. Heute gilt das noch nicht: Der Tongs-Bus ist in keiner Version enthalten, bis dahin steuert anvild die Tongs über Prozessstart, Signale und die Datei `config.toml`.
+**Ganz unabhängig sind sie nicht:** Der Herzschlag läuft über den Tongs-Bus. Bleibt er aus (Vorgabe 3 s), beendet sich die Tongs, und damit enden auch ihre Prozesswerte. Das ist Absicht: Keine Tongs soll ohne anvild weiter Feldgeräte ansteuern. **Genau das setzen wir gerade um:** Der Tongs-Bus löst die bisherige Steuerung über Prozessstart, Signale und die Datei `config.toml` ab. Für eine Tongs gilt die Herzschlag-Regel, sobald sie am Tongs-Bus hängt ([Stand](#stand)).
 
 ### Die Bausteine im Bild {#bausteine-im-bild}
 
 - **ForgeIEC Studio** übersetzt das IEC-Programm (Strukturierter Text) in C++-Quelltext und überträgt ihn an die Steuerung.
 - **anvild** baut daraus mit `make` und `g++` das Programm **`forgeiec_plc`** und startet es als eigenen Prozess. Er startet und überwacht auch je Bussegment eine **Tongs** (deutsch: *Zange*), eine Brücke zwischen SPS und Feldgeräten.
 - **Der Anvil-Bus** verbindet alle Prozesse der Steuerung, ohne die Daten zu kopieren.
-- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen. Der Bus ist noch in keiner Version enthalten ([Stand](#stand)); Hearth nutzt ihn noch nicht.
+- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen. Er wird gerade umgesetzt ([Stand](#stand)); Hearth folgt danach.
 - **Hearth** liest die Prozessdaten direkt vom Anvil-Bus; die HMI-Gruppen gibt anvild aus dem Monitorstrom des SPS-Programms heraus. Hearth erzeugt keine Werte, es zeigt sie.
 - **Rivet** bringt den Bildschirm der Steuerung sicher aufs Handy, ohne Portfreigabe — mehr auf der [Rivet-Seite](/de/rivet/).
 
@@ -225,12 +225,12 @@ Veröffentlicht ist bisher das Modell selbst. Die Beschreibung per `--describe`,
 <div class="card decision">
 <p class="card-kicker">Eindeutige Zuständigkeit</p>
 <h3>Ein Master pro Maschine</h3>
-<p class="why">Nur anvild schreibt in eine Tongs; jeder andere Schreibversuch wird abgewiesen. Eine Tongs braucht deshalb keine Rechteliste. Hört ein Master beim Start einen zweiten, verlässt er den Bus und anvild beendet sich. Der Master ist geschrieben, aber noch nicht veröffentlicht.</p>
+<p class="why">Nur anvild schreibt in eine Tongs; jeder andere Schreibversuch wird abgewiesen. Eine Tongs braucht deshalb keine Rechteliste. Hört ein Master beim Start einen zweiten, verlässt er den Bus und anvild beendet sich. Der Master ist geschrieben und getestet und wird gerade eingebaut.</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Lebenszeit</p>
 <h3>Die Bridges enden mit dem Master</h3>
-<p class="why">SPS-Programm und Tongs enden mit anvild; ohne Herzschlag (Vorgabe 3 s) muss eine Tongs sich beenden. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren Zustand. Die Regel gilt für Tongs am Tongs-Bus; die vorhandenen Protokoll-Tongs nutzen ihn noch nicht (Stand 23.12.2026).</p>
+<p class="why">SPS-Programm und Tongs enden mit anvild; ohne Herzschlag (Vorgabe 3 s) muss eine Tongs sich beenden. Die Feldgeräte gehen über ihre eigene Überwachung in den sicheren Zustand. Die Regel gilt für Tongs am Tongs-Bus; die vorhandenen Protokoll-Tongs werden gerade darauf umgestellt (Stand 23.12.2026).</p>
 </div>
 <div class="card decision">
 <p class="card-kicker">Abtastung</p>
@@ -259,7 +259,7 @@ Zur Sicherheit auf der Maschine: Der Anvil-Transport lässt nur Prozesse der Ben
 <tr><td>Modbus TCP / RTU</td><td class="detail">Bridges für beide Varianten</td><td>{{< status "use" "verfügbar" >}}</td></tr>
 <tr><td>LoRaWAN</td><td class="detail">Schwerpunkt für die SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>EtherCAT, PROFIBUS, EtherNet/IP</td><td class="detail">Gerüst mit Fehlermodell und Anbindung, Protokollteil folgt</td><td>{{< status "wip" >}}</td></tr>
-<tr><td>Tongs-Bus (Steuerebene)</td><td class="detail">Protokoll und Parametermodell veröffentlicht; Master in anvild noch nicht, die vorhandenen Bridges nutzen ihn noch nicht</td><td>{{< status "wip" >}}</td></tr>
+<tr><td>Tongs-Bus (Steuerebene)</td><td class="detail">wird gerade umgesetzt: Protokoll und Parametermodell veröffentlicht, Master in anvild geschrieben und getestet, Umstellung der vorhandenen Bridges läuft; noch in keiner Version</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>Hearth (Bedienung)</td><td class="detail">über den Anvil-Bus, als Vorschau</td><td>{{< status "wip" "Vorschau" >}}</td></tr>
 <tr><td>Rivet (Fernzugriff)</td><td class="detail">in Entwicklung, Pilot mit SoLaWis</td><td>{{< status "wip" >}}</td></tr>
 <tr><td>bellowsd (HMI/OPC-UA-Gateway)</td><td class="detail">derzeit nicht in Entwicklung</td><td>{{< status "rest" >}}</td></tr>

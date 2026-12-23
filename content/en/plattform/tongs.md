@@ -49,7 +49,7 @@ Communication between `anvild` and the bridges uses Anvil Technology
 
 ## The Tongs-Bus: the Control Plane
 
-**Status:** {{< status "wip" "in progress, not in any release" >}}
+**Status:** {{< status "wip" "being implemented now" >}}
 
 The Tongs-Bus is how the Anvil server manages its bridges. It is modelled
 on I²C: one master (anvild), addressed participants, an alert response. It runs
@@ -71,10 +71,10 @@ the device. If a single bridge crashes, the others keep running.
 
 {{< callout type="note" title="As of 23 December 2026" >}}
 Published are the protocol, the connection for a Tongs and the parameter model.
-The master in anvild and the display in the Studio are written and tested, but
-not published yet. The existing bridges (Modbus, EtherCAT, PROFIBUS,
-EtherNet/IP) do not use the bus yet, so the heartbeat rule does not apply to
-them. Authentication and encryption on the bus are specified, not built. The
+The master in anvild and the display in the Studio are written and tested and
+are being integrated now. We are moving the existing bridges (Modbus, EtherCAT,
+PROFIBUS, EtherNet/IP) to the bus; the heartbeat rule applies to a bridge as
+soon as it has been moved. The bus is not in a published release yet. Authentication and encryption on the bus are specified, not built. The
 Tongs-Bus is not a safety function (no SIL/PL).
 {{< /callout >}}
 
