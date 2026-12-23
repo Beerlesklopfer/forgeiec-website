@@ -1,0 +1,25 @@
+{{- /* Text editor window shared by ST and IL: variable table above, code below. Called with "lines" (slices of text). */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 262" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Aufbau des Text-Editors: Variablentabelle oben, Code-Bereich unten{{ else }}Layout of the text editor: variable table above, code area below{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="box" x="2" y="2" width="430" height="258" rx="10"/>
+  <text class="t-b" x="20" y="34">{{ if $de }}Variablentabelle{{ else }}Variable table{{ end }}</text>
+  <text class="mono" x="20" y="58">{{ .vars }}</text>
+  <path class="grid-fine" d="M20,76 H414 M20,98 H414 M150,76 V110 M280,76 V110"/>
+  <rect class="box-accent" x="2" y="116" width="430" height="14" rx="0"/>
+  <text class="t-b" x="20" y="160">{{ if $de }}Code-Bereich{{ else }}Code area{{ end }}</text>
+  {{- range $i, $l := .code }}
+  <text class="t-sm" x="20" y="{{ add 184 (mul $i 20) }}">{{ $l }}</text>
+  {{- end }}
+  <line class="line" x1="486" y1="48" x2="438" y2="48" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="494" y="53">FVariablesPanel</text>
+  <line class="line" x1="486" y1="123" x2="438" y2="123" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="494" y="128">QSplitter</text>
+  <text class="t-sm" x="494" y="147">{{ if $de }}vertikal{{ else }}vertical{{ end }}</text>
+  <line class="line" x1="486" y1="184" x2="438" y2="184" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="494" y="189">FStCodeEdit</text>
+</svg>

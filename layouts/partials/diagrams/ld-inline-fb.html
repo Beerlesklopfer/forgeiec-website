@@ -1,0 +1,15 @@
+{{- /* A TON block inside a ladder rung. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 460px" viewBox="0 0 460 152" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}TON als Kasten im Strompfad{{ else }}TON as a box within the rung{{ end }}</title>
+  <rect class="box" x="150" y="8" width="150" height="136" rx="8"/>
+  <text class="t-b" x="225" y="32" text-anchor="middle">TON</text>
+  <path class="line" d="M20,66 H150 M300,66 H376 M404,66 H440"/>
+  <text class="mono" x="162" y="71">IN</text>
+  <text class="mono" x="288" y="71" text-anchor="end">Q</text>
+  <text class="mono" x="162" y="118">PT</text>
+  <text class="mono" x="288" y="118" text-anchor="end">ET</text>
+  <path class="line" d="M126,113 H150 M300,113 H324"/>
+  <path class="line" d="M381,52 Q371,66 381,80 M399,52 Q409,66 399,80"/>
+</svg>

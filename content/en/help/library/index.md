@@ -14,11 +14,11 @@ The library is shown in the **Library panel** (default dock: right-hand
 sidebar). Press **F1** while the Library panel has focus to open this
 page.
 
-```
+```tree {title="Groups of the library"}
 Library
-+-- Standard Function Blocks    (Bistable, Edge, Counter, Timer, ...)
-+-- Standard Functions          (Arithmetic, Comparison, Bitwise, ...)
-+-- User Library                (project-specific blocks)
+  Standard Function Blocks | Bistable, Edge, Counter, Timer, ...
+  Standard Functions | Arithmetic, Comparison, Bitwise, ...
+  User Library | project-specific blocks
 ```
 
 The library currently ships **almost 100 blocks** and **just over 30

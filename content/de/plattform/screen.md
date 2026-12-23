@@ -41,8 +41,8 @@ Windows x64.
 ## Typischer Einsatz
 
 ```mermaid
-flowchart LR
-    Panel["Bedienpanel<br/>(Touch-PC am Schaltschrank)"]
+flowchart TB
+    Panel["Bedienpanel<br/>(Touch-PC am<br/>Schaltschrank)"]
     Screen["Screen<br/>(CEF-Kiosk)"]
     Hearth["Hearth<br/>(HMI-Renderer)"]
     Anvil["Anvil-Bus<br/>(Shared Memory)"]

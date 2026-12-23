@@ -12,14 +12,14 @@ Erweiterungen, die über den standardkonformen `<addData>`-Mechanismus
 eingeklinkt sind. Die Datei ist UTF-8-kodiert, mensch-lesbar, in beliebigem
 XML-Editor diff-bar und in Git versionierbar.
 
-```
+```tree {title="Aufbau der .forge-Datei"}
 .forge-Datei
-  +-- <project>            ← PLCopen-Wurzelelement
-        +-- <fileHeader>   Meta (Werkzeugname, Datum)
-        +-- <contentHeader> Autor, Projektname
-        +-- <types>        Datentypen + POUs (PROGRAM/FB/FUNCTION + GVLs)
-        +-- <instances>    Resource/Task-Konfiguration
-        +-- <addData>      ForgeIEC-Erweiterungen (Bus, Pool, ...)
+  <project> | PLCopen-Wurzelelement
+    <fileHeader> | Meta (Werkzeugname, Datum)
+    <contentHeader> | Autor, Projektname
+    <types> | Datentypen + POUs (PROGRAM/FB/FUNCTION + GVLs)
+    <instances> | Resource/Task-Konfiguration
+    <addData> | ForgeIEC-Erweiterungen (Bus, Pool, ...)
 ```
 
 ## Wurzelelement

@@ -111,13 +111,13 @@ sequenceDiagram
     participant FSM as State Machine
     participant Op as Operator
 
-    Client->>Server: tools/call (project.write.add_variable)
-    Server->>FSM: suspend(question, options, context)
+    Client->>Server: tools/call<br/>(project.write.add_variable)
+    Server->>FSM: suspend(question,<br/>options, context)
     FSM-->>Server: pending_id
-    Server-->>Client: FORGE_ERR_CONFIRMATION_REQUIRED + pending_id
+    Server-->>Client: FORGE_ERR_CONFIRMATION_REQUIRED<br/>+ pending_id
     Note over Client,Op: Question appears in chat
     Op->>Client: "yes"
-    Client->>Server: tools/call (editor.confirm, id, "yes")
+    Client->>Server: tools/call<br/>(editor.confirm, id, "yes")
     Server->>FSM: resume(id, "yes")
     FSM->>Server: original handler with force=true
     Server-->>Client: result of the original tool
@@ -220,11 +220,10 @@ Source class: `FMcpCaretaker`. Spec: §7.4.
 
 ### File layout
 
-```
+```tree {title="Files of the caretaker"}
 ~/.config/ForgeIEC/mcp/ca-team/
-  ca.key   RSA-4096, 600 permissions
-  ca.crt   X.509, CA:TRUE, 10 years
-                keyCertSign + cRLSign + digitalSignature
+  ca.key | RSA-4096, 600 permissions
+  ca.crt | X.509, CA:TRUE, 10 years, keyCertSign + cRLSign + digitalSignature
 ```
 
 ### Activation

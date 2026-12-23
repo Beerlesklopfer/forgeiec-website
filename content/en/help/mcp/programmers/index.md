@@ -27,11 +27,21 @@ This page gives the protocol details + runnable examples with
 
 MCP follows a strict **3-phase lifecycle**:
 
-```
-1. initialize     →  Server introduces itself: protocolVersion,
-                      serverInfo, capabilities, instructions
-2. tools/list     →  Server returns full tool list with schemas
-3. tools/call     →  Client calls a tool; loop for all further calls
+```mermaid
+sequenceDiagram
+  accTitle: MCP lifecycle in three phases
+  accDescr: Client and server exchange initialize, tools/list and any number of tools/call
+  participant C as Client
+  participant S as Server
+  C->>S: 1. initialize
+  S-->>C: protocolVersion, serverInfo,<br/>capabilities, instructions
+  Note over S: introduces itself
+  C->>S: 2. tools/list
+  S-->>C: full tool list with schemas
+  loop for all further calls
+    C->>S: 3. tools/call
+    S-->>C: result of the tool
+  end
 ```
 
 Spec: [https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification).

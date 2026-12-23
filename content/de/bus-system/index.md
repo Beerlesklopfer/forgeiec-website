@@ -8,16 +8,16 @@ summary: "Industrielle Kommunikation mit ForgeIEC"
 ForgeIEC organisiert die industrielle Kommunikation in einer
 gewohnten Segment-Hierarchie nach Industriestandard:
 
-```
+```tree {title="Bussysteme: Segmente, Geräte und Variablen"}
 Bussysteme
-+-- Modbus TCP: Halle 1 (eth0) [aktiv]
-|   +-- 192.168.1.100 -- Temperaturmodul (Slave 1)
-|   |   +-- Temperatur : INT (%IW0)
-|   |   +-- Sollwert : INT (%QW10)
-|   +-- 192.168.1.101 -- Pumpe (Slave 2)
-+-- Modbus RTU: Labor (/dev/ttyUSB0)
-+-- Unzugeordnet (Scanner-Pool)
-    +-- 192.168.2.55 -- Unbekannt
+  Modbus TCP: Halle 1 (eth0) | aktiv
+    192.168.1.100 | Temperaturmodul (Slave 1)
+      Temperatur : INT (%IW0)
+      Sollwert : INT (%QW10)
+    192.168.1.101 | Pumpe (Slave 2)
+  Modbus RTU: Labor (/dev/ttyUSB0)
+  Unzugeordnet (Scanner-Pool)
+    192.168.2.55 | Unbekannt
 ```
 
 ## Unterstützte Protokolle

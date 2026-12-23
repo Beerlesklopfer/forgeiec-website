@@ -1,0 +1,44 @@
+{{- /* Byte layout of a packed block. TIME starts at offset 4, byte 3 is alignment. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 256" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Bytes 0 bis 8 mit den Feldern x, h, m und Dauer{{ else }}Bytes 0 to 8 with the fields x, h, m and Dauer{{ end }}</title>
+  <text class="t-sm t-b" x="10" y="28">Byte</text>
+  <text class="mono" x="96" y="28" text-anchor="middle">0</text>
+  <text class="mono" x="160" y="28" text-anchor="middle">1</text>
+  <text class="mono" x="224" y="28" text-anchor="middle">2</text>
+  <text class="mono" x="288" y="28" text-anchor="middle">3</text>
+  <text class="mono" x="352" y="28" text-anchor="middle">4</text>
+  <text class="mono" x="416" y="28" text-anchor="middle">5</text>
+  <text class="mono" x="480" y="28" text-anchor="middle">6</text>
+  <text class="mono" x="544" y="28" text-anchor="middle">7</text>
+  <text class="mono" x="608" y="28" text-anchor="middle">8</text>
+  <text class="t-sm" x="650" y="28">…</text>
+  <rect class="box-accent" x="64" y="40" width="64" height="50" rx="0"/>
+  <text class="mono t-b" x="96" y="70" text-anchor="middle">x</text>
+  <rect class="box-accent" x="128" y="40" width="64" height="50" rx="0"/>
+  <text class="mono t-b" x="160" y="70" text-anchor="middle">h</text>
+  <rect class="box-accent" x="192" y="40" width="64" height="50" rx="0"/>
+  <text class="mono t-b" x="224" y="70" text-anchor="middle">m</text>
+  <rect class="box-2" x="256" y="40" width="64" height="50" rx="0"/>
+  <text class="t-sm" x="288" y="70" text-anchor="middle">{{ if $de }}frei{{ else }}unused{{ end }}</text>
+  <rect class="box-accent" x="320" y="40" width="256" height="50" rx="0"/>
+  <text class="t-b" x="448" y="70" text-anchor="middle">{{ if $de }}Dauer{{ else }}duration{{ end }}</text>
+  <path class="line-thin" d="M576,40 V90 M576,40 H640 M576,90 H640"/>
+  <path class="line" d="M448,92 V122 H470"/>
+  <circle class="arrowhead" cx="448" cy="90" r="3.5"/>
+  <text class="mono t-b" x="480" y="127">TIME</text>
+  <text class="t-sm" x="530" y="127">{{ if $de }}Versatz 4, Größe 4{{ else }}offset 4, size 4{{ end }}</text>
+  <path class="line" d="M224,92 V162 H470"/>
+  <circle class="arrowhead" cx="224" cy="90" r="3.5"/>
+  <text class="mono t-b" x="480" y="167">USINT</text>
+  <text class="t-sm" x="530" y="167">{{ if $de }}Versatz 2, Größe 1{{ else }}offset 2, size 1{{ end }}</text>
+  <path class="line" d="M160,92 V202 H470"/>
+  <circle class="arrowhead" cx="160" cy="90" r="3.5"/>
+  <text class="mono t-b" x="480" y="207">USINT</text>
+  <text class="t-sm" x="530" y="207">{{ if $de }}Versatz 1, Größe 1{{ else }}offset 1, size 1{{ end }}</text>
+  <path class="line" d="M96,92 V242 H470"/>
+  <circle class="arrowhead" cx="96" cy="90" r="3.5"/>
+  <text class="mono t-b" x="480" y="247">BOOL</text>
+  <text class="t-sm" x="530" y="247">{{ if $de }}Versatz 0, Bit 0{{ else }}offset 0, bit 0{{ end }}</text>
+</svg>

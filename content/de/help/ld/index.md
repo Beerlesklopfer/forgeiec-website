@@ -73,16 +73,9 @@ Motor `qMotor` ein, ein Stop-Taster `xStop` schaltet ihn aus. Solange
 `xStart` gedrückt war und `xStop` nicht, bleibt der Motor an
 (Selbsthaltung).
 
-```text
-        |                                              |
-        |   xStart      xStop                          |
-   +----| |---+--|/|---+-----------------------( )----+
-        |    |         |                       qMotor  |
-        |    |         |                                |
-        |   qMotor     |                                |
-        +----| |-------+                                |
-        |                                              |
-```
+{{< figure-svg name="ld-self-hold" caption="Selbsthaltung: `xStart` oder `qMotor`, und nicht `xStop`." >}}
+Ein Strompfad zwischen zwei Stromschienen. Links parallel der Schließer `xStart` und darunter der Selbsthalte-Kontakt `qMotor`, danach in Reihe der Öffner `xStop`, rechts die Spule `qMotor`.
+{{< /figure-svg >}}
 
 Sprachlich gesprochen:
 

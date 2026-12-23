@@ -59,10 +59,14 @@ Instructions to the plant go to the Anvil server (anvild). Access is
 through the web browser — no installation required on the operator
 device.
 
-```
-Browser  --->  Hearth (web server)  <---  Anvil bus  <---  forgeiec_plc (PLC cycle)
-                       |
-                       +--- instructions --->  Anvil server (anvild)
+```mermaid
+flowchart LR
+  accTitle: Hearth in the platform
+  accDescr: The browser talks to Hearth. Hearth reads from the Anvil bus, which forgeiec_plc writes, and sends instructions to the Anvil server
+  B["Browser"] --> H["Hearth<br/>(web server)"]
+  P["forgeiec_plc<br/>(PLC cycle)"] --> S["Anvil bus"]
+  S --> H
+  H -->|"instructions"| A["Anvil server<br/>(anvild)"]
 ```
 
 **Licence:** AGPL-3.0-or-later

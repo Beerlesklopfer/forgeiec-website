@@ -14,12 +14,12 @@ mit welchen Geräte-Registern verknüpft. Sie wird Teil der
 `.forge`-Projektdatei und treibt die Codegen-Pipeline + den
 Bridge-Daemon-Lifecycle.
 
-```
+```tree {title="Aufbau der Bus-Konfiguration"}
 .forge-Projekt
-  Segmente (Feldbus-Netze)
-    Devices (Geraete)
-      Module (bei modularen Couplern)
-        Variablen (gebunden ueber den Adress-Pool)
+  Segmente | Feldbus-Netze
+    Devices | Geräte
+      Module | bei modularen Couplern
+        Variablen | gebunden über den Adress-Pool
 ```
 
 Pro Segment startet `anvild` **genau einen Bridge-Daemon**

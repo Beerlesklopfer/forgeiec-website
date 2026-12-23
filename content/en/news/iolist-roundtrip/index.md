@@ -86,21 +86,20 @@ test plant (2 segments, 6 devices, 100+ pool variables).
 
 ## Daily workflow
 
-```
-Electrician (EPLAN P8)             Programmer (ForgeIEC)
-======================             =====================
-1. Draws wiring diagram
-2. Assigns PLC addresses
-3. Exports assignment list
-   → ackersteuerung.csv
-                          ─ mail ─►
-                                   4. File → Import → IO list...
-                                   5. (Confirm dialog: cascade impact)
-                                   6. Pool variables get new
-                                      addresses + function texts
-                                   7. ST code keeps working against
-                                      the old symbolic names —
-                                      no re-compile required
+```mermaid
+sequenceDiagram
+  accTitle: Path of the IO list from the electrician to the programmer
+  accDescr: The electrician draws, assigns addresses and exports. The file goes by mail to the programmer, who imports it
+  participant E as Electrician<br/>(EPLAN P8)
+  participant P as Programmer<br/>(ForgeIEC)
+  Note over E: 1. Draws wiring diagram
+  Note over E: 2. Assigns PLC addresses
+  Note over E: 3. Exports assignment list
+  E->>P: mail: ackersteuerung.csv
+  Note over P: 4. File → Import → IO list...
+  Note over P: 5. Confirm dialog:<br/>cascade impact
+  Note over P: 6. Pool variables get new<br/>addresses + function texts
+  Note over P: 7. ST code keeps working against<br/>the old symbolic names,<br/>no re-compile required
 ```
 
 Both tools (`bus.import_iolist` / `bus.export_iolist`) are

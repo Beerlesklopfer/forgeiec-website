@@ -270,12 +270,15 @@ signed.
 Headless workstation without GUI uses CLI / MCP for the build
 pipeline:
 
-```
-ForgeIEC Studio (headless --no-gui) --mcp-bind 0.0.0.0:7531
-   ↓ bearer auth
-CI runner (curl + jq)
-   ↓ calls project.open, codegen.compile, codegen.deploy
-PLC target
+```mermaid
+flowchart TB
+  accTitle: Build pipeline over MCP
+  accDescr: The CI runner authenticates to the Studio with bearer auth and calls project.open, codegen.compile and codegen.deploy. The Studio deploys the program to the PLC target
+  R["CI runner<br/>(curl + jq)"]
+  S["ForgeIEC Studio<br/>(headless --no-gui)<br/>--mcp-bind 0.0.0.0:7531"]
+  P["PLC target"]
+  R -->|"bearer auth<br/>calls project.open,<br/>codegen.compile, codegen.deploy"| S
+  S -->|"codegen.deploy"| P
 ```
 
 Benefits: central build logs, same build environment, no

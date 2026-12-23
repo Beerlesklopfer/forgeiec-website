@@ -46,12 +46,19 @@ Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the A
 
 anvild starts one process for every enabled segment in `config.toml`:
 
-```
-anvild
-  |-- tongs-modbustcp --config config.toml --segment mb1
-  |-- tongs-modbustcp --config config.toml --segment mb2
-  |-- tongs-ethercat  --config config.toml --segment ec1
-  +-- tongs-profibus  --config config.toml --segment pb1
+```mermaid
+flowchart LR
+  accTitle: Processes under anvild
+  accDescr: anvild starts one bridge per segment. tongs-modbustcp twice for mb1 and mb2, tongs-ethercat for ec1, tongs-profibus for pb1
+  A["anvild<br/>starts and supervises<br/>one bridge per segment"]
+  M1["tongs-modbustcp<br/>--config config.toml<br/>--segment mb1"]
+  M2["tongs-modbustcp<br/>--config config.toml<br/>--segment mb2"]
+  E1["tongs-ethercat<br/>--config config.toml<br/>--segment ec1"]
+  P1["tongs-profibus<br/>--config config.toml<br/>--segment pb1"]
+  A --> M1
+  A --> M2
+  A --> E1
+  A --> P1
 ```
 
 Every bridge is attached to two buses in shared memory: the Anvil bus carries
@@ -101,16 +108,16 @@ Sequence, commissioning, troubleshooting and an example that compiles are in the
 Tongs organizes industrial communication in a hierarchy familiar
 from established PLC tools:
 
-```
+```tree {title="Bus systems: segments, devices and variables"}
 Bus Systems
-+-- Modbus TCP: Hall 1 (eth0) [active]
-|   +-- 192.168.1.100 -- Temperature Module (Slave 1)
-|   |   +-- Temperature : INT (%IW0)   [Subscribe]
-|   |   +-- Setpoint : INT (%QW10)     [Publish]
-|   +-- 192.168.1.101 -- Pump (Slave 2)
-+-- Modbus RTU: Lab (/dev/ttyUSB0)
-+-- Unassigned (Scanner Pool)
-    +-- 192.168.2.55 -- Unknown
+  Modbus TCP: Hall 1 (eth0) | active
+    192.168.1.100 | Temperature Module (Slave 1)
+      Temperature : INT (%IW0) | Subscribe
+      Setpoint : INT (%QW10) | Publish
+    192.168.1.101 | Pump (Slave 2)
+  Modbus RTU: Lab (/dev/ttyUSB0)
+  Unassigned (Scanner Pool)
+    192.168.2.55 | Unknown
 ```
 
 ---

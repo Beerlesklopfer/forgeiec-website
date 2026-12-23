@@ -184,15 +184,18 @@ der Design-Spezifikation (MT-spec, docs/design/multi-task-scheduler.md).
 
 ### Multi-Task-Architektur
 
-```
-Primary Task (Task 0)          Secondary Tasks (1..N)
-    |                               |
-    | config_run__()                | RESOURCE0_task_thread__()
-    |   ├─ sync_in                  |   ├─ dbuf_rd (copy-in)
-    |   ├─ TASK0_body__()           |   ├─ TASKn_body__()
-    |   └─ sync_out                 |   └─ dbuf_wr (copy-out)
-    |                               |
-    | [unter bufferLock]            | [lock-free]
+```mermaid
+flowchart TB
+  accTitle: Multi-Task-Architektur
+  accDescr: Primary Task: config_run__ mit sync_in, TASK0_body__ und sync_out unter bufferLock. Secondary Tasks: RESOURCE0_task_thread__ mit dbuf_rd, TASKn_body__ und dbuf_wr, lock-free
+  subgraph S["Secondary Tasks (1..N)"]
+    direction TB
+    S0["RESOURCE0_task_thread__()<br/>lock-free"] --> S1["dbuf_rd (copy-in)"] --> S2["TASKn_body__()"] --> S3["dbuf_wr (copy-out)"]
+  end
+  subgraph P["Primary Task (Task 0)"]
+    direction TB
+    P0["config_run__()<br/>unter bufferLock"] --> P1["sync_in"] --> P2["TASK0_body__()"] --> P3["sync_out"]
+  end
 ```
 
 **Sync-Mechanismen:**

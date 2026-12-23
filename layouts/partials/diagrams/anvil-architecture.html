@@ -1,0 +1,48 @@
+{{- /* Anvil on the controller: supervisor, PLC cycle, Tongs on both buses. Labels in the page language. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 460" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Anvil-Server, SPS-Zyklus, Tongs und Hearth auf der Steuerung, Studio und Feldgeräte außerhalb{{ else }}Anvil server, PLC cycle, Tongs and Hearth on the controller, Studio and field devices outside{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <text class="t-sm t-b" x="10" y="34">{{ if $de }}ARBEITSPLATZ{{ else }}WORKSTATION{{ end }}</text>
+  <rect class="box" x="10" y="48" width="150" height="60" rx="8"/>
+  <text class="t-b" x="26" y="84">Studio</text>
+  <rect class="zone" x="206" y="8" width="454" height="444" rx="14"/>
+  <text class="t-sm t-b" x="646" y="30" text-anchor="end">{{ if $de }}STEUERUNG (Linux){{ else }}CONTROLLER (Linux){{ end }}</text>
+  <line class="line" x1="162" y1="78" x2="222" y2="78" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="168" y="68">gRPC</text>
+  <rect class="box-accent" x="226" y="46" width="414" height="64" rx="8"/>
+  <text class="t-b" x="242" y="74">{{ if $de }}Anvil-Server (anvild){{ else }}Anvil server (anvild){{ end }}</text>
+  <text class="t-sm" x="242" y="96">{{ if $de }}startet und überwacht{{ else }}starts and supervises{{ end }}</text>
+  <!-- anvild to the Tongs: start/supervise (grey) and Tongs-Bus (accent) -->
+  <line class="line" x1="252" y1="112" x2="252" y2="192" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line-accent" x1="290" y1="111" x2="290" y2="194"/>
+  <circle class="arrowhead-accent" cx="290" cy="111" r="4.5"/>
+  <circle class="arrowhead-accent" cx="290" cy="194" r="4.5"/>
+  <text class="t-sm t-b" x="300" y="144">Tongs-Bus:</text>
+  <text class="t-sm" x="300" y="162">{{ if $de }}parametriert{{ else }}configures{{ end }}</text>
+  <line class="line" x1="440" y1="112" x2="440" y2="296" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="555" y1="112" x2="555" y2="192" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="565" y="144">{{ if $de }}startet,{{ else }}starts,{{ end }}</text>
+  <text class="t-sm" x="565" y="162">{{ if $de }}überwacht{{ else }}supervises{{ end }}</text>
+  <rect class="box" x="226" y="196" width="196" height="70" rx="8"/>
+  <text class="t-b" x="242" y="226">{{ if $de }}tongs-* Bridges{{ else }}tongs-* bridges{{ end }}</text>
+  <text class="t-sm" x="242" y="248">{{ if $de }}je Segment ein Prozess{{ else }}one process per segment{{ end }}</text>
+  <rect class="box" x="468" y="196" width="172" height="70" rx="8"/>
+  <text class="t-b" x="484" y="226">forgeiec_plc</text>
+  <text class="t-sm" x="484" y="248">{{ if $de }}SPS-Zyklus{{ else }}PLC cycle{{ end }}</text>
+  <rect class="box-2" x="10" y="201" width="150" height="60" rx="8"/>
+  <text class="t-b" x="26" y="237">{{ if $de }}Feldgeräte{{ else }}Field devices{{ end }}</text>
+  <line class="line" x1="163" y1="231" x2="222" y2="231" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="319" y1="268" x2="319" y2="296" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="555" y1="268" x2="555" y2="296" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <rect class="box-2" x="226" y="300" width="414" height="46" rx="8"/>
+  <text class="t-b" x="242" y="328">{{ if $de }}Anvil-Bus{{ else }}Anvil bus{{ end }}</text>
+  <text class="t-sm" x="326" y="328">{{ if $de }}Prozessdaten · Zero-Copy Shared Memory{{ else }}process data · zero-copy shared memory{{ end }}</text>
+  <line class="line" x1="319" y1="348" x2="319" y2="380" marker-end="url(#{{ $id }}-a)"/>
+  <rect class="box" x="226" y="384" width="262" height="58" rx="8"/>
+  <text class="t-b" x="242" y="409">Hearth</text>
+  <text class="t-sm" x="242" y="430">{{ if $de }}Bedienoberfläche (Vorschau){{ else }}operator interface (preview){{ end }}</text>
+</svg>

@@ -1,0 +1,25 @@
+{{- /* One FBD block with pins: TON, instance tonA. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 420px" viewBox="0 0 420 164" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Funktionsblock TON mit Instanz tonA{{ else }}Function block TON with instance tonA{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="box" x="120" y="4" width="180" height="156" rx="8"/>
+  <path class="line" d="M120,62 H300"/>
+  <text class="t-b" x="210" y="26" text-anchor="middle">TON</text>
+  <text class="mono" x="210" y="50" text-anchor="middle">tonA</text>
+  <line class="line" x1="70" y1="92" x2="118" y2="92" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="62" y="97" text-anchor="end">IN</text>
+  <text class="mono" x="132" y="97">IN</text>
+  <text class="mono" x="288" y="97" text-anchor="end">Q</text>
+  <line class="line" x1="302" y1="92" x2="350" y2="92" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="358" y="97">timeUp</text>
+  <line class="line" x1="70" y1="134" x2="118" y2="134" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="62" y="139" text-anchor="end">PT</text>
+  <text class="mono" x="132" y="139">PT</text>
+  <text class="mono" x="288" y="139" text-anchor="end">ET</text>
+  <line class="line" x1="302" y1="134" x2="350" y2="134" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="358" y="139">elapsed</text>
+</svg>

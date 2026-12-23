@@ -28,12 +28,21 @@ mit `curl` (standard auf Linux + Windows).
 
 MCP folgt strikt einem **3-Phasen-Lifecycle**:
 
-```
-1. initialize     →  Server stellt sich vor: protocolVersion,
-                      serverInfo, capabilities, instructions
-2. tools/list     →  Server liefert komplette Tool-Liste mit Schemas
-3. tools/call     →  Client ruft ein Tool auf; Loop fuer alle weiteren
-                      Calls
+```mermaid
+sequenceDiagram
+  accTitle: MCP-Lifecycle in drei Phasen
+  accDescr: Client und Server tauschen initialize, tools/list und beliebig viele tools/call aus
+  participant C as Client
+  participant S as Server
+  C->>S: 1. initialize
+  S-->>C: protocolVersion, serverInfo,<br/>capabilities, instructions
+  Note over S: stellt sich vor
+  C->>S: 2. tools/list
+  S-->>C: komplette Tool-Liste mit Schemas
+  loop für jeden weiteren Call
+    C->>S: 3. tools/call
+    S-->>C: Ergebnis des Tools
+  end
 ```
 
 Spec: [https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification).

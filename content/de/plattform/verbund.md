@@ -53,37 +53,9 @@ dem Werkzeug, dessen Arbeit er tut.
 Alles läuft als eigenes Programm nebeneinander auf einem Rechner — und redet über
 einen Speicher, den alle sehen.
 
-```mermaid
-flowchart TB
-  subgraph HW[" Feldebene "]
-    D1["Gerät<br/>Modbus TCP"]
-    D2["Gerät<br/>EtherCAT"]
-  end
-
-  subgraph NODE[" Ein Anlagenrechner "]
-    T1["Zange<br/>Segment 1"]
-    T2["Zange<br/>Segment 2"]
-    SUP["Anvil-Server (anvild)<br/>Aufseher und Eigentümer<br/>aller Variablen"]
-    PLC["forgeiec_plc<br/>Rechenprozess, fährt den Zyklus"]
-    SHM{{"Anvil-Schicht — geteilter Speicher<br/>Kanäle fester Größe, ohne Kopie"}}
-    B["bellowsd<br/>Brücke nach außen (ruht)"]
-    H["hearth-server<br/>Bedienoberfläche"]
-  end
-
-  EXT["Fremdes System<br/>entfernte Bedienung"]
-
-  D1 --- T1
-  D2 --- T2
-  T1 --> SHM
-  T2 --> SHM
-  SUP -->|"startet, überwacht"| PLC
-  PLC <--> SHM
-  SUP <--> SHM
-  SHM --> B
-  SHM <--> H
-  B <-->|"OPC UA"| EXT
-
-```
+{{< figure-svg name="suite-overview" caption="Alle Programme auf einem Anlagenrechner. Farbige Leitung: der Tongs-Bus, über ihn parametriert anvild die Zangen und die Geräte daran." >}}
+Auf einem Anlagenrechner laufen nebeneinander: der Anvil-Server (anvild), Aufseher und Eigentümer aller Variablen, der Rechenprozess `forgeiec_plc`, der den Zyklus fährt und von anvild gestartet und überwacht wird, je Segment eine Zange, `bellowsd` als Brücke nach außen (ruht) und `hearth-server`, die Bedienoberfläche. Alle hängen an der Anvil-Schicht: geteilter Speicher, Kanäle fester Größe, ohne Kopie. anvild, `forgeiec_plc` und `hearth-server` lesen und schreiben dort, die Zangen legen ab, `bellowsd` liest. Über den Tongs-Bus parametriert anvild die Zangen. In der Feldebene hängt an der Zange für Segment 1 ein Gerät über Modbus TCP, an der für Segment 2 ein Gerät über EtherCAT. Bellows spricht über OPC UA mit einem fremden System, der entfernten Bedienung.
+{{< /figure-svg >}}
 
 Die Zangen reden nach unten mit der Hardware und legen nach oben ab. Bellows und
 Hearth lesen. Niemand kopiert etwas: alle greifen auf denselben Speicher.
@@ -113,12 +85,12 @@ Abständen, ob sich etwas geändert hat oder nicht.
 
 Die Ordnung stammt aus der Norm IEC 61131-3 und ist vier Stufen tief:
 
-```text
+```tree {title="Ordnung nach IEC 61131-3: Konfiguration, Resource, Task, Programm"}
 Konfiguration
-  └── Resource            eine Rechenressource
-        └── Task          ← die Taktgeberin: trägt die Zykluszeit
-              ├── Programm A   \  laufen je Zyklus
-              └── Programm B   /  nacheinander, in fester Reihenfolge
+  Resource | eine Rechenressource
+    Task | die Taktgeberin: trägt die Zykluszeit
+      Programm A | läuft je Zyklus, zuerst
+      Programm B | läuft je Zyklus, danach: feste Reihenfolge
 ```
 
 Die **Task** ist die kleinste Einheit, die zyklisch läuft. Sie trägt die Zykluszeit;
@@ -223,16 +195,9 @@ innen.
 Im geteilten Speicher liegt kein Text und kein JSON, sondern ein gepackter Block. Wer
 ihn lesen will, muss wissen, welches Byte was bedeutet.
 
-```text
-Byte   0   1   2   3   4   5   6   7   8 …
-       ├───┼───┼───┼───┴───┴───┴───┴───┤
-       │ x │ h │ m │      Dauer        │
-       └───┴───┴───┴───────────────────┘
-         │   │   │           └── TIME,  Versatz 4, Größe 4
-         │   │   └────────────── USINT, Versatz 2, Größe 1
-         │   └────────────────── USINT, Versatz 1, Größe 1
-         └────────────────────── BOOL,  Versatz 0, Bit 0
-```
+{{< figure-svg name="descriptor-bytes" caption="Ein gepackter Block mit vier Feldern. Der Versatz sagt, bei welchem Byte ein Feld beginnt." >}}
+Neun Bytes, nummeriert von 0 bis 8, danach geht es weiter. Byte 0 ist das Feld x: BOOL, Versatz 0, Bit 0. Byte 1 ist h: USINT, Versatz 1, Größe 1. Byte 2 ist m: USINT, Versatz 2, Größe 1. Byte 3 ist frei. Ab Byte 4 folgt Dauer: TIME, Versatz 4, Größe 4, also die Bytes 4 bis 7.
+{{< /figure-svg >}}
 
 Diese Auskunft heißt **Deskriptor**: eine Liste, die je Feld Name, Typ, Versatz,
 Größe und gegebenenfalls das Bit nennt. Ohne sie sind die Bytes bedeutungslos; mit ihr

@@ -20,15 +20,9 @@ lines that run from an output pin to one or more input pins
 elsewhere in the diagram. The wire carries the value
 output by its source pin to every input pin it terminates on.
 
-```
-   +------+              +------+
-   | TON  |              | CTU  |
-xA-+IN  Q +--xB-->-->-+--+CU  Q +--xResult
-   |      |             |       |
-T#1s+PT ET|             |  R    |
-   +------+             | iPV   |
-                        +-------+
-```
+{{< figure-svg name="fbd-network" caption="Two blocks and the wire `xB` between them." >}}
+Block TON with inputs IN (from `xA`) and PT (from `T#1s`) and outputs Q and ET. The wire `xB` runs from TON.Q to the input CU of block CTU. CTU also has the inputs R and PV (from `iPV`); its output Q goes to `xResult`.
+{{< /figure-svg >}}
 
 ## Input and output variable elements
 
@@ -42,10 +36,9 @@ right edge that names a destination variable. The wire that
 terminates at this box assigns the wire's value to the
 variable.
 
-```
-[xButton] >---->[CU pin of CTU]
-[CTU.Q output] >---->[xLamp]
-```
+{{< figure-svg name="fbd-variables" caption="Variable input on the left, variable output on the right." >}}
+The box `xButton` on the left is wired to the CU pin of CTU. The Q output of CTU is wired to the box `xLamp` on the right.
+{{< /figure-svg >}}
 
 In ForgeIEC the editor labels these boxes with the full
 three-level form (`Anvil.Pfirsich.T_1`, `Bellows.<Group>.<Var>`,

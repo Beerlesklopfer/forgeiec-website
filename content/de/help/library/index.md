@@ -15,11 +15,11 @@ Sie wird angezeigt im **Library-Panel** (Standard-Andockstelle: rechte
 Seitenleiste). Drücken Sie **F1** im Library-Panel, um direkt diese Seite
 zu öffnen.
 
-```
+```tree {title="Gruppen der Library"}
 Library
-+-- Standard Function Blocks    (Bistable, Edge, Counter, Timer, ...)
-+-- Standard Functions          (Arithmetic, Comparison, Bitwise, ...)
-+-- User Library                (projekt-eigene Bausteine)
+  Standard Function Blocks | Bistable, Edge, Counter, Timer, ...
+  Standard Functions | Arithmetic, Comparison, Bitwise, ...
+  User Library | projekt-eigene Bausteine
 ```
 
 Die Bibliothek hat heute **knapp 100 Blöcke** und **gut 30 Funktionen**.

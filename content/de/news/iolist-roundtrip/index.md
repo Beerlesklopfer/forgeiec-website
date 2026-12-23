@@ -88,21 +88,20 @@ Pool-Variablen).
 
 ## Workflow im Alltag
 
-```
-Elektriker (EPLAN P8)              Programmierer (ForgeIEC)
-=====================              =========================
-1. Schaltplan zeichnet
-2. SPS-Adressen vergibt
-3. Zuordnungsliste exportiert
-   → ackersteuerung.csv
-                          ─ Mail ─►
-                                   4. File → Import → IO-Liste...
-                                   5. (Confirm-Dialog: cascade-impact)
-                                   6. Pool-Variable bekommen die
-                                      neuen Adressen + Funktionstexte
-                                   7. ST-Code arbeitet weiter
-                                      gegen die alten symbolischen
-                                      Namen — keine Re-Compile noetig
+```mermaid
+sequenceDiagram
+  accTitle: Weg der IO-Liste vom Elektriker zum Programmierer
+  accDescr: Der Elektriker zeichnet, vergibt Adressen und exportiert. Die Datei geht per Mail an den Programmierer, der sie importiert
+  participant E as Elektriker<br/>(EPLAN P8)
+  participant P as Programmierer<br/>(ForgeIEC)
+  Note over E: 1. Schaltplan zeichnet
+  Note over E: 2. SPS-Adressen vergibt
+  Note over E: 3. Zuordnungsliste exportiert
+  E->>P: Mail: ackersteuerung.csv
+  Note over P: 4. File → Import → IO-Liste...
+  Note over P: 5. Confirm-Dialog:<br/>cascade-impact
+  Note over P: 6. Pool-Variable bekommen die<br/>neuen Adressen + Funktionstexte
+  Note over P: 7. ST-Code arbeitet weiter gegen<br/>die alten symbolischen Namen,<br/>keine Re-Compile nötig
 ```
 
 Beide Tools (`bus.import_iolist` / `bus.export_iolist`) sind

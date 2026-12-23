@@ -12,11 +12,9 @@ keywords: ["SFC", "step", "transition", "action", "divergence", "convergence"]
 A **step** represents a state the program can be in. The
 diagram draws each step as a rectangle:
 
-```
-   +-----------+
-   |  STEP_1   |
-   +-----------+
-```
+{{< figure-svg name="sfc-step" caption="A step is a rectangle with its name." >}}
+A rectangle with the name `STEP_1`.
+{{< /figure-svg >}}
 
 A step is either **active** or **inactive** at any moment.
 While active, all of the step's associated actions execute
@@ -25,11 +23,9 @@ every scan cycle. While inactive, none of its actions run.
 The diagram has exactly one **initial step** — drawn as a
 double-bordered rectangle:
 
-```
-   ##############
-   #  INIT_STEP #
-   ##############
-```
+{{< figure-svg name="sfc-initial-step" caption="The initial step has a double border." >}}
+A rectangle with a double border and the name `INIT_STEP`.
+{{< /figure-svg >}}
 
 Initial steps are active when the program starts; all other
 steps start inactive.
@@ -40,17 +36,9 @@ A **transition** is the gate between two consecutive steps.
 Drawn as a horizontal bar with a condition expression next to
 it:
 
-```
-   +-----------+
-   |  STEP_1   |
-   +-----------+
-        |
-   ----------------     condition: xButton AND tonReady.Q
-        |
-   +-----------+
-   |  STEP_2   |
-   +-----------+
-```
+{{< figure-svg name="sfc-transition" caption="The bar between the steps is the transition; its condition is written next to it." >}}
+`STEP_1` at the top, `STEP_2` below, connected by a line. A horizontal bar crosses the line, with the condition `xButton AND tonReady.Q` next to it.
+{{< /figure-svg >}}
 
 A transition fires when:
 1. Its source step is currently active, AND
@@ -108,41 +96,18 @@ The matching **convergence** rejoins them:
   terminal steps simultaneously before the join transition
   evaluates. Drawn with double horizontal lines.
 
-```
-   STEP_1
-     |
-   --------       (alternative divergence)
-   |   |
- STEP_A STEP_B
-   |   |
-   --------       (alternative convergence)
-     |
-   STEP_2
-
-   STEP_1
-     |
-   ========       (parallel divergence)
-   |   |
- STEP_A STEP_B   (run simultaneously)
-   |   |
-   ========       (parallel convergence — wait for both)
-     |
-   STEP_2
-```
+{{< figure-svg name="sfc-divergence" caption="Alternative divergence with single lines (left), parallel divergence with double lines (right)." >}}
+Left: `STEP_1` branches over a single horizontal line to `STEP_A` or `STEP_B`, each with its own transition; a second single line joins them and leads to `STEP_2`. Right: `STEP_1` branches over a double line to `STEP_A` and `STEP_B`, which run simultaneously; a second double line waits for both and leads to `STEP_2`.
+{{< /figure-svg >}}
 
 ## Action blocks
 
 A step may have multiple actions, drawn as stacked blocks
 attached to the step:
 
-```
-   +-----------+    +---+----------------+
-   |  STEP_1   |----+ N | OpenValve     |
-   +-----------+    +---+----------------+
-                    +---+----------------+
-                    | P | LogStartEvent  |
-                    +---+----------------+
-```
+{{< figure-svg name="sfc-actions" caption="Two action blocks on one step: qualifier on the left, action name on the right." >}}
+Step `STEP_1` with two stacked action blocks: `N` with `OpenValve` and `P` with `LogStartEvent`.
+{{< /figure-svg >}}
 
 The first column is the qualifier (`N`, `P`, `S`, …). The
 second is the action name — either an action declared inside

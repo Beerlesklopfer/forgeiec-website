@@ -40,8 +40,8 @@ and **winit** as window manager. Runs on **X11**, **Wayland** and
 ## Typical deployment
 
 ```mermaid
-flowchart LR
-    Panel["HMI panel<br/>(Touch-PC at the cabinet)"]
+flowchart TB
+    Panel["HMI panel<br/>(Touch-PC at<br/>the cabinet)"]
     Screen["Screen<br/>(CEF kiosk)"]
     Hearth["Hearth<br/>(HMI renderer)"]
     Anvil["Anvil bus<br/>(shared memory)"]

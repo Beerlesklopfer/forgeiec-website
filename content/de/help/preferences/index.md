@@ -14,12 +14,12 @@ Geöffnet wird der Dialog über **`Edit > Preferences...`** (in einigen
 Themes auch unter `Tools > Preferences...`). Drücken Sie **F1** im
 Dialog, um direkt diese Seite zu öffnen.
 
-```
+```tree {title="Bereiche des Preferences-Dialogs"}
 Preferences
-+-- Editor          (Schrift, Tab-Breite, Zeilennummern)
-+-- Runtime         (anvild-Host/Port, Anvil Debug, Network Scanner)
-+-- PLC             (Build-Mode, Auto-Start, Persist, Monitoring)
-+-- AI Assistant    (LLM-Endpoint, Tokens, Temperature)
+  Editor | Schrift, Tab-Breite, Zeilennummern
+  Runtime | anvild-Host/Port, Anvil Debug, Network Scanner
+  PLC | Build-Mode, Auto-Start, Persist, Monitoring
+  AI Assistant | LLM-Endpoint, Tokens, Temperature
 ```
 
 ## Editor

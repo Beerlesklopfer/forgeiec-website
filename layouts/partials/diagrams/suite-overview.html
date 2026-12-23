@@ -1,0 +1,61 @@
+{{- /* The whole suite on one plant computer. Labels in the page language. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 600" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Alle Programme auf einem Anlagenrechner, Feldgeräte und fremdes System außerhalb{{ else }}All programs on one plant computer, field devices and external system outside{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="zone" x="176" y="8" width="486" height="484" rx="14"/>
+  <text class="t-sm t-b" x="648" y="30" text-anchor="end">{{ if $de }}EIN ANLAGENRECHNER{{ else }}ONE PLANT COMPUTER{{ end }}</text>
+  <rect class="box-accent" x="196" y="44" width="450" height="64" rx="9"/>
+  <text class="t-b" x="210" y="68">{{ if $de }}Anvil-Server (anvild){{ else }}Anvil server (anvild){{ end }}</text>
+  <text class="t-sm" x="210" y="88">{{ if $de }}Aufseher und Eigentümer aller Variablen{{ else }}supervisor and owner of all variables{{ end }}</text>
+  <!-- Tongs-Bus: one shared line, both Tongs tap it. Only a dot is a connection. -->
+  <path class="line-accent" d="M212,109 V252 M212,172 H236 M212,252 H236"/>
+  <circle class="arrowhead-accent" cx="212" cy="110" r="4.5"/>
+  <circle class="arrowhead-accent" cx="212" cy="172" r="4.5"/>
+  <circle class="arrowhead-accent" cx="212" cy="252" r="4.5"/>
+  <text class="t-sm" x="222" y="136">Tongs-Bus: {{ if $de }}parametriert{{ else }}configures{{ end }}</text>
+  <text class="t-sm t-b" x="8" y="144">{{ if $de }}FELDEBENE{{ else }}FIELD LEVEL{{ end }}</text>
+  <rect class="box-2" x="8" y="156" width="140" height="56" rx="9"/>
+  <text class="t-b" x="22" y="180">{{ if $de }}Gerät{{ else }}Device{{ end }}</text>
+  <text class="t-sm" x="22" y="200">Modbus TCP</text>
+  <rect class="box-2" x="8" y="234" width="140" height="56" rx="9"/>
+  <text class="t-b" x="22" y="258">{{ if $de }}Gerät{{ else }}Device{{ end }}</text>
+  <text class="t-sm" x="22" y="278">EtherCAT</text>
+  <line class="line" x1="149" y1="196" x2="234" y2="196"/>
+  <line class="line" x1="149" y1="274" x2="234" y2="274"/>
+  <rect class="box" x="236" y="156" width="190" height="56" rx="9"/>
+  <text class="t-b" x="250" y="180">{{ if $de }}Zange{{ else }}Tongs{{ end }}</text>
+  <text class="t-sm" x="250" y="200">Segment 1</text>
+  <rect class="box" x="236" y="234" width="150" height="56" rx="9"/>
+  <text class="t-b" x="250" y="258">{{ if $de }}Zange{{ else }}Tongs{{ end }}</text>
+  <text class="t-sm" x="250" y="278">Segment 2</text>
+  <rect class="box" x="456" y="156" width="190" height="76" rx="9"/>
+  <text class="t-b" x="470" y="180">forgeiec_plc</text>
+  <text class="t-sm" x="470" y="200">{{ if $de }}Rechenprozess,{{ else }}compute process,{{ end }}</text>
+  <text class="t-sm" x="470" y="220">{{ if $de }}fährt den Zyklus{{ else }}runs the cycle{{ end }}</text>
+  <line class="line" x1="600" y1="110" x2="600" y2="152" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="592" y="136" text-anchor="end">{{ if $de }}startet, überwacht{{ else }}starts, supervises{{ end }}</text>
+  <line class="line" x1="441" y1="110" x2="441" y2="324" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="406" y1="214" x2="406" y2="324" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="311" y1="292" x2="311" y2="324" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="551" y1="234" x2="551" y2="324" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <rect class="box-2" x="196" y="328" width="450" height="60" rx="9"/>
+  <text class="t-b" x="210" y="352">{{ if $de }}Anvil-Schicht{{ else }}Anvil layer{{ end }}</text>
+  <text class="t-sm" x="210" y="372">{{ if $de }}geteilter Speicher · Kanäle fester Größe, ohne Kopie{{ else }}shared memory · channels of fixed size, zero-copy{{ end }}</text>
+  <line class="line" x1="300" y1="390" x2="300" y2="416" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="541" y1="390" x2="541" y2="416" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <rect class="box" x="196" y="420" width="210" height="56" rx="9"/>
+  <text class="t-b" x="210" y="444">bellowsd</text>
+  <text class="t-sm" x="210" y="464">{{ if $de }}Brücke nach außen (ruht){{ else }}bridge to outside (paused){{ end }}</text>
+  <rect class="box" x="436" y="420" width="210" height="56" rx="9"/>
+  <text class="t-b" x="450" y="444">hearth-server</text>
+  <text class="t-sm" x="450" y="464">{{ if $de }}Bedienoberfläche{{ else }}operator interface{{ end }}</text>
+  <line class="line" x1="300" y1="478" x2="300" y2="536" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="310" y="520">OPC UA</text>
+  <rect class="box-2" x="196" y="540" width="210" height="56" rx="9"/>
+  <text class="t-b" x="210" y="564">{{ if $de }}Fremdes System{{ else }}External system{{ end }}</text>
+  <text class="t-sm" x="210" y="584">{{ if $de }}entfernte Bedienung{{ else }}remote operation{{ end }}</text>
+</svg>

@@ -11,14 +11,14 @@ A ForgeIEC project file uses the **`.forge`** extension (the legacy
 attached through the standard `<addData>` mechanism. The file is UTF-8,
 human-readable, diff-able in any XML editor, and Git-friendly.
 
-```
+```tree {title="Structure of the .forge file"}
 .forge file
-  +-- <project>            ← PLCopen root element
-        +-- <fileHeader>   tool meta (name, date)
-        +-- <contentHeader> author, project name
-        +-- <types>        data types + POUs (PROGRAM/FB/FUNCTION + GVLs)
-        +-- <instances>    resource / task configuration
-        +-- <addData>      ForgeIEC extensions (bus, pool, ...)
+  <project> | PLCopen root element
+    <fileHeader> | tool meta (name, date)
+    <contentHeader> | author, project name
+    <types> | data types + POUs (PROGRAM/FB/FUNCTION + GVLs)
+    <instances> | resource / task configuration
+    <addData> | ForgeIEC extensions (bus, pool, ...)
 ```
 
 ## Root element

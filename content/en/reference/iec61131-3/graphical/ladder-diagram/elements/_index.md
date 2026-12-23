@@ -11,15 +11,9 @@ keywords: ["LD", "contact", "coil", "rung", "power rail", "ladder"]
 
 Every LD program is drawn between two vertical lines:
 
-```
-| left rail                                 right rail |
-|                                                      |
-|---[ contact ]---[ contact ]---( coil )---------------|
-|                                                      |
-|---[ contact ]----+--( coil )-------------------------|
-|                  |                                   |
-|                  +--( coil )-------------------------|
-```
+{{< figure-svg name="ld-rails" caption="Two rungs between the power rails. The second one drives two coils in parallel." >}}
+Left rail and right rail as vertical lines. First rung: two contacts in series, then a coil. Second rung: one contact, then a junction to two coils on parallel branches.
+{{< /figure-svg >}}
 
 The left rail is **always energised** (logical TRUE). A
 horizontal "rung" connects the left rail to a coil on the
@@ -63,14 +57,9 @@ the rung. Inputs go in on the left, outputs on the right.
 The rung-state can drive a BOOL input pin (typically the
 enable input).
 
-```
-     +---------+
---+--| TON     |--+--( )---
-  |  |IN     Q |  |
-  +--|         |  |
-     |PT    ET |
-     +---------+
-```
+{{< figure-svg name="ld-inline-fb" caption="A TON box within the rung: the rung drives IN, Q drives the coil." >}}
+The rung enters the TON box at the input IN. The output Q leads on to a coil. The pins PT and ET are below them on the left and on the right.
+{{< /figure-svg >}}
 
 For non-trivial control logic, FBD or ST is usually clearer
 than LD.

@@ -59,10 +59,14 @@ die Anlage gibt Hearth an den Anvil-Server (anvild). Der Zugriff
 erfolgt über den Webbrowser — keine Installation auf dem Bediengerät
 erforderlich.
 
-```
-Browser  --->  Hearth (Web-Server)  <---  Anvil-Bus  <---  forgeiec_plc (SPS-Zyklus)
-                       |
-                       +--- Anweisungen --->  Anvil-Server (anvild)
+```mermaid
+flowchart LR
+  accTitle: Hearth in der Plattform
+  accDescr: Der Browser spricht mit Hearth. Hearth liest vom Anvil-Bus, den forgeiec_plc beschreibt, und gibt Anweisungen an den Anvil-Server
+  B["Browser"] --> H["Hearth<br/>(Web-Server)"]
+  P["forgeiec_plc<br/>(SPS-Zyklus)"] --> S["Anvil-Bus"]
+  S --> H
+  H -->|"Anweisungen"| A["Anvil-Server<br/>(anvild)"]
 ```
 
 **Lizenz:** AGPL-3.0-or-later

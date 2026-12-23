@@ -10,17 +10,9 @@ Editor-Hauptfensters. Es zeigt **alle Felder des aktuell im
 Project-Tree selektierten Elements** an und macht sie inline editierbar
 — ohne dass man für jeden Edit einen modalen Dialog öffnen muss.
 
-```
-Project-Tree                          Properties-Panel
-+-- Bus                               +-- Name:        OG-Modbus
-|   +-- segment_modbus    <-- klick   |   Protocol:    [modbustcp ▼]
-|       +-- device_motor              |   Interface:   eth0
-|           +-- slot_0                |   Bind Addr:   192.168.1.10/24
-+-- Programs                          |   Poll:        100 ms
-|   +-- PLC_PRG                       |   Enabled:     [x]
-                                      |   Port:        502
-                                      |   Timeout:     2000 ms
-```
+{{< figure-svg name="properties-panel" caption="Ein Klick auf `segment_modbus` im Project-Tree zeigt dessen Felder im Properties-Panel." >}}
+Links der Project-Tree: unter Bus das Segment `segment_modbus` mit dem Gerät `device_motor` und dem Steckplatz `slot_0`, unter Programs das Programm `PLC_PRG`. Das Segment ist angeklickt. Rechts das Properties-Panel mit seinen Feldern: Name OG-Modbus, Protocol modbustcp (Auswahlliste), Interface eth0, Bind Addr 192.168.1.10/24, Poll 100 ms, Enabled angehakt, Port 502, Timeout 2000 ms.
+{{< /figure-svg >}}
 
 Ein **Single-Click** auf einen Knoten im Project-Tree erzeugt sofort die
 passende Felder-Liste — ein **Doppelklick** öffnet zusätzlich den

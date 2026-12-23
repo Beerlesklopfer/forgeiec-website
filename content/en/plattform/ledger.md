@@ -53,14 +53,14 @@ Ledger connects the production level (Anvil, Tongs) with the planning
 level (MES, ERP). The PLC reports piece counts and states, Ledger
 manages the orders and controls the material flow.
 
-```
-ERP / MES
-    |
-  Ledger (Order Management)
-    |
-  anvild (PLC Core)
-    |
-  Tongs (Fieldbus Bridges) --> Machines
+```mermaid
+flowchart TB
+  accTitle: Ledger in the platform
+  accDescr: From top to bottom: ERP and MES, Ledger, anvild, Tongs, machines
+  E["ERP / MES"] --- L["Ledger<br/>(Order Management)"]
+  L --- A["anvild<br/>(PLC Core)"]
+  A --- T["Tongs<br/>(Fieldbus Bridges)"]
+  T --> M["Machines"]
 ```
 
 **Licence:** AGPL-3.0-or-later

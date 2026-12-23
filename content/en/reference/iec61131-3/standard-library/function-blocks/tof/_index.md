@@ -27,13 +27,17 @@ llm_signals:
 
 ## Semantics
 
-```text
-IN goes FALSE → TRUE  : Q := TRUE; ET := T#0s
-IN stays TRUE         : Q stays TRUE; ET stays at 0
-IN goes TRUE → FALSE  : start counting ET
-ET reaches PT          : Q := FALSE
-IN goes FALSE → TRUE again before PT : Q stays TRUE; ET reset
-```
+{{< figure-svg name="timing-tof" caption="`Q` follows `IN` at once and drops `PT` after `IN` has gone FALSE." >}}
+Three traces over time. `Q` goes TRUE together with `IN`. When `IN` goes FALSE, `ET` starts to rise; when it reaches `PT`, `Q` goes FALSE. In the second part `IN` returns to TRUE before `PT`: `ET` is reset and `Q` stays TRUE.
+{{< /figure-svg >}}
+
+| Event | Effect |
+|---|---|
+| `IN` goes FALSE → TRUE | `Q := TRUE; ET := T#0s` |
+| `IN` stays TRUE | `Q` stays TRUE; `ET` stays at 0 |
+| `IN` goes TRUE → FALSE | start counting `ET` |
+| `ET` reaches `PT` | `Q := FALSE` |
+| `IN` goes FALSE → TRUE again before `PT` | `Q` stays TRUE; `ET` reset |
 
 TOF is the symmetric opposite of TON: TON delays the **rising
 edge** of Q, TOF delays the **falling edge**.

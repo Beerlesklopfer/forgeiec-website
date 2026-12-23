@@ -1,0 +1,8 @@
+{{- /* SFC step. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 220px" viewBox="0 0 220 52" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Schritt STEP_1 als Rechteck{{ else }}Step STEP_1 as a rectangle{{ end }}</title>
+  <rect class="box" x="40.0" y="4" width="140" height="44" rx="2"/>
+  <text class="mono" x="110" y="31.0" text-anchor="middle">STEP_1</text>
+</svg>

@@ -54,14 +54,14 @@ Ledger verbindet die Produktionsebene (Anvil, Tongs) mit der
 Planungsebene (MES, ERP). Die SPS meldet Stückzahlen und Zustände,
 Ledger verwaltet die Aufträge und steuert den Materialfluss.
 
-```
-ERP / MES
-    |
-  Ledger (Auftragsmanagement)
-    |
-  anvild (SPS-Kern)
-    |
-  Tongs (Feldbus-Bridges) --> Maschinen
+```mermaid
+flowchart TB
+  accTitle: Ledger in der Plattform
+  accDescr: Von oben nach unten: ERP und MES, Ledger, anvild, Tongs, Maschinen
+  E["ERP / MES"] --- L["Ledger<br/>(Auftragsmanagement)"]
+  L --- A["anvild<br/>(SPS-Kern)"]
+  A --- T["Tongs<br/>(Feldbus-Bridges)"]
+  T --> M["Maschinen"]
 ```
 
 **Lizenz:** AGPL-3.0-or-later

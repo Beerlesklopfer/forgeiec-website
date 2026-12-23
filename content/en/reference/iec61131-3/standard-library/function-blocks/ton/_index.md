@@ -132,12 +132,16 @@ free-running pulse train.
 
 Per IEC 61131-3 Annex F.7.1, evaluated on every call:
 
-```
-when IN goes FALSE → TRUE   (rising edge): start counting from 0
-when IN is TRUE              and not yet at PT: ET := ET + cycle_time
-when ET reaches PT                              : Q := TRUE
-when IN goes TRUE → FALSE                       : Q := FALSE; ET := T#0s
-```
+{{< figure-svg name="timing-ton" caption="`Q` goes TRUE once `IN` has been TRUE for `PT`. A shorter pulse resets `ET`." >}}
+Three traces over time. First `IN` is TRUE for less than `PT`: `ET` rises, falls back to `T#0s`, and `Q` stays FALSE. Then `IN` stays TRUE for longer: `ET` rises to `PT` and stays there, `Q` goes TRUE at that moment. When `IN` goes FALSE, `Q` goes FALSE and `ET` returns to `T#0s`.
+{{< /figure-svg >}}
+
+| Event | Effect |
+|---|---|
+| `IN` goes FALSE → TRUE (rising edge) | start counting from 0 |
+| `IN` is TRUE and not yet at `PT` | `ET := ET + cycle_time` |
+| `ET` reaches `PT` | `Q := TRUE` |
+| `IN` goes TRUE → FALSE | `Q := FALSE; ET := T#0s` |
 
 `Q` is `TRUE` for as long as `IN` remains `TRUE` after the
 preset has been reached. There is no "one-shot" mode — for

@@ -1,0 +1,32 @@
+{{- /* Timing of TON: IN, Q and ET over time. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 300" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Zeitverlauf TON: Q folgt IN erst nach PT{{ else }}TON timing: Q follows IN only after PT{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <text class="mono t-b" x="20" y="58">IN</text>
+  <text class="t-sm" x="84" y="40" text-anchor="end">TRUE</text>
+  <text class="t-sm" x="84" y="70" text-anchor="end">FALSE</text>
+  <text class="mono t-b" x="20" y="128">Q</text>
+  <text class="t-sm" x="84" y="110" text-anchor="end">TRUE</text>
+  <text class="t-sm" x="84" y="140" text-anchor="end">FALSE</text>
+  <text class="mono t-b" x="20" y="216">ET</text>
+  <text class="t-sm" x="84" y="190" text-anchor="end">PT</text>
+  <text class="t-sm" x="84" y="254" text-anchor="end">T#0s</text>
+  <path class="line-thin" d="M120,24 V250"/>
+  <path class="line-thin" d="M190,24 V250"/>
+  <path class="line-thin" d="M290,24 V250"/>
+  <path class="line-thin" d="M420,24 V250"/>
+  <path class="line-thin" d="M540,24 V250"/>
+  <path class="line-thin" d="M94,184 H650"/>
+  <path class="line" d="M94,66 H120 V36 H190 V66 H290 V36 H540 V66 H650"/>
+  <path class="line-accent" d="M94,136 H420 V106 H540 V136 H650"/>
+  <path class="line" d="M94,250 H120 L190,214 V250 H290 L420,184 H540 V250 H650"/>
+  <line class="line" x1="291" y1="272" x2="419" y2="272" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="355.0" y="290" text-anchor="middle">PT</text>
+  <text class="t-sm" x="155" y="18" text-anchor="middle">{{ if $de }}kürzer als PT{{ else }}shorter than PT{{ end }}</text>
+  <text class="t-sm" x="415" y="18" text-anchor="middle">{{ if $de }}länger als PT{{ else }}longer than PT{{ end }}</text>
+  <text class="t-sm" x="200" y="216">{{ if $de }}Rücksetzen{{ else }}reset{{ end }}</text>
+</svg>
