@@ -21,7 +21,7 @@ between the PLC program and the fieldbus bridges. The runtime daemon, the
 ## Architecture
 
 {{< figure-svg name="anvil-architecture" caption="Studio, the Anvil server and the processes on the controller. Every Tongs is attached to both buses: process data over the Anvil bus, parameters over the Tongs-Bus." >}}
-The Studio runs on the workstation. It is connected over gRPC to the Anvil server (anvild) on the Linux controller. anvild starts and supervises the PLC cycle `forgeiec_plc` and the `tongs-*` bridges, one process per segment. Over the Tongs-Bus anvild configures the Tongs. The PLC cycle, the Tongs and anvild exchange process data over the Anvil bus (zero-copy shared memory). The Tongs talk to the field devices. Hearth, the operator interface (preview), is attached to the Anvil bus as well.
+The Studio runs on the workstation. It is connected over gRPC to the Anvil server (anvild) on the Linux controller. anvild starts and supervises the PLC cycle `forgeiec_plc` and the `tongs-*` bridges, one process per segment. Over the Tongs-Bus anvild configures the Tongs. The PLC cycle, the Tongs and anvild exchange process data over the Anvil bus (zero-copy shared memory). The Tongs talk to the field devices. Hearth, the operator interface, is attached to the Anvil bus as well.
 {{< /figure-svg >}}
 
 The PLC cycle runs as its own process `forgeiec_plc`; anvild starts it

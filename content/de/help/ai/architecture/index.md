@@ -106,6 +106,8 @@ Quelldatei: `FConfirmationStateMachine`. Spec: §9.5.
 
 ```mermaid
 sequenceDiagram
+    accTitle: Rückfrage beim Operator
+    accDescr: Der MCP-Server hält einen Tool-Aufruf an und liefert FORGE_ERR_CONFIRMATION_REQUIRED mit pending_id. Der Operator antwortet im Chat, der Client ruft editor.confirm auf, danach läuft das ursprüngliche Tool
     participant Client as LLM-Client
     participant Server as MCP-Server
     participant FSM as State Machine

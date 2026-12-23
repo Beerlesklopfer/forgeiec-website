@@ -54,11 +54,11 @@ Alles läuft als eigenes Programm nebeneinander auf einem Rechner — und redet 
 einen Speicher, den alle sehen.
 
 {{< figure-svg name="suite-overview" caption="Alle Programme auf einem Anlagenrechner. Farbige Leitung: der Tongs-Bus, über ihn parametriert anvild die Zangen und die Geräte daran." >}}
-Auf einem Anlagenrechner laufen nebeneinander: der Anvil-Server (anvild), Aufseher und Eigentümer aller Variablen, der Rechenprozess `forgeiec_plc`, der den Zyklus fährt und von anvild gestartet und überwacht wird, je Segment eine Zange, `bellowsd` als Brücke nach außen (ruht) und `hearth-server`, die Bedienoberfläche. Alle hängen an der Anvil-Schicht: geteilter Speicher, Kanäle fester Größe, ohne Kopie. anvild, `forgeiec_plc` und `hearth-server` lesen und schreiben dort, die Zangen legen ab, `bellowsd` liest. Über den Tongs-Bus parametriert anvild die Zangen. In der Feldebene hängt an der Zange für Segment 1 ein Gerät über Modbus TCP, an der für Segment 2 ein Gerät über EtherCAT. Bellows spricht über OPC UA mit einem fremden System, der entfernten Bedienung.
+Auf einem Anlagenrechner laufen nebeneinander: der Anvil-Server (anvild), Aufseher und Eigentümer aller Variablen, der Rechenprozess `forgeiec_plc`, der den Zyklus fährt und von anvild gestartet und überwacht wird, je Segment eine Zange, `bellowsd` als Brücke nach außen (ruht) und `hearth-server`, die Bedienoberfläche. Alle hängen an der Anvil-Schicht: geteilter Speicher, Kanäle fester Größe, ohne Kopie. anvild, `forgeiec_plc` und die Zangen lesen und schreiben dort, `bellowsd` und `hearth-server` lesen. Über den Tongs-Bus parametriert anvild die Zangen. In der Feldebene hängt an der Zange für Segment 1 ein Gerät über Modbus TCP, an der für Segment 2 ein Gerät über EtherCAT. Bellows spricht über OPC UA mit einem fremden System, der entfernten Bedienung.
 {{< /figure-svg >}}
 
-Die Zangen reden nach unten mit der Hardware und legen nach oben ab. Bellows und
-Hearth lesen. Niemand kopiert etwas: alle greifen auf denselben Speicher.
+Die Zangen reden nach unten mit der Hardware; nach oben legen sie Eingänge ab und
+holen Ausgänge. Bellows und Hearth lesen. Niemand kopiert etwas: alle greifen auf denselben Speicher.
 
 {{< callout type="warning" title="Der häufigste Irrtum" >}}
 **`anvild` rechnet nicht.** Es ist *Aufseher* — es startet den Rechenprozess,
@@ -196,7 +196,7 @@ Im geteilten Speicher liegt kein Text und kein JSON, sondern ein gepackter Block
 ihn lesen will, muss wissen, welches Byte was bedeutet.
 
 {{< figure-svg name="descriptor-bytes" caption="Ein gepackter Block mit vier Feldern. Der Versatz sagt, bei welchem Byte ein Feld beginnt." >}}
-Neun Bytes, nummeriert von 0 bis 8, danach geht es weiter. Byte 0 ist das Feld x: BOOL, Versatz 0, Bit 0. Byte 1 ist h: USINT, Versatz 1, Größe 1. Byte 2 ist m: USINT, Versatz 2, Größe 1. Byte 3 ist frei. Ab Byte 4 folgt Dauer: TIME, Versatz 4, Größe 4, also die Bytes 4 bis 7.
+Neun Bytes, nummeriert von 0 bis 8, danach geht es weiter. Byte 0 ist das Feld x: BOOL, Versatz 0, Bit 0. Byte 1 ist h: USINT, Versatz 1, Größe 1. Byte 2 ist m: USINT, Versatz 2, Größe 1. Ab Byte 4 folgt Dauer: TIME, Versatz 4, Größe 4, also die Bytes 4 bis 7.
 {{< /figure-svg >}}
 
 Diese Auskunft heißt **Deskriptor**: eine Liste, die je Feld Name, Typ, Versatz,

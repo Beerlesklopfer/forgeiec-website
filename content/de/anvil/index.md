@@ -18,7 +18,7 @@ keine Kompromisse.
 ## Architektur
 
 {{< figure-svg name="anvil-architecture" caption="Studio, Anvil-Server und die Prozesse auf der Steuerung. Jede Tongs hängt an beiden Bussen: Prozessdaten über den Anvil-Bus, Parameter über den Tongs-Bus." >}}
-Auf dem Arbeitsplatz läuft das Studio. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Linux-Steuerung verbunden. anvild startet und überwacht den SPS-Zyklus `forgeiec_plc` und die `tongs-*` Bridges, je Segment ein Prozess. Über den Tongs-Bus parametriert anvild die Tongs. SPS-Zyklus, Tongs und anvild tauschen Prozessdaten über den Anvil-Bus aus (Zero-Copy Shared Memory). Die Tongs sprechen mit den Feldgeräten. Hearth, die Bedienoberfläche (Vorschau), hängt ebenfalls am Anvil-Bus.
+Auf dem Arbeitsplatz läuft das Studio. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Linux-Steuerung verbunden. anvild startet und überwacht den SPS-Zyklus `forgeiec_plc` und die `tongs-*` Bridges, je Segment ein Prozess. Über den Tongs-Bus parametriert anvild die Tongs. SPS-Zyklus, Tongs und anvild tauschen Prozessdaten über den Anvil-Bus aus (Zero-Copy Shared Memory). Die Tongs sprechen mit den Feldgeräten. Hearth, die Bedienoberfläche, hängt ebenfalls am Anvil-Bus.
 {{< /figure-svg >}}
 
 Der Datenaustausch zwischen dem SPS-Zyklus (`forgeiec_plc`), dem Anvil-Server (anvild) und den Protocol-Bridges erfolgt
