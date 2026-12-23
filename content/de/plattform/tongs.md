@@ -15,6 +15,8 @@ SPS-Kern.
 
 ## Unterstützte Protokolle
 
+<div class="table-nowrap-code">
+
 | Protokoll | Bridge | Medium | Status |
 |-----------|--------|--------|--------|
 | **Modbus TCP** | `tongs-modbustcp` | Ethernet | {{< status "use" "verfügbar" >}} |
@@ -23,6 +25,8 @@ SPS-Kern.
 | **EtherCAT** | `tongs-ethercat` | Ethernet (Echtzeit) | {{< status "wip" "Gerüst, in Arbeit" >}} |
 | **PROFIBUS DP** | `tongs-profibus` | Seriell (Feldbus) | {{< status "wip" "Gerüst, in Arbeit" >}} |
 | **EtherNet/IP** | `tongs-ethernetip` | Ethernet | {{< status "wip" "Gerüst, in Arbeit" >}} |
+
+</div>
 
 <!-- ENTWURF: Laut Audit W-14 liefert das Paket forgeiec-anvil-server kein tongs-modbusrtu aus; der Eigentümer nennt Modbus RTU verfügbar. Auslieferung prüfen. -->
 

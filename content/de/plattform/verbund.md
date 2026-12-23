@@ -35,6 +35,8 @@ an dem sie geändert wird.
 Die Namen sind kein Zufall. Der Verbund ist eine Schmiede, und jeder Teil heißt nach
 dem Werkzeug, dessen Arbeit er tut.
 
+<!-- ENTWURF: Spark wird sonst nirgends genannt (Audit W-18); ob Spark öffentlich genannt wird, entscheidet der Eigentümer. -->
+
 | Teil | Rolle | Auftrag |
 |---|---|---|
 | **Forge** | Entwurf | Die Entwicklungsumgebung. Hier entstehen Steuerungsprogramm, Variablen, Datentypen und die Bustopologie. |
@@ -42,7 +44,6 @@ dem Werkzeug, dessen Arbeit er tut.
 | **Tongs** | Verbinder · Zange | Fasst an, was heiß ist: die Hardware. Ein Prozess je Bussegment, je Feldbusprotokoll eine eigene Zange. |
 | **Bellows** | Brücke · Blasebalg | Bringt Luft von außen herein. Fremde Systeme holen Werte über OPC UA oder Modbus TCP. *Ruht derzeit — nicht in Entwicklung.* |
 | **Hearth** | Bedienung · Feuerstelle | Wo der Mensch steht. Anlagenbilder, Werte, Bedienelemente. *Vorschau.* |
-<!-- ENTWURF: Spark wird sonst nirgends genannt (Audit W-18); ob Spark öffentlich genannt wird, entscheidet der Eigentümer. -->
 | **Spark** | Weg · Funke | Springt über: der Weg zwischen Rechnern, wenn eine Anlage nicht auf einem Knoten läuft. |
 
 ---

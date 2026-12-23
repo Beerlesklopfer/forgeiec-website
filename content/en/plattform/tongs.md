@@ -15,6 +15,8 @@ PLC core.
 
 ## Supported Protocols
 
+<div class="table-nowrap-code">
+
 | Protocol | Bridge | Medium | Status |
 |----------|--------|--------|--------|
 | **Modbus TCP** | `tongs-modbustcp` | Ethernet | {{< status "use" "available" >}} |
@@ -23,6 +25,8 @@ PLC core.
 | **EtherCAT** | `tongs-ethercat` | Ethernet (real-time) | {{< status "wip" "skeleton, in progress" >}} |
 | **PROFIBUS DP** | `tongs-profibus` | Serial (fieldbus) | {{< status "wip" "skeleton, in progress" >}} |
 | **EtherNet/IP** | `tongs-ethernetip` | Ethernet | {{< status "wip" "skeleton, in progress" >}} |
+
+</div>
 
 <!-- ENTWURF: According to audit W-14 the forgeiec-anvil-server package ships no tongs-modbusrtu; the owner calls Modbus RTU available. Check delivery. -->
 
