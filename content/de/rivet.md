@@ -18,7 +18,6 @@ description: "Rivet: freier Fernzugriff vom Handy auf Anlagen im lokalen Netz, o
 .rv-shot { max-width: 36rem; }
 .rv .rv-card h3 { margin: 0 0 .4em; }
 /* Tables sit inside .rv, so the redesign rule for .prose > table does not reach them. */
-.rv table { display: block; overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius); margin: 1.5rem 0; }
 .rv-fig { margin: 1.4em 0; }
 .rv-fig svg { width: 100%; height: auto; display: block; }
 .rv-fig .rv-v { display: none; max-width: 340px; margin: 0 auto; }
@@ -39,7 +38,6 @@ description: "Rivet: freier Fernzugriff vom Handy auf Anlagen im lokalen Netz, o
   .rv-fig .rv-h { display: none; }
   .rv-fig .rv-v { display: block; }
   .rv { max-width: calc(100vw - 4rem); }
-  .prose .rv table { display: block; overflow-x: auto; max-width: 100%; }
   .prose .rv th, .prose .rv td { min-width: 10em; }
 }
 </style>

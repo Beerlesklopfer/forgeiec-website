@@ -34,6 +34,14 @@ Each bridge runs as an independent process. The Anvil server (anvild) starts, mo
 and restarts bridges automatically. A bridge crash affects neither the
 PLC core nor other bridges.
 
+<div class="figure-breakout">
+{{< figure-svg name="system-overview" caption="Processes and connections. Grey arrows: data. Coloured line: the Tongs-Bus, modelled on I²C, over which anvild configures the Tongs and the devices attached to them (addresses are examples). Every Tongs is attached to both buses." >}}
+Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the Anvil server (anvild) on the controller. anvild starts the PLC cycle forgeiec_plc as a process of its own. Both are attached to the Anvil bus (shared memory), which carries process data, status and diagnosis. In the same memory runs the Tongs-Bus, the control plane. It is drawn and built on the model of I²C: one shared line to which the master anvild (address 0x01) and all Tongs (from 0x20) are attached, each with an address of its own. Electrically it is not I²C. Below, one Tongs process per bus segment (Modbus TCP/RTU, LoRaWAN in progress, others) and Hearth, the operator interface, as a preview. Every Tongs is attached to both buses: over the Anvil bus it exchanges process data and reports status and diagnosis, over the Tongs-Bus it receives its address, heartbeat, parameters and commands. Hearth reads from the Anvil bus. The Tongs talk to the field devices; Hearth delivers screens to a browser on a panel or tablet. On the right, the remote access Rivet (in development): a gateway in the controller's LAN builds only outgoing connections to a central server, through which a phone with the WireGuard app reaches the released controller.
+{{< /figure-svg >}}
+</div>
+
+anvild starts one process for every enabled segment in `config.toml`:
+
 ```
 anvild
   |-- tongs-modbustcp --config config.toml --segment mb1
@@ -42,8 +50,9 @@ anvild
   +-- tongs-profibus  --config config.toml --segment pb1
 ```
 
-Communication between `anvild` and the bridges uses Anvil Technology
-(Zero-Copy Shared Memory). Each segment receives its own IPC channel.
+Every bridge is attached to two buses in shared memory: the Anvil bus carries
+the process values, the Tongs-Bus configures the Tongs and the devices attached
+to them. [Why two buses?](/en/architecture/#two-buses)
 
 ---
 
