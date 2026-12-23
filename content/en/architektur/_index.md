@@ -65,14 +65,14 @@ Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the A
 
 **Why both on Anvil?** Both use the same shared memory, only on separate channels (topics). The Tongs therefore need neither a network port nor a second communication technology for control. "Bus" here means two jobs on one technology, not two cables.
 
-**They are not fully independent:** the heartbeat runs over the Tongs-Bus. If it stops (default 3 s), the Tongs ends, and its process values end with it. That is intended: no Tongs should keep driving field devices without anvild. **This is exactly what we are implementing now:** the Tongs-Bus replaces the present control through process start, signals and the file `config.toml`. The heartbeat rule applies to a Tongs as soon as it is attached to the Tongs-Bus ([state](#status)).
+**They are not fully independent:** the heartbeat runs over the Tongs-Bus. If it stops (default 3 s), the Tongs ends, and its process values end with it. That is intended: no Tongs should keep driving field devices without anvild.
 
 ### The parts in the picture {#parts-in-the-picture}
 
 - **ForgeIEC Studio** translates the IEC program (Structured Text) into C++ source and transfers it to the controller.
 - **anvild** builds the program **`forgeiec_plc`** from it with `make` and `g++` and starts it as a process of its own. It also starts and supervises one **Tongs** per bus segment (German *Zange*, tongs): a bridge between the PLC and the field devices.
 - **The Anvil bus** connects all processes on the controller without copying the data.
-- **The Tongs-Bus** is the backplane of anvild: addresses, heartbeat, parameters and commands for the Tongs. Hearth (and the resting gateway bellowsd) read along and instruct anvild when they want something changed. It is being implemented now ([state](#status)); Hearth will follow.
+- **The Tongs-Bus** is the backplane of anvild: addresses, heartbeat, parameters and commands for the Tongs. Hearth (and the resting gateway bellowsd) read along and instruct anvild when they want something changed.
 - **Hearth** reads the process data directly from the Anvil bus; anvild publishes the HMI groups from the PLC program's monitor stream. Hearth produces no values, it shows them.
 - **Rivet** brings the controller's screen safely to a phone, without port forwarding — more on the [Rivet page](/en/rivet/).
 

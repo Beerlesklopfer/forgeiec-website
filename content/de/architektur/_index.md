@@ -64,14 +64,14 @@ Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem A
 
 **Warum beide auf Anvil?** Beide nutzen denselben gemeinsamen Speicher, nur auf getrennten Kanälen (Topics). So brauchen die Tongs für die Steuerung weder einen Netzwerkanschluss noch eine zweite Kommunikationstechnik. „Bus“ meint hier zwei Aufgaben auf einer Technik, keine zwei Kabel.
 
-**Ganz unabhängig sind sie nicht:** Der Herzschlag läuft über den Tongs-Bus. Bleibt er aus (Vorgabe 3 s), beendet sich die Tongs, und damit enden auch ihre Prozesswerte. Das ist Absicht: Keine Tongs soll ohne anvild weiter Feldgeräte ansteuern. **Genau das setzen wir gerade um:** Der Tongs-Bus löst die bisherige Steuerung über Prozessstart, Signale und die Datei `config.toml` ab. Für eine Tongs gilt die Herzschlag-Regel, sobald sie am Tongs-Bus hängt ([Stand](#stand)).
+**Ganz unabhängig sind sie nicht:** Der Herzschlag läuft über den Tongs-Bus. Bleibt er aus (Vorgabe 3 s), beendet sich die Tongs, und damit enden auch ihre Prozesswerte. Das ist Absicht: Keine Tongs soll ohne anvild weiter Feldgeräte ansteuern.
 
 ### Die Bausteine im Bild {#bausteine-im-bild}
 
 - **ForgeIEC Studio** übersetzt das IEC-Programm (Strukturierter Text) in C++-Quelltext und überträgt ihn an die Steuerung.
 - **anvild** baut daraus mit `make` und `g++` das Programm **`forgeiec_plc`** und startet es als eigenen Prozess. Er startet und überwacht auch je Bussegment eine **Tongs** (deutsch: *Zange*), eine Brücke zwischen SPS und Feldgeräten.
 - **Der Anvil-Bus** verbindet alle Prozesse der Steuerung, ohne die Daten zu kopieren.
-- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen. Er wird gerade umgesetzt ([Stand](#stand)); Hearth folgt danach.
+- **Der Tongs-Bus** ist die Rückwand von anvild: Adressen, Herzschlag, Parameter und Befehle für die Tongs. Hearth (und das ruhende Gateway bellowsd) lesen dort mit und beauftragen anvild, wenn sie etwas ändern wollen.
 - **Hearth** liest die Prozessdaten direkt vom Anvil-Bus; die HMI-Gruppen gibt anvild aus dem Monitorstrom des SPS-Programms heraus. Hearth erzeugt keine Werte, es zeigt sie.
 - **Rivet** bringt den Bildschirm der Steuerung sicher aufs Handy, ohne Portfreigabe — mehr auf der [Rivet-Seite](/de/rivet/).
 
