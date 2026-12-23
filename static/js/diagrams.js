@@ -16,6 +16,8 @@
     var dark = isDark();
     window.mermaid.initialize({
       startOnLoad: false,
+      deterministicIds: true,
+      suppressErrorRendering: true,
       securityLevel: 'strict',
       theme: 'base',
       fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
@@ -52,7 +54,12 @@
      the block may use the page width; beyond that the block scrolls. */
   function fit(b) {
     var svg = b.querySelector('svg');
-    if (!svg) { b.setAttribute('data-failed', ''); return; }
+    if (!svg || svg.getAttribute('aria-roledescription') === 'error') {
+      /* Syntax error: show the source, not Mermaid's error graphic. */
+      b.textContent = b.getAttribute('data-src');
+      b.setAttribute('data-failed', '');
+      return;
+    }
     var box = svg.viewBox && svg.viewBox.baseVal;
     if (!box || !box.width) return;
     var min = Math.ceil(box.width * 0.88);

@@ -6,14 +6,39 @@
       Modbus TCP: Hall 1 (eth0) | enabled
         192.168.1.100 | Temperature module
     ```
-  Text sizes are real pixels: the drawing never scales below 92 %,
+  Text sizes are real pixels: the drawing never scales below 94 %,
   on narrow screens the frame scrolls instead.
+  Tabs, odd indentation, a skipped level and an empty block stop the build.
 */ -}}
 {{- $de := eq .Page.Language.Lang "de" -}}
 {{- $id := printf "tree-%d" .Ordinal -}}
 {{- $title := .Attributes.title | default (cond $de "Baumdarstellung" "Tree") -}}
 {{- $lines := slice -}}
-{{- range split .Inner "\n" }}{{ if strings.TrimSpace . }}{{ $lines = $lines | append . }}{{ end }}{{ end -}}
+{{- $bad := false -}}
+{{- $prev := -1 -}}
+{{- $pos := .Position -}}
+{{- range $i, $l := split .Inner "\n" -}}
+  {{- if strings.TrimSpace $l -}}
+    {{- $lead := sub (len $l) (len (strings.TrimLeft " \t" $l)) -}}
+    {{- $where := printf "%s:%d: tree block, %q" $pos.Filename (add $pos.LineNumber $i 1) (strings.TrimSpace $l) -}}
+    {{- if strings.Contains (substr $l 0 $lead) "\t" -}}
+      {{- errorf "%s: indent with spaces, not tabs" $where }}{{ $bad = true -}}
+    {{- else if modBool $lead 2 -}}
+      {{- $level := div $lead 2 -}}
+      {{- if and (lt $prev 0) (gt $level 0) -}}
+        {{- errorf "%s: the first line must not be indented" $where }}{{ $bad = true -}}
+      {{- else if gt $level (add $prev 1) -}}
+        {{- errorf "%s: level %d follows level %d, a level is missing" $where $level $prev }}{{ $bad = true -}}
+      {{- end -}}
+      {{- $prev = $level -}}
+    {{- else -}}
+      {{- errorf "%s: indentation of %d spaces, use two per level" $where $lead }}{{ $bad = true -}}
+    {{- end -}}
+    {{- $lines = $lines | append $l -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $lines }}{{ errorf "%s:%d: tree block is empty" $pos.Filename $pos.LineNumber }}{{ $bad = true }}{{ end -}}
+{{- if not $bad -}}
 {{- $rowH := 42 -}}{{- $boxH := 30 -}}{{- $indent := 34 -}}{{- $charW := 8.15 -}}
 {{- $s := newScratch -}}
 {{- $s.Set "w" 670.0 -}}
@@ -67,3 +92,4 @@
   {{- range seq (add $cur 1) }}</li></ul>{{ end }}
   </details>
 </figure>
+{{- end -}}

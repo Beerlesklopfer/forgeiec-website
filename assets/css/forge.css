@@ -499,8 +499,8 @@ a.card:hover { border-color: var(--border-strong); transform: translateY(-2px); 
 .diagram--large .t-sm { font-size: 14.5px; }
 @media (max-width: 520px) { .figure-frame { padding: .75rem; } }
 /* Drawings in real pixels (--dw = viewBox width): centred, never enlarged, never
-   below 92 %. When the frame is narrower, it scrolls. */
-.diagram--fix { width: min(100%, var(--dw)); min-width: calc(var(--dw) * .92); margin: 0 auto; }
+   below 94 %. When the frame is narrower, it scrolls. */
+.diagram--fix { width: min(100%, var(--dw)); min-width: calc(var(--dw) * .94); margin: 0 auto; }
 .diagram--fix .t-sm { font-size: 13px; }
 .diagram--fix .mono, .diagram--fix .tree-label { font-family: var(--font-mono); font-size: 13.5px; }
 .diagram--fix .tree-label { font-weight: 600; white-space: pre; }
