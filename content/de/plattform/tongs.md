@@ -52,7 +52,7 @@ seinen eigenen IPC-Kanal.
 
 **Stand:** {{< status "wip" "wird gerade umgesetzt" >}}
 
-Über den Tongs-Bus verwaltet der Anvil-Server seine Bridges. Vorbild ist
+Der Tongs-Bus parametriert die Zangen (Tongs) und die Geräte daran. Vorbild ist
 I²C: ein Master (anvild), adressierte Teilnehmer, eine Alarmabfrage
 (Alert Response). Er läuft im gemeinsamen Speicher der Steuerung, nicht über ein Kabel.
 

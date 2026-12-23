@@ -11,7 +11,7 @@
 .arch .card code { font-size: .85em; white-space: nowrap; }
 .arch table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--surface); }
 .arch .table-wrap table th, .arch .table-wrap table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-.arch .table-wrap thead th { background: var(--surface-2); color: var(--heading); font-size: .86rem; }
+.arch .table-wrap thead th, .arch .table-wrap thead td { background: var(--surface-2); color: var(--heading); font-size: .86rem; }
 .arch .table-wrap tbody tr:last-child td, .arch .table-wrap tbody tr:last-child th { border-bottom: 0; }
 .diagram .line-dash { stroke-dasharray: 6 5; }
 .diagram .mono { font-family: var(--font-mono); font-size: 13px; }
