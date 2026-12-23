@@ -52,7 +52,7 @@ Communication between `anvild` and the bridges uses Anvil Technology
 **Status:** {{< status "wip" "in progress, not in any release" >}}
 
 The Tongs-Bus is how the Anvil server manages its bridges. It is modelled
-on I²C: one master (anvild), addressed participants, an alert call. It runs
+on I²C: one master (anvild), addressed participants, an alert response. It runs
 in the shared memory of the controller, not over a cable.
 
 | The Tongs-Bus carries | It never carries |
