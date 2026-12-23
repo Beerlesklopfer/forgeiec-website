@@ -54,11 +54,16 @@ Alles läuft als eigenes Programm nebeneinander auf einem Rechner — und redet 
 einen Speicher, den alle sehen.
 
 {{< figure-svg name="suite-overview" caption="Alle Programme auf einem Anlagenrechner. Farbige Leitung: der Tongs-Bus, über ihn parametriert anvild die Zangen und die Geräte daran." >}}
-Auf einem Anlagenrechner laufen nebeneinander: der Anvil-Server (anvild), Aufseher und Eigentümer aller Variablen, der Rechenprozess `forgeiec_plc`, der den Zyklus fährt und von anvild gestartet und überwacht wird, je Segment eine Zange, `bellowsd` als Brücke nach außen (ruht) und `hearth-server`, die Bedienoberfläche. Alle hängen an der Anvil-Schicht: geteilter Speicher, Kanäle fester Größe, ohne Kopie. anvild, `forgeiec_plc` und die Zangen lesen und schreiben dort, `bellowsd` und `hearth-server` lesen. Über den Tongs-Bus parametriert anvild die Zangen. In der Feldebene hängt an der Zange für Segment 1 ein Gerät über Modbus TCP, an der für Segment 2 ein Gerät über EtherCAT. Bellows spricht über OPC UA mit einem fremden System, der entfernten Bedienung.
+Auf einem Anlagenrechner laufen nebeneinander: der Anvil-Server (anvild), Aufseher und Eigentümer aller Variablen, der Rechenprozess `forgeiec_plc`, der den Zyklus fährt und von anvild gestartet und überwacht wird, je Segment eine Zange, `bellowsd` als Brücke nach außen (ruht) und `hearth-server`, die Bedienoberfläche. Alle hängen an der Anvil-Schicht: geteilter Speicher, Kanäle fester Größe, ohne Kopie. Alle lesen und schreiben dort. Über den Tongs-Bus parametriert anvild die Zangen. In der Feldebene hängt an der Zange für Segment 1 ein Gerät über Modbus TCP, an der für Segment 2 ein Gerät über EtherCAT. Bellows spricht über OPC UA nach außen: mit einem fremden System (SCADA, MES) und mit einem externen `hearth-server`, der Bedienung auf einem anderen Rechner.
 {{< /figure-svg >}}
 
 Die Zangen reden nach unten mit der Hardware; nach oben legen sie Eingänge ab und
-holen Ausgänge. Bellows und Hearth lesen. Niemand kopiert etwas: alle greifen auf denselben Speicher.
+holen Ausgänge. Hearth und Bellows lesen die Werte und legen
+Bedienwerte ab. Niemand kopiert etwas: alle greifen auf denselben Speicher.
+
+Ein Hearth-Server auf einem anderen Rechner sieht diesen Speicher nicht. Er gilt als
+„außen“ und ist deshalb über OPC UA an Bellows angebunden, nicht über Spark. Auf diesem
+Weg liest und schreibt er.
 
 {{< callout type="warning" title="Der häufigste Irrtum" >}}
 **`anvild` rechnet nicht.** Es ist *Aufseher* — es startet den Rechenprozess,
@@ -427,8 +432,8 @@ Für den, der von außen ein Feldbusprotokoll beisteuert.
 
 Die Laufzeit **startet** Ihre Zange als eigenen Prozess und gibt ihr zwei Angaben mit:
 welche Konfigurationsdatei und welches Segment daraus. Ihre Zange redet nach unten mit
-der Hardware und legt nach oben **einen** Block ab — den Zustand aller Geräte ihres
-Segments. Mehr ist es nicht.
+der Hardware und legt nach oben **einen** Statusblock ab — den Zustand aller Geräte
+ihres Segments. Prozesswerte laufen über die Kanäle aus Abschnitt 02.
 
 ### Sie lauscht nirgends
 
