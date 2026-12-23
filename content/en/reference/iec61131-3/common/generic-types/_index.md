@@ -26,32 +26,32 @@ must be a concrete elementary type.
 
 ## The generic type hierarchy
 
-```text
+```tree {title="The generic type hierarchy"}
 ANY
-├── ANY_DERIVED           (* user-defined STRUCT/ARRAY/enum *)
-└── ANY_ELEMENTARY
-    ├── ANY_MAGNITUDE
-    │   ├── ANY_NUM
-    │   │   ├── ANY_REAL
-    │   │   │   ├── REAL
-    │   │   │   └── LREAL
-    │   │   └── ANY_INT
-    │   │       ├── ANY_SIGNED       (* SINT, INT, DINT, LINT *)
-    │   │       └── ANY_UNSIGNED     (* USINT, UINT, UDINT, ULINT *)
-    │   └── TIME
-    ├── ANY_BIT
-    │   ├── BOOL
-    │   ├── BYTE
-    │   ├── WORD
-    │   ├── DWORD
-    │   └── LWORD
-    ├── ANY_STRING
-    │   ├── STRING
-    │   └── WSTRING
-    └── ANY_DATE
-        ├── DATE
-        ├── TIME_OF_DAY
-        └── DATE_AND_TIME
+  ANY_DERIVED | user-defined STRUCT/ARRAY/enum
+  ANY_ELEMENTARY
+    ANY_MAGNITUDE
+      ANY_NUM
+        ANY_REAL
+          REAL
+          LREAL
+        ANY_INT
+          ANY_SIGNED | SINT, INT, DINT, LINT
+          ANY_UNSIGNED | USINT, UINT, UDINT, ULINT
+      TIME
+    ANY_BIT
+      BOOL
+      BYTE
+      WORD
+      DWORD
+      LWORD
+    ANY_STRING
+      STRING
+      WSTRING
+    ANY_DATE
+      DATE
+      TIME_OF_DAY
+      DATE_AND_TIME
 ```
 
 A function declared as `(IN: ANY_NUM)` accepts any of the

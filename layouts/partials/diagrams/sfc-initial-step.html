@@ -1,0 +1,9 @@
+{{- /* SFC initial step. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 220px" viewBox="0 0 220 58" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Anfangsschritt INIT_STEP mit doppeltem Rahmen{{ else }}Initial step INIT_STEP with a double border{{ end }}</title>
+  <rect class="box" x="35.0" y="4" width="150" height="50" rx="2"/>
+  <rect class="box" x="40.0" y="9" width="140" height="40" rx="1"/>
+  <text class="mono" x="110" y="34.0" text-anchor="middle">INIT_STEP</text>
+</svg>

@@ -10,17 +10,9 @@ main window. It shows **every field of the element currently selected
 in the project tree** and makes those fields editable inline — no need
 to open a modal dialog for each edit.
 
-```
-Project tree                          Properties panel
-+-- Bus                               +-- Name:        OG-Modbus
-|   +-- segment_modbus    <-- click   |   Protocol:    [modbustcp ▼]
-|       +-- device_motor              |   Interface:   eth0
-|           +-- slot_0                |   Bind Addr:   192.168.1.10/24
-+-- Programs                          |   Poll:        100 ms
-|   +-- PLC_PRG                       |   Enabled:     [x]
-                                      |   Port:        502
-                                      |   Timeout:     2000 ms
-```
+{{< figure-svg name="properties-panel" caption="A click on `segment_modbus` in the project tree shows its fields in the properties panel." >}}
+On the left the project tree: under Bus the segment `segment_modbus` with the device `device_motor` and the slot `slot_0`, under Programs the program `PLC_PRG`. The segment is selected. On the right the properties panel with its fields: Name OG-Modbus, Protocol modbustcp (drop-down), Interface eth0, Bind Addr 192.168.1.10/24, Poll 100 ms, Enabled ticked, Port 502, Timeout 2000 ms.
+{{< /figure-svg >}}
 
 A **single click** on a tree node immediately renders the matching
 field list — a **double click** additionally opens the modal

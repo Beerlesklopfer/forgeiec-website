@@ -11,16 +11,9 @@ FUNCTION-POUs in ForgeIEC. Der Editor ist eine `QWidget`-basierte
 Komposition aus Variablentabelle und Code-Bereich, gekoppelt durch einen
 vertikalen Splitter.
 
-```
-+----------------------------------------+
-| Variablentabelle                       |  <- FVariablesPanel
-| (VAR/VAR_INPUT/VAR_OUTPUT/VAR_INST)    |
-+========================================+  <- QSplitter (vertikal)
-| Code-Bereich                           |  <- FStCodeEdit
-| (Tree-Sitter highlighting + Folding +  |
-|  Ctrl-Space Completion)                |
-+----------------------------------------+
-```
+{{< figure-svg name="editor-layout-st" caption="Der ST-Editor: Variablentabelle oben, Code-Bereich unten, dazwischen ein Splitter." >}}
+Oben die Variablentabelle (`VAR/VAR_INPUT/VAR_OUTPUT/VAR_INST`), Klasse `FVariablesPanel`. Darunter der vertikale `QSplitter`. Unten der Code-Bereich mit Tree-Sitter-Highlighting, Folding und Ctrl-Space-Completion, Klasse `FStCodeEdit`.
+{{< /figure-svg >}}
 
 ## Editor-Layout
 

@@ -1,0 +1,36 @@
+{{- /* Timing of TOF: IN, Q and ET over time. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 300" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Zeitverlauf TOF: Q fällt erst PT nach IN{{ else }}TOF timing: Q drops only PT after IN{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <text class="mono t-b" x="20" y="58">IN</text>
+  <text class="t-sm" x="84" y="40" text-anchor="end">TRUE</text>
+  <text class="t-sm" x="84" y="70" text-anchor="end">FALSE</text>
+  <text class="mono t-b" x="20" y="128">Q</text>
+  <text class="t-sm" x="84" y="110" text-anchor="end">TRUE</text>
+  <text class="t-sm" x="84" y="140" text-anchor="end">FALSE</text>
+  <text class="mono t-b" x="20" y="216">ET</text>
+  <text class="t-sm" x="84" y="190" text-anchor="end">PT</text>
+  <text class="t-sm" x="84" y="254" text-anchor="end">T#0s</text>
+  <path class="line-thin" d="M110,24 V250"/>
+  <path class="line-thin" d="M190,24 V250"/>
+  <path class="line-thin" d="M290,24 V250"/>
+  <path class="line-thin" d="M370,24 V250"/>
+  <path class="line-thin" d="M410,24 V250"/>
+  <path class="line-thin" d="M460,24 V250"/>
+  <path class="line-thin" d="M500,24 V250"/>
+  <path class="line-thin" d="M600,24 V250"/>
+  <path class="line-thin" d="M94,184 H650"/>
+  <path class="line" d="M94,66 H110 V36 H190 V66 H370 V36 H410 V66 H460 V36 H500 V66 H650"/>
+  <path class="line-accent" d="M94,136 H110 V106 H290 V136 H370 V106 H600 V136 H650"/>
+  <path class="line" d="M94,250 H190 L290,184 H370 V250 H410 L460,217 V250 H500 L600,184 H650"/>
+  <line class="line" x1="191" y1="272" x2="289" y2="272" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="240.0" y="290" text-anchor="middle">PT</text>
+  <line class="line" x1="501" y1="272" x2="599" y2="272" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="550.0" y="290" text-anchor="middle">PT</text>
+  <text class="t-sm" x="435" y="18" text-anchor="middle">{{ if $de }}IN kommt vor PT zurück{{ else }}IN returns before PT{{ end }}</text>
+  <text class="t-sm" x="460" y="268" text-anchor="middle">{{ if $de }}Rücksetzen{{ else }}reset{{ end }}</text>
+</svg>

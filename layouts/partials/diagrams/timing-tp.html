@@ -1,0 +1,34 @@
+{{- /* Timing of TP: IN, Q and ET over time. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 300" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Zeitverlauf TP: Q ist genau PT lang TRUE{{ else }}TP timing: Q is TRUE for exactly PT{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <text class="mono t-b" x="20" y="58">IN</text>
+  <text class="t-sm" x="84" y="40" text-anchor="end">TRUE</text>
+  <text class="t-sm" x="84" y="70" text-anchor="end">FALSE</text>
+  <text class="mono t-b" x="20" y="128">Q</text>
+  <text class="t-sm" x="84" y="110" text-anchor="end">TRUE</text>
+  <text class="t-sm" x="84" y="140" text-anchor="end">FALSE</text>
+  <text class="mono t-b" x="20" y="216">ET</text>
+  <text class="t-sm" x="84" y="190" text-anchor="end">PT</text>
+  <text class="t-sm" x="84" y="254" text-anchor="end">T#0s</text>
+  <path class="line-thin" d="M110,24 V250"/>
+  <path class="line-thin" d="M240,24 V250"/>
+  <path class="line-thin" d="M350,24 V250"/>
+  <path class="line-thin" d="M440,24 V250"/>
+  <path class="line-thin" d="M480,24 V250"/>
+  <path class="line-thin" d="M570,24 V250"/>
+  <path class="line-thin" d="M94,184 H650"/>
+  <path class="line" d="M94,66 H110 V36 H350 V66 H440 V36 H480 V66 H650"/>
+  <path class="line-accent" d="M94,136 H110 V106 H240 V136 H440 V106 H570 V136 H650"/>
+  <path class="line" d="M94,250 H110 L240,184 H350 V250 H440 L570,184 V250 H650"/>
+  <line class="line" x1="111" y1="272" x2="239" y2="272" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="175.0" y="290" text-anchor="middle">PT</text>
+  <line class="line" x1="441" y1="272" x2="569" y2="272" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="505.0" y="290" text-anchor="middle">PT</text>
+  <text class="t-sm" x="230" y="18" text-anchor="middle">{{ if $de }}IN länger als PT{{ else }}IN longer than PT{{ end }}</text>
+  <text class="t-sm" x="460" y="18" text-anchor="middle">{{ if $de }}IN kürzer als PT{{ else }}IN shorter than PT{{ end }}</text>
+</svg>

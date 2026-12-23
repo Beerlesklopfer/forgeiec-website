@@ -31,15 +31,9 @@ sind analog zum [ST-Editor](../st/) aufgebaut.
 
 ## Editor-Layout
 
-```
-+----------------------------------------+
-| Variablentabelle                       |  <- FVariablesPanel
-| (VAR/VAR_INPUT/VAR_OUTPUT)             |
-+========================================+  <- QSplitter (vertikal)
-| Code-Bereich                           |  <- FStCodeEdit
-| (tree-sitter-il grammar) |
-+----------------------------------------+
-```
+{{< figure-svg name="editor-layout-il" caption="Der IL-Editor: Variablentabelle oben, Code-Bereich unten, dazwischen ein Splitter." >}}
+Oben die Variablentabelle (`VAR/VAR_INPUT/VAR_OUTPUT`), Klasse `FVariablesPanel`. Darunter der vertikale `QSplitter`. Unten der Code-Bereich mit der `tree-sitter-il`-Grammatik, Klasse `FStCodeEdit`.
+{{< /figure-svg >}}
 
 | Bereich | Inhalt |
 |---|---|

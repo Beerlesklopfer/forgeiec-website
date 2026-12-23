@@ -13,12 +13,12 @@ interface, which devices hang on each, which variables are linked
 to which device registers. It becomes part of the `.forge` project
 file and drives the codegen pipeline + bridge daemon lifecycle.
 
-```
+```tree {title="Structure of the bus configuration"}
 .forge project
-  Segments (fieldbus networks)
+  Segments | fieldbus networks
     Devices
-      Modules (for modular couplers)
-        Variables (bound through the address pool)
+      Modules | for modular couplers
+        Variables | bound through the address pool
 ```
 
 Per segment, `anvild` starts **exactly one bridge daemon**

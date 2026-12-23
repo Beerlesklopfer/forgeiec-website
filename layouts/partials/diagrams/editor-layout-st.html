@@ -1,0 +1,3 @@
+{{- /* ST editor window. */ -}}
+{{- $code := cond (eq .page.Language.Lang "de") (slice "Tree-Sitter highlighting + Folding +" "Ctrl-Space Completion") (slice "Tree-sitter highlighting + folding +" "Ctrl-Space completion") -}}
+{{ partial "diagrams/_editor-split.html" (dict "page" .page "id" .id "vars" "VAR/VAR_INPUT/VAR_OUTPUT/VAR_INST" "code" $code) }}

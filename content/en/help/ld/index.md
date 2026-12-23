@@ -74,16 +74,9 @@ A classic relay circuit: a start button `xStart` turns on a motor
 pressed at least once and `xStop` is not pressed, the motor stays on
 (self-holding).
 
-```text
-        |                                              |
-        |   xStart      xStop                          |
-   +----| |---+--|/|---+-----------------------( )----+
-        |    |         |                       qMotor  |
-        |    |         |                                |
-        |   qMotor     |                                |
-        +----| |-------+                                |
-        |                                              |
-```
+{{< figure-svg name="ld-self-hold" caption="Self-holding: `xStart` or `qMotor`, and not `xStop`." >}}
+One rung between two power rails. On the left, in parallel, the normally-open contact `xStart` and below it the holding contact `qMotor`, then in series the normally-closed contact `xStop`, on the right the coil `qMotor`.
+{{< /figure-svg >}}
 
 Read as a sentence:
 

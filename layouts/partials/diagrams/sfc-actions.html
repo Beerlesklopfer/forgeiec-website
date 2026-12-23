@@ -1,0 +1,17 @@
+{{- /* SFC action blocks: qualifier and action name. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 480px" viewBox="0 0 480 96" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Schritt STEP_1 mit den Aktionen N OpenValve und P LogStartEvent{{ else }}Step STEP_1 with the actions N OpenValve and P LogStartEvent{{ end }}</title>
+  <path class="line" d="M142,26 H220 M181,26 V70 H220"/>
+  <rect class="box" x="4.0" y="4" width="140" height="44" rx="2"/>
+  <text class="mono" x="74" y="31.0" text-anchor="middle">STEP_1</text>
+  <rect class="box-accent" x="220" y="8" width="44" height="36" rx="0"/>
+  <text class="mono t-b" x="242" y="31" text-anchor="middle">N</text>
+  <rect class="box" x="264" y="8" width="200" height="36" rx="0"/>
+  <text class="mono" x="278" y="31">OpenValve</text>
+  <rect class="box-accent" x="220" y="52" width="44" height="36" rx="0"/>
+  <text class="mono t-b" x="242" y="75" text-anchor="middle">P</text>
+  <rect class="box" x="264" y="52" width="200" height="36" rx="0"/>
+  <text class="mono" x="278" y="75">LogStartEvent</text>
+</svg>

@@ -24,17 +24,9 @@ mehreren Input-Pins koppelt.
 
 Der FBD-Editor ist ein dreiteiliges Widget:
 
-```
-+---------------------------------------------+
-| Toolbar (Select | Wire | Block | Var | ...) |
-+--------------------------------+------------+
-|                                |            |
-|       QGraphicsView            |  Variablen |
-|       Grid + Zoom + Pan        |  -tabelle  |
-|                                |  (rechts)  |
-|                                |            |
-+--------------------------------+------------+
-```
+{{< figure-svg name="editor-layout-fbd" caption="Der FBD-Editor: Toolbar oben, Zeichenfläche links, Variablentabelle rechts." >}}
+Oben über die ganze Breite die Toolbar mit Select, Wire, Block, Var und weiteren Werkzeugen. Darunter links die Zeichenfläche `QGraphicsView` mit Grid, Zoom und Pan, rechts die Variablentabelle.
+{{< /figure-svg >}}
 
 * **Toolbar oben:** Werkzeugumschaltung (Select, Wire, Block einfügen,
   In-/Out-Variable einfügen, Kommentar, Zoom).
@@ -62,13 +54,9 @@ eines Funktionsblocks (`TON`, `CTU`, ...) dar. Das Item zeigt im Header den
 Typ-Namen, darunter den Instanz-Namen (nur bei FBs), und auf den Seitenrändern
 die Ports:
 
-```
-        +---- TON -----+
-        | tonA         |
-   IN --| IN          Q|-- timeUp
-   PT --| PT         ET|-- elapsed
-        +--------------+
-```
+{{< figure-svg name="fbd-block-ton" caption="Ein TON-Block: Typ im Kopf, darunter die Instanz, Eingänge links, Ausgänge rechts." >}}
+Kasten mit dem Typ-Namen `TON` und dem Instanz-Namen `tonA`. Links die Eingänge IN und PT, rechts die Ausgänge Q (verbunden mit `timeUp`) und ET (verbunden mit `elapsed`).
+{{< /figure-svg >}}
 
 Inputs liegen **immer links**, Outputs **immer rechts**. Negierte Pins werden
 mit einem kleinen Kreis am Port markiert.

@@ -12,14 +12,11 @@ Each variable exists exactly once in the pool, keyed by its IEC address
 or POU interfaces are only **views** onto this pool — no variable lives
 in two stores in parallel.
 
-```
-FAddressPool  (single source of truth)
-   |
-   +-- FAddressPoolModel  (Qt table)
-         |
-         +-- FVariablesPanel  (filters + bulk ops + clipboard)
-               |
-               +-- Tree filter sets FilterMode + tag
+```tree {title="From the address pool to the variables panel"}
+FAddressPool | single source of truth
+  FAddressPoolModel | Qt table
+    FVariablesPanel | filters + bulk ops + clipboard
+      Tree filter | sets FilterMode + tag
 ```
 
 The panel docks at the bottom of the main window and mirrors every

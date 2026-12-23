@@ -8,16 +8,16 @@ summary: "Industrial communication with ForgeIEC"
 ForgeIEC organizes industrial communication in a familiar segment
 hierarchy following industry conventions:
 
-```
+```tree {title="Bus systems: segments, devices and variables"}
 Bus Systems
-+-- Modbus TCP: Hall 1 (eth0) [enabled]
-|   +-- 192.168.1.100 -- Temp Module (Slave 1)
-|   |   +-- Temperature : INT (%IW0)
-|   |   +-- Setpoint : INT (%QW10)
-|   +-- 192.168.1.101 -- Pump (Slave 2)
-+-- Modbus RTU: Lab (/dev/ttyUSB0)
-+-- Unassigned (Scanner Pool)
-    +-- 192.168.2.55 -- Unknown
+  Modbus TCP: Hall 1 (eth0) | enabled
+    192.168.1.100 | Temp Module (Slave 1)
+      Temperature : INT (%IW0)
+      Setpoint : INT (%QW10)
+    192.168.1.101 | Pump (Slave 2)
+  Modbus RTU: Lab (/dev/ttyUSB0)
+  Unassigned (Scanner Pool)
+    192.168.2.55 | Unknown
 ```
 
 ## Supported Protocols

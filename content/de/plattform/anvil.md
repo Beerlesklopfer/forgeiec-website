@@ -20,22 +20,9 @@ September 2026 `anvil-server`, der Dienst `forgeiec-anvil-server.service`.)
 
 ## Architektur
 
-```
- Workstation              Steuerung (Linux)
-+-----------+  gRPC  +---------------------+
-|  Studio   |------->|  Anvil-Server       |  startet und überwacht
-+-----------+        |  (anvild)           |-----------------------+
-                     +---------------------+                       |
-                                                                   v
-   +------------------+   Anvil-Bus (Shared Memory,   +------------------+
-   | forgeiec_plc     |<------------------------>| tongs-* Bridges  |--> Feldgeräte
-   | (SPS-Zyklus)     |   Zero-Copy Shared Mem.) | (je Segment ein  |
-   +------------------+            ^             |  Prozess)        |
-                                   |             +------------------+
-                             +-----------+
-                             |  Hearth   |  Bedienoberfläche (Vorschau)
-                             +-----------+
-```
+{{< figure-svg name="anvil-architecture" caption="Studio, Anvil-Server und die Prozesse auf der Steuerung. Jede Tongs hängt an beiden Bussen: Prozessdaten über den Anvil-Bus, Parameter über den Tongs-Bus." >}}
+Auf dem Arbeitsplatz läuft das Studio. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Linux-Steuerung verbunden. anvild startet und überwacht den SPS-Zyklus `forgeiec_plc` und die `tongs-*` Bridges, je Segment ein Prozess. Über den Tongs-Bus parametriert anvild die Tongs. SPS-Zyklus, Tongs und anvild tauschen Prozessdaten über den Anvil-Bus aus (Zero-Copy Shared Memory). Die Tongs sprechen mit den Feldgeräten. Hearth, die Bedienoberfläche, hängt ebenfalls am Anvil-Bus.
+{{< /figure-svg >}}
 
 Der SPS-Zyklus läuft als eigener Prozess `forgeiec_plc`; anvild
 startet ihn und die Bridges, nimmt die Befehle des Studios entgegen

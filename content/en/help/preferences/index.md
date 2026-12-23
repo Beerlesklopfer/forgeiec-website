@@ -14,12 +14,12 @@ Open the dialog through **`Edit > Preferences...`** (some themes place it
 under `Tools > Preferences...` instead). Press **F1** while the dialog has
 focus to open this page directly.
 
-```
+```tree {title="Sections of the Preferences dialog"}
 Preferences
-+-- Editor          (font, tab width, line numbers)
-+-- Runtime         (anvild host/port, Anvil debug, network scanner)
-+-- PLC             (build mode, auto-start, persist, monitoring)
-+-- AI Assistant    (LLM endpoint, tokens, temperature)
+  Editor | font, tab width, line numbers
+  Runtime | anvild host/port, Anvil debug, network scanner
+  PLC | build mode, auto-start, persist, monitoring
+  AI Assistant | LLM endpoint, tokens, temperature
 ```
 
 ## Editor

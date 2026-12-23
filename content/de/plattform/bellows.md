@@ -60,10 +60,13 @@ verwaltet vom Anvil-Server (anvild). Die Kommunikation mit dem SPS-Kern erfolgt 
 Anvil Technology (Zero-Copy Shared Memory), genau wie bei den
 Feldbus-Bridges.
 
-```
-Forge Studio  --->  anvild  --->  Bellows (OPC UA)  --->  SCADA/MES/Cloud
-                      |
-                    Anvil SHM
+```mermaid
+flowchart LR
+  accTitle: Bellows in der Plattform
+  accDescr: Forge Studio spricht mit anvild, anvild über Anvil Shared Memory mit Bellows, Bellows über OPC UA mit SCADA, MES und Cloud
+  F["Forge<br/>Studio"] --> A["anvild"]
+  A -->|"Anvil<br/>SHM"| B["Bellows<br/>(OPC UA)"]
+  B --> S["SCADA<br/>MES<br/>Cloud"]
 ```
 
 **Lizenz:** AGPL-3.0-or-later

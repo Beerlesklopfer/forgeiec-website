@@ -22,17 +22,9 @@ that carries one output pin to one or more input pins.
 
 The FBD editor is a three-part widget:
 
-```
-+---------------------------------------------+
-| Toolbar (Select | Wire | Block | Var | ...) |
-+--------------------------------+------------+
-|                                |            |
-|       QGraphicsView            |  Variable  |
-|       Grid + Zoom + Pan        |  table     |
-|                                |  (right)   |
-|                                |            |
-+--------------------------------+------------+
-```
+{{< figure-svg name="editor-layout-fbd" caption="The FBD editor: toolbar at the top, canvas on the left, variable table on the right." >}}
+At the top, across the full width, the toolbar with Select, Wire, Block, Var and more tools. Below it on the left the canvas `QGraphicsView` with grid, zoom and pan, on the right the variable table.
+{{< /figure-svg >}}
 
 * **Toolbar at the top:** Tool switching (Select, Wire, Place Block,
   Place In-/Out-Variable, Comment, Zoom).
@@ -60,13 +52,9 @@ a function block (`TON`, `CTU`, ...). The item shows the type name in
 the header, below it the instance name (FB only), and on the sides the
 ports:
 
-```
-        +---- TON -----+
-        | tonA         |
-   IN --| IN          Q|-- timeUp
-   PT --| PT         ET|-- elapsed
-        +--------------+
-```
+{{< figure-svg name="fbd-block-ton" caption="A TON block: type in the header, instance below it, inputs on the left, outputs on the right." >}}
+A box with the type name `TON` and the instance name `tonA`. On the left the inputs IN and PT, on the right the outputs Q (wired to `timeUp`) and ET (wired to `elapsed`).
+{{< /figure-svg >}}
 
 Inputs are **always on the left**, outputs **always on the right**.
 Negated pins are marked with a small circle at the port.

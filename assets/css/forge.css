@@ -494,9 +494,20 @@ a.card:hover { border-color: var(--border-strong); transform: translateY(-2px); 
 .diagram { width: 100%; height: auto; display: block; min-width: 0; font-family: var(--font-sans); }
 .diagram text { fill: var(--dg-text); font-size: 14px; }
 .diagram .t-sm { font-size: 12px; fill: var(--dg-muted); }
+.diagram--large { min-width: 400px; }
 .diagram--large text { font-size: 17px; }
 .diagram--large .t-sm { font-size: 14.5px; }
 @media (max-width: 520px) { .figure-frame { padding: .75rem; } }
+/* Drawings in real pixels (--dw = viewBox width): centred, never enlarged, never
+   below 94 %. When the frame is narrower, it scrolls. */
+.diagram--fix { width: min(100%, var(--dw)); min-width: calc(var(--dw) * .94); margin: 0 auto; }
+.diagram--fix .t-sm { font-size: 13px; }
+.diagram--fix .mono, .diagram--fix .tree-label { font-family: var(--font-mono); font-size: 13.5px; }
+.diagram--fix .tree-label { font-weight: 600; white-space: pre; }
+.diagram .fill-surface { fill: var(--surface); }
+.diagram .grid-fine { stroke: var(--border); stroke-width: 1; fill: none; }
+.diagram .rail { stroke: var(--dg-text); stroke-width: 4; fill: none; }
+.diagram .line-thin { stroke: var(--dg-stroke); stroke-width: 1; fill: none; stroke-dasharray: 3 4; }
 .diagram .t-b { font-weight: 700; }
 .diagram .box { fill: var(--dg-box); stroke: var(--dg-stroke); stroke-width: 1.5; }
 .diagram .box-2 { fill: var(--dg-box-2); stroke: var(--dg-stroke); stroke-width: 1.5; }
@@ -529,6 +540,8 @@ a.card:hover { border-color: var(--border-strong); transform: translateY(-2px); 
 /* Tables */
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; border: 1px solid var(--border); border-radius: var(--radius); }
 .prose table, table.table { width: 100%; border-collapse: collapse; font-size: .96rem; background: var(--surface); }
+/* Names such as tongs-modbustcp stay in one piece; the table scrolls instead. */
+.table-nowrap-code td code { white-space: nowrap; overflow-wrap: normal; }
 .prose > table { display: block; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin: 1.5rem 0; }
 .prose th, .prose td, table.table th, table.table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .prose thead th, table.table thead th { background: var(--surface-2); font-weight: 700; color: var(--heading); font-size: .88rem; }
@@ -544,7 +557,24 @@ pre {
 pre code { background: none; color: inherit; padding: 0; border: 0; font-size: inherit; }
 .highlight { margin: 1.5rem 0; }
 .highlight pre { margin: 0; }
-pre.mermaid { background: var(--surface); border: 1px solid var(--border); color: var(--text); text-align: center; }
+pre.mermaid { background: var(--surface); border: 1px solid var(--border); color: var(--text); text-align: center; position: relative; }
+pre.mermaid .sequenceNumber { font-size: 14px !important; }
+pre.mermaid > svg { display: inline-block; vertical-align: top; }
+/* Until Mermaid has drawn, show a short notice instead of the diagram source.
+   If nothing is drawn after 8 s (script blocked or failed), the source appears. */
+@media (scripting: enabled) {
+  pre.mermaid:not([data-processed]):not([data-failed]) { color: transparent; user-select: none; animation: mermaid-source 0s linear 8s forwards; }
+  pre.mermaid:not([data-processed]):not([data-failed])::before {
+    content: attr(data-loading) " …"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--font-sans); font-size: 1rem; color: var(--muted); animation: mermaid-notice 0s linear 8s forwards;
+  }
+}
+@keyframes mermaid-source { to { color: var(--text); } }
+@keyframes mermaid-notice { to { visibility: hidden; } }
+/* Set by diagrams.js when a diagram needs more room than the text column. */
+@media (min-width: 761px) {
+  .prose > pre.mermaid--wide { --w: min(100vw - 3rem, 71rem, var(--mermaid-w)); width: var(--w); margin-left: calc(50% - var(--w) / 2); margin-right: 0; }
+}
 
 /* Post list (news) */
 .post-list { display: grid; gap: 1rem; max-width: 52rem; }

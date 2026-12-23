@@ -1,0 +1,35 @@
+{{- /* SFC divergence and convergence: alternative (left) and parallel (right). */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 374" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Links Alternativverzweigung, rechts Parallelverzweigung, jeweils mit Zusammenführung{{ else }}Left alternative divergence, right parallel divergence, each with its convergence{{ end }}</title>
+  <text class="t-b" x="165" y="16" text-anchor="middle">{{ if $de }}Alternativ (ODER){{ else }}Alternative (OR){{ end }}</text>
+  <path class="line" d="M165,74 V100 M90,100 H240 M90,100 V230 M240,100 V230 M90,186 V278 M240,186 V278 M90,278 H240 M165,278 V318"/>
+  <path class="rail" d="M74,122 H106"/>
+  <path class="rail" d="M224,122 H256"/>
+  <path class="rail" d="M74,256 H106"/>
+  <path class="rail" d="M224,256 H256"/>
+  <rect class="box" x="95.0" y="30" width="140" height="44" rx="2"/>
+  <text class="mono" x="165" y="57.0" text-anchor="middle">STEP_1</text>
+  <rect class="box" x="30.0" y="150" width="120" height="44" rx="2"/>
+  <text class="mono" x="90" y="177.0" text-anchor="middle">STEP_A</text>
+  <rect class="box" x="180.0" y="150" width="120" height="44" rx="2"/>
+  <text class="mono" x="240" y="177.0" text-anchor="middle">STEP_B</text>
+  <rect class="box" x="95.0" y="318" width="140" height="44" rx="2"/>
+  <text class="mono" x="165" y="345.0" text-anchor="middle">STEP_2</text>
+  <text class="t-b" x="505" y="16" text-anchor="middle">{{ if $de }}Parallel (UND){{ else }}Parallel (AND){{ end }}</text>
+  <path class="line" d="M505,74 V108 M410,108 H600 M410,114 H600 M430,114 V234 M580,114 V234 M410,234 H600 M410,240 H600 M505,240 V318"/>
+  <path class="rail" d="M489,91 H521"/>
+  <path class="rail" d="M489,272 H521"/>
+  <rect class="box" x="435.0" y="30" width="140" height="44" rx="2"/>
+  <text class="mono" x="505" y="57.0" text-anchor="middle">STEP_1</text>
+  <rect class="box" x="370.0" y="150" width="120" height="44" rx="2"/>
+  <text class="mono" x="430" y="177.0" text-anchor="middle">STEP_A</text>
+  <rect class="box" x="520.0" y="150" width="120" height="44" rx="2"/>
+  <text class="mono" x="580" y="177.0" text-anchor="middle">STEP_B</text>
+  <rect class="box" x="435.0" y="318" width="140" height="44" rx="2"/>
+  <text class="mono" x="505" y="345.0" text-anchor="middle">STEP_2</text>
+  <text class="t-sm" x="505" y="216" text-anchor="middle">{{ if $de }}laufen gleichzeitig{{ else }}run simultaneously{{ end }}</text>
+  <text class="t-sm" x="526" y="264">{{ if $de }}wartet auf beide{{ else }}waits for both{{ end }}</text>
+  <path class="line-thin" d="M335,10 V364"/>
+</svg>

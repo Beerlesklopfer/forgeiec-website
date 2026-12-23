@@ -27,13 +27,16 @@ llm_signals:
 
 ## Semantics
 
-```text
-IN goes FALSE → TRUE  : Q := TRUE; ET starts counting from 0
-ET reaches PT          : Q := FALSE
-IN stays TRUE / FALSE during the pulse: irrelevant — Q is committed for PT
-new rising edge while Q is still TRUE: typically ignored (depends on impl);
-                                        matiec retriggers the pulse
-```
+{{< figure-svg name="timing-tp" caption="`Q` is TRUE for exactly `PT` after each rising edge, however long `IN` lasts." >}}
+Three traces over time. At the rising edge of `IN`, `Q` goes TRUE and `ET` starts to rise; when `ET` reaches `PT`, `Q` goes FALSE. This is the same for an `IN` pulse longer than `PT` and for a shorter one.
+{{< /figure-svg >}}
+
+| Event | Effect |
+|---|---|
+| `IN` goes FALSE → TRUE | `Q := TRUE; ET` starts counting from 0 |
+| `ET` reaches `PT` | `Q := FALSE` |
+| `IN` stays TRUE / FALSE during the pulse | irrelevant: `Q` is committed for `PT` |
+| new rising edge while `Q` is still TRUE | typically ignored (depends on impl); matiec retriggers the pulse |
 
 TP differs from TON in that the pulse length is **fixed at
 PT**, regardless of how long IN stays TRUE. TP differs from

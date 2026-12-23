@@ -1,0 +1,24 @@
+{{- /* Ladder diagram: two rungs between the power rails. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 300" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Zwei Strompfade zwischen linker und rechter Stromschiene{{ else }}Two rungs between the left and the right power rail{{ end }}</title>
+  <text class="t-sm t-b" x="12" y="18">{{ if $de }}linke Schiene{{ else }}left rail{{ end }}</text>
+  <text class="t-sm t-b" x="658" y="18" text-anchor="end">{{ if $de }}rechte Schiene{{ else }}right rail{{ end }}</text>
+  <path class="rail" d="M12,30 V292 M658,30 V292"/>
+  <path class="line" d="M12,92 H142 M158,92 H292 M308,92 H486 M514,92 H658"/>
+  <path class="line" d="M142,78 V106 M158,78 V106"/>
+  <text class="mono" x="150" y="68" text-anchor="middle">{{ if $de }}Kontakt{{ else }}contact{{ end }}</text>
+  <path class="line" d="M292,78 V106 M308,78 V106"/>
+  <text class="mono" x="300" y="68" text-anchor="middle">{{ if $de }}Kontakt{{ else }}contact{{ end }}</text>
+  <path class="line" d="M491,78 Q481,92 491,106 M509,78 Q519,92 509,106"/>
+  <text class="mono" x="500" y="68" text-anchor="middle">{{ if $de }}Spule{{ else }}coil{{ end }}</text>
+  <path class="line" d="M12,184 H142 M158,184 H486 M514,184 H658 M330,184 V262 H486 M514,262 H658"/>
+  <path class="line" d="M142,170 V198 M158,170 V198"/>
+  <text class="mono" x="150" y="160" text-anchor="middle">{{ if $de }}Kontakt{{ else }}contact{{ end }}</text>
+  <path class="line" d="M491,170 Q481,184 491,198 M509,170 Q519,184 509,198"/>
+  <text class="mono" x="500" y="160" text-anchor="middle">{{ if $de }}Spule{{ else }}coil{{ end }}</text>
+  <path class="line" d="M491,248 Q481,262 491,276 M509,248 Q519,262 509,276"/>
+  <text class="mono" x="500" y="238" text-anchor="middle">{{ if $de }}Spule{{ else }}coil{{ end }}</text>
+  <circle class="arrowhead" cx="330" cy="184" r="4"/>
+</svg>

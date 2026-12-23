@@ -1,0 +1,95 @@
+{{- /*
+  Draws an indented list as an inline SVG tree. No client-side script.
+  Two spaces per level; text after " | " is a remark next to the box.
+    ```tree {title="Segment hierarchy"}
+    Bus systems
+      Modbus TCP: Hall 1 (eth0) | enabled
+        192.168.1.100 | Temperature module
+    ```
+  Text sizes are real pixels: the drawing never scales below 94 %,
+  on narrow screens the frame scrolls instead.
+  Tabs, odd indentation, a skipped level and an empty block stop the build.
+*/ -}}
+{{- $de := eq .Page.Language.Lang "de" -}}
+{{- $id := printf "tree-%d" .Ordinal -}}
+{{- $title := .Attributes.title | default (cond $de "Baumdarstellung" "Tree") -}}
+{{- $lines := slice -}}
+{{- $bad := false -}}
+{{- $prev := -1 -}}
+{{- $pos := .Position -}}
+{{- range $i, $l := split .Inner "\n" -}}
+  {{- if strings.TrimSpace $l -}}
+    {{- $lead := sub (len $l) (len (strings.TrimLeft " \t" $l)) -}}
+    {{- $where := printf "%s:%d: tree block, %q" $pos.Filename (add $pos.LineNumber $i 1) (strings.TrimSpace $l) -}}
+    {{- if strings.Contains (substr $l 0 $lead) "\t" -}}
+      {{- errorf "%s: indent with spaces, not tabs" $where }}{{ $bad = true -}}
+    {{- else if modBool $lead 2 -}}
+      {{- $level := div $lead 2 -}}
+      {{- if and (lt $prev 0) (gt $level 0) -}}
+        {{- errorf "%s: the first line must not be indented" $where }}{{ $bad = true -}}
+      {{- else if gt $level (add $prev 1) -}}
+        {{- errorf "%s: level %d follows level %d, a level is missing" $where $level $prev }}{{ $bad = true -}}
+      {{- end -}}
+      {{- $prev = $level -}}
+    {{- else -}}
+      {{- errorf "%s: indentation of %d spaces, use two per level" $where $lead }}{{ $bad = true -}}
+    {{- end -}}
+    {{- $lines = $lines | append $l -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $lines }}{{ errorf "%s:%d: tree block is empty" $pos.Filename $pos.LineNumber }}{{ $bad = true }}{{ end -}}
+{{- if not $bad -}}
+{{- $rowH := 42 -}}{{- $boxH := 30 -}}{{- $indent := 34 -}}{{- $charW := 8.15 -}}
+{{- $s := newScratch -}}
+{{- $s.Set "w" 670.0 -}}
+{{- $nodes := slice -}}
+{{- range $i, $l := $lines -}}
+  {{- $level := div (sub (len $l) (len (strings.TrimLeft " " $l))) 2 -}}
+  {{- $parts := split (strings.TrimSpace $l) " | " -}}
+  {{- $label := index $parts 0 -}}
+  {{- $note := delimit (after 1 $parts) " | " -}}
+  {{- $x := add 2 (mul $level $indent) -}}
+  {{- $y := add 2 (mul $i $rowH) -}}
+  {{- $w := math.Ceil (add 24 (mul (strings.RuneCount $label) $charW)) -}}
+  {{- $end := add $x $w 12 (mul (strings.RuneCount $note) 6.9) -}}
+  {{- if gt $end ($s.Get "w") }}{{ $s.Set "w" (math.Ceil $end) }}{{ end -}}
+  {{- $s.SetInMap "last" (string $level) $i -}}
+  {{- $parent := -1 -}}
+  {{- if gt $level 0 }}{{ $parent = index ($s.Get "last") (string (sub $level 1)) }}{{ end -}}
+  {{- $nodes = $nodes | append (dict "level" $level "label" $label "note" $note "x" $x "y" $y "w" $w "parent" $parent) -}}
+{{- end -}}
+{{- $w := $s.Get "w" -}}
+{{- $h := add (mul (sub (len $nodes) 1) $rowH) $boxH 4 -}}
+<figure class="figure figure--tree">
+  <div class="figure-frame">
+    <svg class="diagram diagram--fix" style="--dw: {{ $w }}px" viewBox="0 0 {{ $w }} {{ $h }}" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+      <title id="{{ $id }}-t">{{ $title }}</title>
+      {{- range $nodes }}{{ if ge .parent 0 }}
+      {{- $p := index $nodes .parent }}
+      <path class="line" d="M{{ add $p.x 16 }},{{ add $p.y $boxH }} V{{ add .y 15 }} H{{ .x }}"/>
+      {{- end }}{{ end }}
+      {{- range $i, $n := $nodes }}
+      {{- $next := cond (lt (add $i 1) (len $nodes)) (index $nodes (add $i 1)) dict }}
+      {{- $cls := "box-2" }}
+      {{- if eq $i 0 }}{{ $cls = "box-accent" }}{{ else if gt ($next.level | default 0) .level }}{{ $cls = "box" }}{{ end }}
+      <rect class="{{ $cls }}" x="{{ .x }}" y="{{ .y }}" width="{{ .w }}" height="{{ $boxH }}" rx="7"/>
+      <text class="tree-label" x="{{ add .x 12 }}" y="{{ add .y 20 }}">{{ .label }}</text>
+      {{- with .note }}
+      <text class="t-sm" x="{{ add $n.x $n.w 12 }}" y="{{ add $n.y 20 }}">{{ . }}</text>
+      {{- end }}
+      {{- end }}
+    </svg>
+  </div>
+  {{- with .Attributes.caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+  <details class="figure-alt"><summary>{{ if $de }}Bildbeschreibung als Text{{ else }}Text description of the diagram{{ end }}</summary>
+  {{- $cur := -1 }}
+  {{- range $nodes }}
+    {{- if gt .level $cur }}<ul><li>{{ else }}{{ range seq (sub $cur .level) }}</li></ul>{{ end }}</li><li>{{ end }}
+    {{- $cur = .level }}<code>{{ .label }}</code>{{ with .note }}: {{ . }}{{ end }}
+  {{- end }}
+  {{- range seq (add $cur 1) }}</li></ul>{{ end }}
+  </details>
+</figure>
+{{- end -}}

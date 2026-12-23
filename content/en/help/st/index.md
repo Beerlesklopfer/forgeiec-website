@@ -10,16 +10,9 @@ IEC 61131-3 and the default editor for PROGRAM, FUNCTION_BLOCK, and
 FUNCTION POUs in ForgeIEC. The editor is a `QWidget`-based composition
 of a variable table and a code area, coupled through a vertical splitter.
 
-```
-+----------------------------------------+
-| Variable table                         |  <- FVariablesPanel
-| (VAR/VAR_INPUT/VAR_OUTPUT/VAR_INST)    |
-+========================================+  <- QSplitter (vertical)
-| Code area                              |  <- FStCodeEdit
-| (Tree-sitter highlighting + folding +  |
-|  Ctrl-Space completion)                |
-+----------------------------------------+
-```
+{{< figure-svg name="editor-layout-st" caption="The ST editor: variable table above, code area below, a splitter in between." >}}
+At the top the variable table (`VAR/VAR_INPUT/VAR_OUTPUT/VAR_INST`), class `FVariablesPanel`. Below it the vertical `QSplitter`. At the bottom the code area with Tree-sitter highlighting, folding and Ctrl-Space completion, class `FStCodeEdit`.
+{{< /figure-svg >}}
 
 ## Editor layout
 

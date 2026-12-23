@@ -1,4 +1,4 @@
 {{- .Page.Store.Set "hasMermaid" true -}}
-<pre class="mermaid">
+<pre class="mermaid" data-loading="{{ if eq .Page.Language.Lang "de" }}Diagramm wird gezeichnet{{ else }}Drawing the diagram{{ end }}">
 {{- .Inner | htmlEscape | safeHTML -}}
 </pre>

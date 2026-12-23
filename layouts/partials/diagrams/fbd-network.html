@@ -1,0 +1,31 @@
+{{- /* Two FBD blocks connected by a wire: TON.Q to CTU.CU. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 190" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}TON und CTU, verbunden durch den Draht xB{{ else }}TON and CTU, connected by the wire xB{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="box" x="130" y="16" width="130" height="122" rx="8"/>
+  <text class="t-b" x="195" y="40" text-anchor="middle">TON</text>
+  <rect class="box" x="400" y="16" width="130" height="166" rx="8"/>
+  <text class="t-b" x="465" y="40" text-anchor="middle">CTU</text>
+  <line class="line" x1="72" y1="72" x2="128" y2="72" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="64" y="77" text-anchor="end">xA</text>
+  <text class="mono" x="142" y="77">IN</text>
+  <text class="mono" x="248" y="77" text-anchor="end">Q</text>
+  <line class="line" x1="72" y1="114" x2="128" y2="114" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="64" y="119" text-anchor="end">T#1s</text>
+  <text class="mono" x="142" y="119">PT</text>
+  <text class="mono" x="248" y="119" text-anchor="end">ET</text>
+  <line class="line" x1="262" y1="72" x2="398" y2="72" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="330" y="62" text-anchor="middle">xB</text>
+  <text class="mono" x="412" y="77">CU</text>
+  <text class="mono" x="412" y="119">R</text>
+  <text class="mono" x="412" y="161">PV</text>
+  <text class="mono" x="518" y="77" text-anchor="end">Q</text>
+  <line class="line" x1="532" y1="72" x2="582" y2="72" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="590" y="77">xResult</text>
+  <line class="line" x1="362" y1="156" x2="398" y2="156" marker-end="url(#{{ $id }}-a)"/>
+  <text class="mono" x="354" y="161" text-anchor="end">iPV</text>
+</svg>

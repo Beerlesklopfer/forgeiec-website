@@ -1,0 +1,51 @@
+{{- /* Selecting a node in the project tree fills the properties panel. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 300" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Klick im Project-Tree zeigt die Felder im Properties-Panel{{ else }}A click in the project tree shows the fields in the properties panel{{ end }}</title>
+  <defs>
+    <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="box" x="2" y="2" width="270" height="296" rx="10"/>
+  <path class="box-2" d="M2,38 V12 a10,10 0 0 1 10,-10 H262 a10,10 0 0 1 10,10 V38 z"/>
+  <text class="t-b" x="18" y="26">{{ if $de }}Project-Tree{{ else }}Project tree{{ end }}</text>
+  <path class="line" d="M32,72 V92 H46 M62,110 V130 H76 M92,148 V168 H106"/>
+  <path class="line" d="M32,208 V228 H46"/>
+  <rect class="box-accent" x="44" y="84" width="166" height="28" rx="6"/>
+  <text class="mono" x="22" y="66">Bus</text>
+  <text class="mono" x="54" y="103">segment_modbus</text>
+  <text class="mono" x="84" y="136">device_motor</text>
+  <text class="mono" x="114" y="174">slot_0</text>
+  <text class="mono" x="22" y="202">Programs</text>
+  <text class="mono" x="54" y="233">PLC_PRG</text>
+  <line class="line" x1="212" y1="98" x2="336" y2="98" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="304" y="88" text-anchor="middle">{{ if $de }}Klick{{ else }}click{{ end }}</text>
+  <rect class="box" x="340" y="2" width="328" height="296" rx="10"/>
+  <path class="box-2" d="M340,38 V12 a10,10 0 0 1 10,-10 H658 a10,10 0 0 1 10,10 V38 z"/>
+  <text class="t-b" x="356" y="26">{{ if $de }}Properties-Panel{{ else }}Properties panel{{ end }}</text>
+  <text class="t-sm" x="356" y="65">Name:</text>
+  <rect class="box-2" x="450" y="48" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="65">OG-Modbus</text>
+  <text class="t-sm" x="356" y="96">Protocol:</text>
+  <rect class="box-2" x="450" y="79" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="96">modbustcp</text>
+  <path class="arrowhead" d="M632,87 h12 l-6,8 z"/>
+  <text class="t-sm" x="356" y="127">Interface:</text>
+  <rect class="box-2" x="450" y="110" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="127">eth0</text>
+  <text class="t-sm" x="356" y="158">Bind Addr:</text>
+  <rect class="box-2" x="450" y="141" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="158">192.168.1.10/24</text>
+  <text class="t-sm" x="356" y="189">Poll:</text>
+  <rect class="box-2" x="450" y="172" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="189">100 ms</text>
+  <text class="t-sm" x="356" y="220">Enabled:</text>
+  <rect class="box-2" x="450" y="206" width="18" height="18" rx="4"/>
+  <path class="line" d="M454,215 l4,5 l7,-10"/>
+  <text class="t-sm" x="356" y="251">Port:</text>
+  <rect class="box-2" x="450" y="234" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="251">502</text>
+  <text class="t-sm" x="356" y="282">Timeout:</text>
+  <rect class="box-2" x="450" y="265" width="202" height="24" rx="5"/>
+  <text class="mono" x="460" y="282">2000 ms</text>
+</svg>

@@ -17,19 +17,9 @@ for communication between the processes. No serialization, no copies, no comprom
 
 ## Architecture
 
-```
- Workstation              Controller (Linux)
-+-----------+  gRPC  +---------------------+
-|  Studio   |------->|  Anvil server       |  starts and supervises
-+-----------+        |  (anvild)           |-----------------------+
-                     +---------------------+                       |
-                                                                   v
-   +------------------+   Anvil bus (shared memory,   +------------------+
-   | forgeiec_plc     |<------------------------>| tongs-* bridges  |--> field devices
-   | (PLC cycle)      |   zero-copy shared mem.) | (one process     |
-   +------------------+                          |  per segment)    |
-                                                 +------------------+
-```
+{{< figure-svg name="anvil-architecture" caption="Studio, the Anvil server and the processes on the controller. Every Tongs is attached to both buses: process data over the Anvil bus, parameters over the Tongs-Bus." >}}
+The Studio runs on the workstation. It is connected over gRPC to the Anvil server (anvild) on the Linux controller. anvild starts and supervises the PLC cycle `forgeiec_plc` and the `tongs-*` bridges, one process per segment. Over the Tongs-Bus anvild configures the Tongs. The PLC cycle, the Tongs and anvild exchange process data over the Anvil bus (zero-copy shared memory). The Tongs talk to the field devices. Hearth, the operator interface, is attached to the Anvil bus as well.
+{{< /figure-svg >}}
 
 Data exchange between the PLC cycle (`forgeiec_plc`), the Anvil server (anvild) and the protocol bridges runs through
 **Anvil** — a high-performance IPC channel based on zero-copy shared memory.

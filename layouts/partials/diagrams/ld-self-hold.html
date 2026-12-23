@@ -1,0 +1,19 @@
+{{- /* Ladder rung with self-holding contact and stop priority. */ -}}
+{{- $de := eq .page.Language.Lang "de" -}}
+{{- $id := .id -}}
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 190" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Selbsthaltung in LD: xStart parallel zu qMotor, in Reihe mit xStop, Spule qMotor{{ else }}Self-holding in LD: xStart parallel to qMotor, in series with xStop, coil qMotor{{ end }}</title>
+  <path class="rail" d="M12,8 V182 M658,8 V182"/>
+  <path class="line" d="M12,64 H142 M158,64 H332 M348,64 H556 M584,64 H658 M70,64 V146 H142 M158,146 H230 V64"/>
+  <circle class="arrowhead" cx="70" cy="64" r="4"/>
+  <circle class="arrowhead" cx="230" cy="64" r="4"/>
+  <path class="line" d="M142,50 V78 M158,50 V78"/>
+  <text class="mono" x="150" y="40" text-anchor="middle">xStart</text>
+  <path class="line" d="M142,132 V160 M158,132 V160"/>
+  <text class="mono" x="150" y="122" text-anchor="middle">qMotor</text>
+  <path class="line" d="M332,50 V78 M348,50 V78"/>
+  <path class="line" d="M328,78 L352,50"/>
+  <text class="mono" x="340" y="40" text-anchor="middle">xStop</text>
+  <path class="line" d="M561,50 Q551,64 561,78 M579,50 Q589,64 579,78"/>
+  <text class="mono" x="570" y="40" text-anchor="middle">qMotor</text>
+</svg>

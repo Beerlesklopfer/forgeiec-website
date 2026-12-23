@@ -1,0 +1,3 @@
+{{- /* IL editor window. */ -}}
+{{- $code := cond (eq .page.Language.Lang "de") (slice "tree-sitter-il grammar") (slice "tree-sitter-il grammar") -}}
+{{ partial "diagrams/_editor-split.html" (dict "page" .page "id" .id "vars" "VAR/VAR_INPUT/VAR_OUTPUT" "code" $code) }}

@@ -31,15 +31,9 @@ analogous to the [ST editor](../st/).
 
 ## Editor layout
 
-```
-+----------------------------------------+
-| Variable table                         |  <- FVariablesPanel
-| (VAR/VAR_INPUT/VAR_OUTPUT)             |
-+========================================+  <- QSplitter (vertical)
-| Code area                              |  <- FStCodeEdit
-| (tree-sitter-il grammar) |
-+----------------------------------------+
-```
+{{< figure-svg name="editor-layout-il" caption="The IL editor: variable table above, code area below, a splitter in between." >}}
+At the top the variable table (`VAR/VAR_INPUT/VAR_OUTPUT`), class `FVariablesPanel`. Below it the vertical `QSplitter`. At the bottom the code area with the `tree-sitter-il` grammar, class `FStCodeEdit`.
+{{< /figure-svg >}}
 
 | Area | Content |
 |---|---|

@@ -268,12 +268,15 @@ Peers.toml + revoked.toml zentral pflegen, signiert verteilen.
 
 Headless-Workstation ohne GUI nutzt CLI / MCP zur Build-Pipeline:
 
-```
-ForgeIEC Studio (headless --no-gui) --mcp-bind 0.0.0.0:7531
-   ↓ Bearer-Auth
-CI-Runner (curl + jq)
-   ↓ ruft project.open, codegen.compile, codegen.deploy
-PLC-Target
+```mermaid
+flowchart TB
+  accTitle: Build-Pipeline über MCP
+  accDescr: Der CI-Runner meldet sich mit Bearer-Auth am Studio an und ruft project.open, codegen.compile und codegen.deploy. Das Studio spielt das Programm auf das PLC-Target
+  R["CI-Runner<br/>(curl + jq)"]
+  S["ForgeIEC Studio<br/>(headless --no-gui)<br/>--mcp-bind 0.0.0.0:7531"]
+  P["PLC-Target"]
+  R -->|"Bearer-Auth<br/>ruft project.open,<br/>codegen.compile, codegen.deploy"| S
+  S -->|"codegen.deploy"| P
 ```
 
 Vorteile: zentrale Build-Logs, gleiche Build-Umgebung, kein

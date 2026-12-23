@@ -41,8 +41,10 @@ Windows x64.
 ## Typischer Einsatz
 
 ```mermaid
-flowchart LR
-    Panel["Bedienpanel<br/>(Touch-PC am Schaltschrank)"]
+flowchart TB
+    accTitle: Vom Bedienpanel zum SPS-Zyklus
+    accDescr: Screen läuft auf dem Bedienpanel und spricht über HTTP mit Hearth. Hearth liest vom Anvil-Bus, der die Prozessdaten von forgeiec_plc trägt
+    Panel["Bedienpanel<br/>(Touch-PC am<br/>Schaltschrank)"]
     Screen["Screen<br/>(CEF-Kiosk)"]
     Hearth["Hearth<br/>(HMI-Renderer)"]
     Anvil["Anvil-Bus<br/>(Shared Memory)"]

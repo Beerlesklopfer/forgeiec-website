@@ -12,14 +12,11 @@ IEC-Adresse (`%IX0.0`, `%QW3`, ...). Container wie GVL, AnvilVarList,
 HmiVarList oder POU-Interfaces sind nur **Sichten** auf diesen Pool — kein
 Variable lebt in zwei Stores parallel.
 
-```
-FAddressPool  (Single Source of Truth)
-   |
-   +-- FAddressPoolModel  (Qt-Tabelle)
-         |
-         +-- FVariablesPanel  (Filter + Bulk-Ops + Clipboard)
-               |
-               +-- Tree-Filter setzt FilterMode + Tag
+```tree {title="Vom Adress-Pool zum Variablen-Panel"}
+FAddressPool | Single Source of Truth
+  FAddressPoolModel | Qt-Tabelle
+    FVariablesPanel | Filter + Bulk-Ops + Clipboard
+      Tree-Filter | setzt FilterMode + Tag
 ```
 
 Das Panel öffnet sich an der unteren Andockstelle des Hauptfensters und

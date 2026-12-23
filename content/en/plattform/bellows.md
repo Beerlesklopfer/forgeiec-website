@@ -58,10 +58,13 @@ Bellows will run as an independent bridge process — monitored and managed
 by the Anvil server (anvild). Communication with the PLC core uses Anvil Technology
 (Zero-Copy Shared Memory), just like the fieldbus bridges.
 
-```
-Forge Studio  --->  anvild  --->  Bellows (OPC UA)  --->  SCADA/MES/Cloud
-                      |
-                    Anvil SHM
+```mermaid
+flowchart LR
+  accTitle: Bellows in the platform
+  accDescr: Forge Studio talks to anvild, anvild to Bellows over Anvil shared memory, Bellows to SCADA, MES and cloud over OPC UA
+  F["Forge<br/>Studio"] --> A["anvild"]
+  A -->|"Anvil<br/>SHM"| B["Bellows<br/>(OPC UA)"]
+  B --> S["SCADA<br/>MES<br/>Cloud"]
 ```
 
 **Licence:** AGPL-3.0-or-later

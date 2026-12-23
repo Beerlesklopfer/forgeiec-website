@@ -106,18 +106,20 @@ Quelldatei: `FConfirmationStateMachine`. Spec: §9.5.
 
 ```mermaid
 sequenceDiagram
+    accTitle: Rückfrage beim Operator
+    accDescr: Der MCP-Server hält einen Tool-Aufruf an und liefert FORGE_ERR_CONFIRMATION_REQUIRED mit pending_id. Der Operator antwortet im Chat, der Client ruft editor.confirm auf, danach läuft das ursprüngliche Tool
     participant Client as LLM-Client
     participant Server as MCP-Server
     participant FSM as State Machine
     participant Op as Operator
 
-    Client->>Server: tools/call (project.write.add_variable)
-    Server->>FSM: suspend(question, options, context)
+    Client->>Server: tools/call<br/>(project.write.add_variable)
+    Server->>FSM: suspend(question,<br/>options, context)
     FSM-->>Server: pending_id
-    Server-->>Client: FORGE_ERR_CONFIRMATION_REQUIRED + pending_id
+    Server-->>Client: FORGE_ERR_CONFIRMATION_REQUIRED<br/>+ pending_id
     Note over Client,Op: Frage erscheint im Chat
     Op->>Client: "yes"
-    Client->>Server: tools/call (editor.confirm, id, "yes")
+    Client->>Server: tools/call<br/>(editor.confirm, id, "yes")
     Server->>FSM: resume(id, "yes")
     FSM->>Server: original handler mit force=true
     Server-->>Client: Result des ursprünglichen Tools
@@ -220,11 +222,10 @@ Quellklasse: `FMcpCaretaker`. Spec: §7.4.
 
 ### Datei-Layout
 
-```
+```tree {title="Dateien des Caretakers"}
 ~/.config/ForgeIEC/mcp/ca-team/
-  ca.key   RSA-4096, 600-permissions
-  ca.crt   X.509, CA:TRUE, 10 Jahre
-                keyCertSign + cRLSign + digitalSignature
+  ca.key | RSA-4096, 600-permissions
+  ca.crt | X.509, CA:TRUE, 10 Jahre, keyCertSign + cRLSign + digitalSignature
 ```
 
 ### Aktivierung

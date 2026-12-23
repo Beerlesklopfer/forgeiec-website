@@ -40,8 +40,10 @@ and **winit** as window manager. Runs on **X11**, **Wayland** and
 ## Typical deployment
 
 ```mermaid
-flowchart LR
-    Panel["HMI panel<br/>(Touch-PC at the cabinet)"]
+flowchart TB
+    accTitle: From the HMI panel to the PLC cycle
+    accDescr: Screen runs on the HMI panel and talks to Hearth over HTTP. Hearth reads from the Anvil bus, which carries the process data of forgeiec_plc
+    Panel["HMI panel<br/>(Touch-PC at<br/>the cabinet)"]
     Screen["Screen<br/>(CEF kiosk)"]
     Hearth["Hearth<br/>(HMI renderer)"]
     Anvil["Anvil bus<br/>(shared memory)"]
