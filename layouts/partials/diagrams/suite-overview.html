@@ -1,8 +1,8 @@
 {{- /* The whole suite on one plant computer. Labels in the page language. */ -}}
 {{- $de := eq .page.Language.Lang "de" -}}
 {{- $id := .id -}}
-<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 600" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
-  <title id="{{ $id }}-t">{{ if $de }}Alle Programme auf einem Anlagenrechner, Feldgeräte und fremdes System außerhalb{{ else }}All programs on one plant computer, field devices and external system outside{{ end }}</title>
+<svg class="diagram diagram--fix" style="--dw: 670px" viewBox="0 0 670 636" role="img" aria-labelledby="{{ $id }}-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="{{ $id }}-t">{{ if $de }}Alle Programme auf einem Anlagenrechner, Feldgeräte, fremdes System und ein externer Hearth-Server außerhalb{{ else }}All programs on one plant computer, field devices, an external system and a remote Hearth server outside{{ end }}</title>
   <defs>
     <marker id="{{ $id }}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
   </defs>
@@ -45,17 +45,23 @@
   <rect class="box-2" x="196" y="328" width="450" height="60" rx="9"/>
   <text class="t-b" x="210" y="352">{{ if $de }}Anvil-Schicht{{ else }}Anvil layer{{ end }}</text>
   <text class="t-sm" x="210" y="372">{{ if $de }}geteilter Speicher · Kanäle fester Größe, ohne Kopie{{ else }}shared memory · channels of fixed size, zero-copy{{ end }}</text>
-  <line class="line" x1="300" y1="390" x2="300" y2="416" marker-end="url(#{{ $id }}-a)"/>
-  <line class="line" x1="541" y1="390" x2="541" y2="416" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="300" y1="390" x2="300" y2="416" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <line class="line" x1="541" y1="390" x2="541" y2="416" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
   <rect class="box" x="196" y="420" width="210" height="56" rx="9"/>
   <text class="t-b" x="210" y="444">bellowsd</text>
   <text class="t-sm" x="210" y="464">{{ if $de }}Brücke nach außen (ruht){{ else }}bridge to outside (paused){{ end }}</text>
   <rect class="box" x="436" y="420" width="210" height="56" rx="9"/>
   <text class="t-b" x="450" y="444">hearth-server</text>
   <text class="t-sm" x="450" y="464">{{ if $de }}Bedienoberfläche{{ else }}operator interface{{ end }}</text>
-  <line class="line" x1="300" y1="478" x2="300" y2="536" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
-  <text class="t-sm" x="310" y="520">OPC UA</text>
-  <rect class="box-2" x="196" y="540" width="210" height="56" rx="9"/>
-  <text class="t-b" x="210" y="564">{{ if $de }}Fremdes System{{ else }}External system{{ end }}</text>
-  <text class="t-sm" x="210" y="584">{{ if $de }}entfernte Bedienung{{ else }}remote operation{{ end }}</text>
+  <line class="line" x1="270" y1="478" x2="270" y2="572" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="280" y="556">OPC UA</text>
+  <!-- Remote Hearth: OPC UA client of bellowsd, the only OPC UA server here -->
+  <path class="line" d="M370,478 V526 H541 V572" fill="none" marker-start="url(#{{ $id }}-a)" marker-end="url(#{{ $id }}-a)"/>
+  <text class="t-sm" x="551" y="556">OPC UA</text>
+  <rect class="box-2" x="196" y="576" width="210" height="56" rx="9"/>
+  <text class="t-b" x="210" y="600">{{ if $de }}Fremdes System{{ else }}External system{{ end }}</text>
+  <text class="t-sm" x="210" y="620">SCADA, MES</text>
+  <rect class="box" x="436" y="576" width="210" height="56" rx="9"/>
+  <text class="t-b" x="450" y="600">hearth-server ({{ if $de }}extern{{ else }}remote{{ end }})</text>
+  <text class="t-sm" x="450" y="620">{{ if $de }}Bedienung, anderer Rechner{{ else }}operation, other computer{{ end }}</text>
 </svg>

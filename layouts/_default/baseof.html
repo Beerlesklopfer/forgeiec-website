@@ -74,7 +74,8 @@
   {{- if .Store.Get "hasMermaid" }}
   {{- /* Self-hosted Mermaid (MIT), no CDN. Colours follow the active theme. */}}
   <script src="{{ "js/vendor/mermaid.min.js" | relURL }}" defer></script>
-  <script src="{{ "js/diagrams.js" | relURL }}" defer></script>
+  {{- /* Hash in the URL: the server lets browsers keep js/ files for 30 days. */}}
+  <script src="{{ "js/diagrams.js" | relURL }}?v={{ substr (readFile "static/js/diagrams.js" | sha256) 0 12 }}" defer></script>
   {{- end }}
 </body>
 </html>
