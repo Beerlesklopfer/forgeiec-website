@@ -531,6 +531,7 @@ a.card:hover { border-color: var(--border-strong); transform: translateY(-2px); 
 .prose table, table.table { width: 100%; border-collapse: collapse; font-size: .96rem; background: var(--surface); }
 .prose > table { display: block; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin: 1.5rem 0; }
 .prose th, .prose td, table.table th, table.table td { padding: .7rem 1rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.prose .table-wrap tbody tr:last-child td { border-bottom: 0; }
 .prose thead th, table.table thead th { background: var(--surface-2); font-weight: 700; color: var(--heading); font-size: .88rem; }
 .prose tbody tr:last-child td { border-bottom: 0; }
 
@@ -606,7 +607,8 @@ pre.mermaid { background: var(--surface); border: 1px solid var(--border); color
 }
 
 /* Chroma syntax highlighting (dark code panels in both themes) */
-.chroma { background: transparent; color: var(--pre-fg); }
+/* The token colours below are made for the dark code background, in both themes. */
+.chroma { background: var(--pre-bg); color: var(--pre-fg); }
 .chroma .c, .chroma .c1, .chroma .cm, .chroma .cs, .chroma .ch { color: #8b96a5; font-style: italic; }
 .chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kt, .chroma .kc { color: #fbbf24; }
 .chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .se, .chroma .sh { color: #a7e3b9; }
