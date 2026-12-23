@@ -54,7 +54,7 @@ Top left, ForgeIEC Studio on the workstation. It is connected over gRPC to the A
 <thead><tr><td></td><th scope="col">Anvil bus</th><th scope="col">Tongs-Bus</th></tr></thead>
 <tbody>
 <tr><th scope="row">Job</th><td>Inputs and outputs, status and diagnosis</td><td>Settings for the Tongs and their devices, plus commands and heartbeat</td></tr>
-<tr><th scope="row">Who with whom</th><td>PLC program and Tongs</td><td>anvild as the master, and the Tongs</td></tr>
+<tr><th scope="row">Between whom</th><td>PLC program and Tongs; anvild and Hearth read along</td><td>anvild as the master, and the Tongs</td></tr>
 <tr><th scope="row">How it works</th><td>without acknowledgement, the latest value counts</td><td>every request to a Tongs is checked and answered</td></tr>
 </tbody>
 </table>

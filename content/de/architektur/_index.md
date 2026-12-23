@@ -53,7 +53,7 @@ Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem A
 <thead><tr><td></td><th scope="col">Anvil-Bus</th><th scope="col">Tongs-Bus</th></tr></thead>
 <tbody>
 <tr><th scope="row">Aufgabe</th><td>Ein- und Ausgänge, Status und Diagnose</td><td>Einstellungen für die Tongs und ihre Geräte, dazu Befehle und Herzschlag</td></tr>
-<tr><th scope="row">Wer mit wem</th><td>SPS-Programm und Tongs</td><td>anvild als Master und die Tongs</td></tr>
+<tr><th scope="row">Wer mit wem</th><td>SPS-Programm und Tongs; anvild und Hearth lesen mit</td><td>anvild als Master und die Tongs</td></tr>
 <tr><th scope="row">Ablauf</th><td>ohne Rückfrage, es gilt der neueste Wert</td><td>jeder Auftrag an eine Tongs wird geprüft und beantwortet</td></tr>
 </tbody>
 </table>

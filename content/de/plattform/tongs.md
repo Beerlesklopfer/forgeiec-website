@@ -34,6 +34,14 @@ Jede Bridge läuft als eigenständiger Prozess. Der Anvil-Server (anvild) starte
 und restartet Bridges automatisch. Ein Absturz einer Bridge beeinträchtigt
 weder den SPS-Kern noch andere Bridges.
 
+<div class="figure-breakout">
+{{< figure-svg name="system-overview" caption="Prozesse und Verbindungen. Graue Pfeile: Daten. Farbige Leitung: der Tongs-Bus nach I²C-Vorbild; über ihn parametriert anvild die Tongs und die Geräte daran (Adressen als Beispiel). Jede Tongs hängt an beiden Bussen." >}}
+Oben links das ForgeIEC Studio auf dem Arbeitsplatz. Es ist über gRPC mit dem Anvil-Server (anvild) auf der Steuerung verbunden. anvild startet den SPS-Zyklus forgeiec_plc als eigenen Prozess. Beide hängen am Anvil-Bus (Shared Memory, gemeinsamer Speicher), auf dem Prozessdaten, Status und Diagnose laufen. Auf demselben Speicher läuft der Tongs-Bus als Steuerebene. Er ist nach dem Vorbild von I²C gezeichnet und gebaut: eine gemeinsame Leitung, an der der Master anvild (Adresse 0x01) und alle Tongs (ab 0x20) hängen, jeder mit eigener Adresse. Elektrisch ist es kein I²C. Darunter je Bussegment ein Tongs-Prozess (Modbus TCP/RTU, LoRaWAN in Arbeit, weitere) sowie Hearth, die Bedienoberfläche als Vorschau. Jede Tongs hängt an beiden Bussen: Über den Anvil-Bus tauscht sie Prozessdaten aus und meldet Status und Diagnose, über den Tongs-Bus bekommt sie Adresse, Herzschlag, Parameter und Befehle. Hearth liest vom Anvil-Bus. Die Tongs sprechen mit den Feldgeräten, Hearth liefert Bildschirme an Browser auf Panel oder Tablet. Rechts der Fernzugriff Rivet (in Entwicklung): Ein Gateway im LAN der Steuerung baut nur ausgehende Verbindungen zu einem zentralen Server auf, über den ein Handy mit WireGuard-App die freigegebene Steuerung erreicht.
+{{< /figure-svg >}}
+</div>
+
+Für jedes aktive Segment aus der `config.toml` startet anvild einen Prozess:
+
 ```
 anvild
   |-- tongs-modbustcp --config config.toml --segment mb1
@@ -42,9 +50,9 @@ anvild
   +-- tongs-profibus  --config config.toml --segment pb1
 ```
 
-Die Kommunikation zwischen `anvild` und den Bridges erfolgt über
-Anvil Technology (Zero-Copy Shared Memory). Jedes Segment erhält
-seinen eigenen IPC-Kanal.
+Jede Bridge hängt an zwei Bussen im gemeinsamen Speicher: Der Anvil-Bus
+überträgt die Prozesswerte, der Tongs-Bus parametriert die Zangen (Tongs) und
+die Geräte daran. [Warum zwei Busse?](/de/architektur/#zwei-busse)
 
 ---
 
